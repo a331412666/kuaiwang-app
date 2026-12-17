@@ -6,6 +6,7 @@ import '../state/app_controller.dart';
 import '../widgets/clear_data_panel.dart';
 import '../widgets/common.dart';
 import '../widgets/external_link.dart';
+import '../widgets/usque_logo.dart';
 
 /// Version, the non-affiliation notice and the documents that stay relevant
 /// after first launch: Cloudflare's terms and privacy policies, the source
@@ -33,6 +34,29 @@ class AboutScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
+                Row(
+                  children: <Widget>[
+                    const UsqueLogo(size: 56),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text(
+                            '快网',
+                            style: Theme.of(context).textTheme.titleLarge
+                                ?.copyWith(
+                                  color: Theme.of(context).colorScheme.primary,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                          ),
+                          Text(strings.get('app_version')),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
                 Text(strings.get('unofficial')),
                 const SizedBox(height: 8),
                 HintText(strings.get('trademark_attribution')),

@@ -84,10 +84,10 @@ class UsqueColors {
   static const Color orange = ember;
 
   /// Interactive accent, light theme. Reaches 4.5:1 on white.
-  static const Color ember = Color(0xFFC2500C);
+  static const Color ember = Color(0xFFFF4D8D);
 
   /// Interactive accent, dark theme.
-  static const Color emberLight = Color(0xFFFFA45C);
+  static const Color emberLight = Color(0xFFFF7EB3);
 
   static const Color ink = Color(0xFF1C1B18);
   static const Color canvas = Color(0xFFF5F4F1);
@@ -225,7 +225,7 @@ class UsqueTokens extends ThemeExtension<UsqueTokens> {
     hairline: Color(0xFFE4E1DA),
     hairlineStrong: Color(0xFFCFCABF),
     brand: UsqueColors.ember,
-    brandSoft: Color(0xFFFFEDDD),
+    brandSoft: Color(0xFFFFE4EC),
     success: UsqueColors.success,
     caution: UsqueColors.caution,
     danger: UsqueColors.danger,
@@ -240,7 +240,7 @@ class UsqueTokens extends ThemeExtension<UsqueTokens> {
     hairline: Color(0xFF2A2A2F),
     hairlineStrong: Color(0xFF3C3C43),
     brand: UsqueColors.emberLight,
-    brandSoft: Color(0xFF2A1A0E),
+    brandSoft: Color(0xFF3A1226),
     success: UsqueColors.successLight,
     caution: UsqueColors.cautionLight,
     danger: UsqueColors.dangerLight,
@@ -262,12 +262,12 @@ class UsqueTheme {
     brightness: Brightness.light,
     primary: UsqueColors.ember,
     onPrimary: Color(0xFFFFFFFF),
-    primaryContainer: Color(0xFFFFE7D6),
-    onPrimaryContainer: Color(0xFF5C2200),
-    secondary: Color(0xFF7A5A3C),
+    primaryContainer: Color(0xFFFFE4EC),
+    onPrimaryContainer: Color(0xFF8A1645),
+    secondary: Color(0xFFB3456B),
     onSecondary: Color(0xFFFFFFFF),
-    secondaryContainer: Color(0xFFF3E8DC),
-    onSecondaryContainer: Color(0xFF3B2712),
+    secondaryContainer: Color(0xFFFFE4EC),
+    onSecondaryContainer: Color(0xFF4A0D26),
     tertiary: UsqueColors.inbound,
     onTertiary: Color(0xFFFFFFFF),
     tertiaryContainer: Color(0xFFD5EAF2),
@@ -292,20 +292,20 @@ class UsqueTheme {
     scrim: Color(0xFF000000),
     inverseSurface: Color(0xFF31302C),
     onInverseSurface: Color(0xFFF5F3EE),
-    inversePrimary: Color(0xFFFFB783),
+    inversePrimary: Color(0xFFFF7EB3),
     surfaceTint: Color(0x00000000),
   );
 
   static const ColorScheme _darkScheme = ColorScheme(
     brightness: Brightness.dark,
     primary: UsqueColors.emberLight,
-    onPrimary: Color(0xFF441800),
-    primaryContainer: Color(0xFF6B2C00),
-    onPrimaryContainer: Color(0xFFFFDBC4),
-    secondary: Color(0xFFD9C3AC),
+    onPrimary: Color(0xFF4A0D26),
+    primaryContainer: Color(0xFF6B1C3D),
+    onPrimaryContainer: Color(0xFFFFD9E6),
+    secondary: Color(0xFFFFB3CE),
     onSecondary: Color(0xFF3B2712),
-    secondaryContainer: Color(0xFF2E241A),
-    onSecondaryContainer: Color(0xFFF3E8DC),
+    secondaryContainer: Color(0xFF3A1226),
+    onSecondaryContainer: Color(0xFFFFE4EC),
     tertiary: UsqueColors.inboundLight,
     onTertiary: Color(0xFF00363F),
     tertiaryContainer: Color(0xFF124E5F),
