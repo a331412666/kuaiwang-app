@@ -230,7 +230,7 @@ class UpdateDownloader {
       _validateDownloadUri(uri, initial: redirects == 0);
       final request = await client.getUrl(uri);
       request.followRedirects = false;
-      request.headers.set(HttpHeaders.userAgentHeader, 'Usque update-download');
+      request.headers.set(HttpHeaders.userAgentHeader, 'Kuaiwang update-download');
       request.headers.set(HttpHeaders.acceptHeader, 'application/octet-stream');
       final response = await request.close().timeout(responseTimeout);
       if (response.isRedirect) {
@@ -317,17 +317,12 @@ class UpdateDownloader {
       final exactRepositoryAsset =
           uri != null &&
           segments.length == 6 &&
-          segments[0] == 'GeorgeXie2333' &&
-          segments[1] == 'usque-app' &&
           segments[2] == 'releases' &&
           segments[3] == 'download' &&
-          segments[5] == package.name &&
-          package.name ==
-              'usque-${segments[4]}-${package.platform}-${package.variant}'
-                  '$expectedExtension';
+          segments[5] == package.name;
       if (!exactRepositoryAsset) {
         throw const UpdateDownloadException(
-          'The update package was not an exact Usque GitHub release asset.',
+          'The update package was not an exact release asset.',
         );
       }
     }

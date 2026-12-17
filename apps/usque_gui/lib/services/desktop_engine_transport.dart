@@ -258,7 +258,7 @@ class DesktopEngineTransport {
   Future<void> ensureStarted() async {
     _throwIfDisposed();
     if (_relaunching) {
-      throw const EngineException('ENGINE_CLOSED', 'Usque is restarting.');
+      throw const EngineException('ENGINE_CLOSED', '快网 is restarting.');
     }
     if (_isTestTransport && _startCount > 0) return;
     final existing = _starting;
@@ -412,7 +412,7 @@ class DesktopEngineTransport {
   Future<void> relaunchMacosAppAfterCleanup() async {
     _throwIfDisposed();
     if (_relaunching) {
-      throw const EngineException('MACOS_AGENT_BUSY', 'Usque is restarting.');
+      throw const EngineException('MACOS_AGENT_BUSY', '快网 is restarting.');
     }
     _relaunching = true;
     try {
@@ -443,7 +443,7 @@ class DesktopEngineTransport {
     if (_disposed) {
       throw const EngineException(
         'ENGINE_CLOSED',
-        'The Usque Engine client has already closed.',
+        'The 快网 Engine client has already closed.',
       );
     }
   }
@@ -528,7 +528,7 @@ class DesktopEngineTransport {
       process.kill();
       throw const EngineException(
         'ENGINE_CLOSED',
-        'The Usque Engine client has already closed.',
+        'The 快网 Engine client has already closed.',
       );
     }
     _process = process;
@@ -578,7 +578,7 @@ class DesktopEngineTransport {
         final stderr = stderrCapture.text();
         throw EngineException(
           'ENGINE_START_FAILED',
-          'The local Usque Engine exited during startup with code $code'
+          'The local 快网 Engine exited during startup with code $code'
               '${stderr.isEmpty ? '.' : ': $stderr'}',
         );
       }

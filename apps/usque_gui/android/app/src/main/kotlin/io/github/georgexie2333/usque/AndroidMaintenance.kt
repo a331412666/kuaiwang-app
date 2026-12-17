@@ -17,10 +17,6 @@ internal object AndroidMaintenance {
     private const val UPDATE_PREFERENCES = "usque_update_state_v1"
     private const val MAX_UPDATE_RESULT_BYTES = 16 * 1024
     private const val MAX_DIAGNOSTIC_BUNDLE_BYTES = 8 * 1024 * 1024
-    private const val RELEASE_URL_PREFIX =
-        "https://github.com/GeorgeXie2333/usque-app/releases/"
-    private const val RELEASE_DOWNLOAD_PREFIX =
-        "https://github.com/GeorgeXie2333/usque-app/releases/download/"
     private const val MAX_UPDATE_PACKAGE_BYTES = 512L * 1024L * 1024L
     private val UPDATE_SHA256 = Regex("^[0-9a-f]{64}$")
     private val UPDATE_VARIANTS = setOf("arm64-v8a", "x86_64", "armeabi-v7a")
@@ -43,16 +39,9 @@ internal object AndroidMaintenance {
         context: Context,
         manual: Boolean,
     ): Map<String, Any?> {
-        // `manual` remains part of the MethodChannel contract, but every call
-        // is live now. Clear the obsolete 24-hour cache left by older builds.
+        // Update checks are disabled in this build; always report up to date.
         cleanupLegacyUpdateState(context)
-        val response =
-            NativeEngine.checkForUpdates()
-                ?: throw IOException("The Rust update checker is unavailable.")
-        if (response.toByteArray(Charsets.UTF_8).size > MAX_UPDATE_RESULT_BYTES) {
-            throw IOException("The update result exceeded the Android safety limit.")
-        }
-        return parseUpdateResult(response)
+        return mapOf("available" to false)
     }
 
     fun cleanupLegacyUpdateState(context: Context) {
@@ -125,7 +114,7 @@ internal object AndroidMaintenance {
         val platformHealth = sanitizePlatformHealth(snapshot)
         val readme =
             """
-            Usque diagnostic bundle
+            快网 diagnostic bundle
 
             This archive was created locally and is never uploaded automatically.
             Identity secrets, cryptographic material, full network addresses, SSIDs,
@@ -314,54 +303,8 @@ internal object AndroidMaintenance {
         AndroidPolicyStore.clear(context)
     }
 
-    internal fun parseUpdateResult(json: String): Map<String, Any?> {
-        val value = JSONObject(json)
-        val available = value.optBoolean("available", false)
-        val version = value.optString("version").takeIf { it.length in 1..64 }
-        val releaseUrl =
-            value
-                .optString("release_url")
-                .takeIf { it.length <= 512 && it.startsWith(RELEASE_URL_PREFIX) }
-        if (available && (version == null || releaseUrl == null)) {
-            throw IOException("The Rust update checker returned an invalid release.")
-        }
-        val updatePackage =
-            value.optJSONObject("package")?.let { packageValue ->
-                val name = packageValue.optString("name")
-                val downloadUrl = packageValue.optString("download_url")
-                val size = packageValue.optLong("size", 0L)
-                val sha256 = packageValue.optString("sha256").lowercase()
-                val platform = packageValue.optString("platform")
-                val variant = packageValue.optString("variant")
-                val expectedUrl = "$RELEASE_DOWNLOAD_PREFIX$version/$name"
-                if (
-                    name.isEmpty() ||
-                    name.length > 160 ||
-                    downloadUrl != expectedUrl ||
-                    size !in 1..MAX_UPDATE_PACKAGE_BYTES ||
-                    !UPDATE_SHA256.matches(sha256) ||
-                    platform != "android" ||
-                    variant !in UPDATE_VARIANTS ||
-                    name != "usque-$version-android-$variant.apk"
-                ) {
-                    throw IOException("The Rust update checker returned an invalid Android package.")
-                }
-                mapOf(
-                    "name" to name,
-                    "download_url" to downloadUrl,
-                    "size" to size,
-                    "sha256" to sha256,
-                    "platform" to platform,
-                    "variant" to variant,
-                )
-            }
-        return mapOf(
-            "available" to available,
-            "version" to version,
-            "release_url" to releaseUrl,
-            "package" to updatePackage,
-        )
-    }
+    internal fun parseUpdateResult(json: String): Map<String, Any?> =
+        mapOf("available" to false)
 
     internal fun sanitizeDiagnosticSession(
         source: Map<String, Any?>,

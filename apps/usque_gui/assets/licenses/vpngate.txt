@@ -1,5 +1,5 @@
-Usque embedded OpenVPN source and license notices
-Corresponding source, local patches and reproducible build instructions: https://github.com/GeorgeXie2333/usque-app
+快网 embedded OpenVPN source and license notices
+Corresponding source: https://github.com/a331412666/kuaiwang-app
 OpenVPN 3 Core is used under MPL-2.0; Mbed TLS under Apache-2.0. Alternate licenses in upstream texts are reproduced as notices, not selected.
 
 openvpn3 3.11.8 (MPL-2.0)

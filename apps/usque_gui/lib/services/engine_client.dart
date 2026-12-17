@@ -1415,7 +1415,7 @@ class MethodChannelEngineClient
     } on MissingPluginException {
       throw const EngineException(
         'ENGINE_UNAVAILABLE',
-        'The native Usque Engine is not available in this build yet.',
+        'The native 快网 Engine is not available in this build yet.',
       );
     } on PlatformException catch (error) {
       throw EngineException(

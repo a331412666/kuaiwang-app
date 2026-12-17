@@ -108,7 +108,7 @@ internal class AndroidUpdateInstaller(
         if (signerDigests(current) != signerDigests(archive)) {
             throw UpdateException(
                 "UPDATE_PACKAGE_SIGNER_MISMATCH",
-                "The update APK is not signed by the installed Usque identity.",
+                "The update APK is not signed by the installed 快网 identity.",
             )
         }
         ensureActive(cancelled)
@@ -310,7 +310,7 @@ internal class AndroidUpdateInstaller(
         if (apk.parentFile != root || apk.name != expectedName) {
             throw UpdateException(
                 "UPDATE_PACKAGE_INVALID",
-                "The update APK is outside Usque's private update cache.",
+                "The update APK is outside 快网's private update cache.",
             )
         }
         return apk

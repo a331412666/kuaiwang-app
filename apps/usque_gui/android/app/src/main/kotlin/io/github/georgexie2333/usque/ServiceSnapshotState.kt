@@ -289,8 +289,8 @@ internal class ServiceSnapshotState {
             }
 
             "degraded" -> {
-                unavailableIpVersion()?.let { "Connected, but $it is unavailable. Open Usque for details." }
-                    ?: "Connected, but some Internet access is limited. Open Usque for details."
+                unavailableIpVersion()?.let { "Connected, but $it is unavailable. Open 快网 for details." }
+                    ?: "Connected, but some Internet access is limited. Open 快网 for details."
             }
 
             "reconnecting" -> {
@@ -306,7 +306,7 @@ internal class ServiceSnapshotState {
             }
 
             else -> {
-                "Usque VPN"
+                "快网 VPN"
             }
         }
 
