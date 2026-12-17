@@ -16,6 +16,7 @@ import 'state/app_controller.dart';
 import 'state/window_frame.dart';
 import 'widgets/controller_selector.dart';
 import 'widgets/setup_handoff.dart';
+import 'widgets/startup_gate.dart';
 import 'widgets/tv_input_scope.dart';
 import 'widgets/window_titlebar.dart';
 
@@ -37,11 +38,13 @@ class UsqueBootstrap extends StatefulWidget {
     this.engine,
     this.updateDownloader,
     this.builder,
+    this.startupGate = false,
   });
 
   final EngineClient? engine;
   final UpdateDownloader? updateDownloader;
   final TransitionBuilder? builder;
+  final bool startupGate;
 
   @override
   State<UsqueBootstrap> createState() => _UsqueBootstrapState();
@@ -192,9 +195,12 @@ class _UsqueBootstrapState extends State<UsqueBootstrap>
                       child: child ?? const SizedBox.shrink(),
                     )
                   : child ?? const SizedBox.shrink();
+              final gated = widget.startupGate
+                  ? StartupGate(child: content)
+                  : content;
               return TickerMode(
                 enabled: view.uiVisible,
-                child: widget.builder?.call(context, content) ?? content,
+                child: widget.builder?.call(context, gated) ?? gated,
               );
             },
             home: !view.initialized

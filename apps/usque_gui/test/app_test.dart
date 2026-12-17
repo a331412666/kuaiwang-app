@@ -3113,7 +3113,7 @@ void main() {
     await tester.pumpWidget(UsqueBootstrap(engine: engine));
     await tester.pumpAndSettle();
 
-    expect(find.text('Welcome to Usque'), findsOneWidget);
+    expect(find.text('Welcome to 快网'), findsOneWidget);
 
     await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
@@ -3607,7 +3607,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(SafeArea), findsAtLeastNWidgets(2));
-    expect(find.text('Usque'), findsOneWidget);
+    expect(find.text('快网'), findsOneWidget);
     expect(
       find.byWidgetPredicate(
         (widget) =>
@@ -3867,7 +3867,7 @@ void main() {
     expect(railWidget.extended, isTrue);
     final Finder brand = find.descendant(
       of: rail,
-      matching: find.text('Usque'),
+      matching: find.text('快网'),
     );
     final Finder brandIcon = find.byWidgetPredicate(
       (widget) =>
@@ -3981,7 +3981,7 @@ void main() {
       // Application rows sit directly under the group label.
       expect(find.text('System integration'), findsNothing);
       expect(find.text('Updates'), findsNothing);
-      expect(find.text('Start Usque when you sign in'), findsOneWidget);
+      expect(find.text('Start 快网 when you sign in'), findsOneWidget);
       expect(find.text('Check for updates'), findsOneWidget);
       for (final row in [
         'Add Quick Settings Tile',

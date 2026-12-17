@@ -484,8 +484,12 @@ void main() {
       final kill = tester.getRect(
         find.byKey(const ValueKey('home-kill-switch')),
       );
+      final exitRegion = tester.getRect(
+        find.byKey(const ValueKey('home-exit-region')),
+      );
       expect(selected.top - card.top, lessThanOrEqualTo(24));
-      expect(kill.top - selected.bottom, lessThanOrEqualTo(20));
+      expect(exitRegion.top - selected.bottom, lessThanOrEqualTo(20));
+      expect(kill.top - exitRegion.bottom, lessThanOrEqualTo(20));
       expect(tester.getSize(link).height, greaterThanOrEqualTo(48));
       // With saved scenes the row opens a switcher; Profiles is its last entry.
       await tester.tap(link);
