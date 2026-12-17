@@ -2,20 +2,61 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import '../models/app_models.dart';
+
 /// Version compiled into the app; the build script passes `--dart-define`.
 const String kAppVersion = String.fromEnvironment(
   'APP_VERSION',
-  defaultValue: '4.5.0',
+  defaultValue: '4.6.0',
 );
 
 const String _kReleaseApiUrl =
     'https://api.github.com/repos/a331412666/kuaiwang-app/releases/latest';
 
 class ReleaseInfo {
-  const ReleaseInfo({required this.tag, required this.url});
+  const ReleaseInfo({required this.tag, required this.url, this.package});
 
   final String tag;
   final String url;
+  final UpdatePackage? package;
+}
+
+final RegExp _kSha256Hex = RegExp(r'^[0-9a-f]{64}$');
+
+String? _variantForAssetName(String name) {
+  final lower = name.toLowerCase();
+  if (lower.contains('arm64')) return 'arm64-v8a';
+  if (lower.contains('x86_64')) return 'x86_64';
+  if (lower.contains('armeabi')) return 'armeabi-v7a';
+  return null;
+}
+
+UpdatePackage? _parseUpdatePackage(Object? assets) {
+  if (assets is! List<dynamic>) return null;
+  for (final asset in assets) {
+    if (asset is! Map<String, dynamic>) continue;
+    final name = asset['name'];
+    final size = asset['size'];
+    final url = asset['browser_download_url'];
+    final digest = asset['digest'];
+    if (name is! String || url is! String || digest is! String) continue;
+    if (size is! int || size <= 0) continue;
+    if (!name.endsWith('.apk')) continue;
+    if (!digest.startsWith('sha256:')) continue;
+    final sha256 = digest.substring('sha256:'.length).toLowerCase();
+    if (!_kSha256Hex.hasMatch(sha256)) continue;
+    final variant = _variantForAssetName(name);
+    if (variant == null) continue;
+    return UpdatePackage(
+      name: name,
+      downloadUrl: url,
+      size: size,
+      sha256: sha256,
+      platform: 'android',
+      variant: variant,
+    );
+  }
+  return null;
 }
 
 /// Fetches the latest GitHub release, or returns null on any failure.
@@ -25,7 +66,7 @@ Future<ReleaseInfo?> fetchLatestRelease() async {
     final request = await client
         .getUrl(Uri.parse(_kReleaseApiUrl))
         .timeout(const Duration(seconds: 8));
-    request.headers.set(HttpHeaders.userAgentHeader, 'Kuaiwang-App/4.5.0');
+    request.headers.set(HttpHeaders.userAgentHeader, 'Kuaiwang-App/4.6.0');
     request.headers.set(HttpHeaders.acceptHeader, 'application/vnd.github+json');
     final response = await request.close().timeout(const Duration(seconds: 8));
     final body = await response
@@ -39,7 +80,11 @@ Future<ReleaseInfo?> fetchLatestRelease() async {
     final url = decoded['html_url'];
     if (tag is! String || tag.isEmpty) return null;
     if (url is! String || url.isEmpty) return null;
-    return ReleaseInfo(tag: tag, url: url);
+    return ReleaseInfo(
+      tag: tag,
+      url: url,
+      package: _parseUpdatePackage(decoded['assets']),
+    );
   } on Object {
     return null;
   } finally {

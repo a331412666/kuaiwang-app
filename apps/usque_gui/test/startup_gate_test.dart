@@ -2,9 +2,79 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:usque/models/app_models.dart';
+import 'package:usque/services/engine_client.dart';
 import 'package:usque/services/force_update_checker.dart';
 import 'package:usque/services/pin_lock.dart';
+import 'package:usque/services/update_downloader.dart';
 import 'package:usque/widgets/startup_gate.dart';
+
+class _NoopEngine implements EngineClient {
+  @override
+  Future<String> getUpdateCacheDirectory() async => '/cache';
+
+  @override
+  void dispose() {}
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _FakeUpdateDownloader extends UpdateDownloader {
+  _FakeUpdateDownloader({this.downloadBody}) : super(_NoopEngine());
+
+  Future<String> Function(UpdatePackage package, UpdateDownloadCancellation cancellation)? downloadBody;
+  final List<String> calls = <String>[];
+  final List<String?> discarded = <String?>[];
+  int downloadCount = 0;
+  String partialPath = '/cache/kuaiwang-v9.9.9-arm64.apk.part';
+  String finalPath = '/cache/kuaiwang-v9.9.9-arm64.apk';
+
+  @override
+  Future<String> download(
+    UpdatePackage package, {
+    required UpdateProgressCallback onProgress,
+    required UpdateDownloadCancellation cancellation,
+  }) async {
+    downloadCount += 1;
+    calls.add('download:${package.name}');
+    onProgress(package.size, package.size);
+    final body = downloadBody;
+    if (body != null) return body(package, cancellation);
+    return partialPath;
+  }
+
+  @override
+  Future<String> publish(String partialPath, UpdatePackage package) async {
+    calls.add('publish:$partialPath');
+    return finalPath;
+  }
+
+  @override
+  Future<void> discard(String? path) async {
+    discarded.add(path);
+  }
+
+  // The real queue is static and cross-test; keep gate tests isolated.
+  @override
+  Future<T> runExclusive<T>(Future<T> Function() operation) => operation();
+}
+
+UpdatePackage _testPackage() => UpdatePackage(
+  name: 'kuaiwang-v9.9.9-arm64.apk',
+  downloadUrl:
+      'https://github.com/a331412666/kuaiwang-app/releases/download/v9.9.9/kuaiwang-v9.9.9-arm64.apk',
+  size: 100,
+  sha256: 'a' * 64,
+  platform: 'android',
+  variant: 'arm64-v8a',
+);
+
+ReleaseInfo _testRelease({UpdatePackage? package}) => ReleaseInfo(
+  tag: 'v9.9.9',
+  url: 'https://github.com/a331412666/kuaiwang-app/releases/tag/v9.9.9',
+  package: package ?? _testPackage(),
+);
 
 String _hex(List<int> bytes) =>
     bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
@@ -330,5 +400,147 @@ void main() {
       expect(calls, 6);
       expect(find.text('GATE_CHILD'), findsOneWidget);
     });
+
+    testWidgets(
+      'required update downloads verifies and installs the package in place of the browser',
+      (tester) async {
+        final downloader = _FakeUpdateDownloader();
+        final package = _testPackage();
+        final verified = <(String, String, UpdatePackage)>[];
+        final installed = <(String, String, UpdatePackage)>[];
+        final opened = <Uri>[];
+        await tester.pumpWidget(
+          _wrap(
+            StartupGate(
+              verifyPin: (pin) async => pin == '0921',
+              checkUpdate: () async => _testRelease(package: package),
+              openUrl: (uri) async {
+                opened.add(uri);
+              },
+              updateDownloader: downloader,
+              verifyUpdatePackage: ({required path, required version, required package}) async {
+                verified.add((path, version, package));
+              },
+              installUpdatePackage: ({required path, required version, required package}) async {
+                installed.add((path, version, package));
+              },
+              child: const Text('GATE_CHILD'),
+            ),
+          ),
+        );
+        await _enterPin(tester, '0921');
+        await _tapConfirm(tester);
+        await tester.pumpAndSettle();
+        expect(find.text('发现新版本'), findsOneWidget);
+        expect(find.text('立即更新'), findsOneWidget);
+        expect(find.text('GATE_CHILD'), findsNothing);
+
+        await tester.tap(find.text('立即更新'));
+        for (var i = 0; i < 10 && installed.isEmpty; i++) {
+          await tester.pump();
+        }
+        await tester.pump();
+        expect(opened, isEmpty);
+        expect(downloader.calls, [
+          'download:${package.name}',
+          'publish:${downloader.partialPath}',
+        ]);
+        expect(verified, hasLength(1));
+        expect(verified.single.$1, downloader.partialPath);
+        expect(verified.single.$2, '9.9.9');
+        expect(verified.single.$3.name, package.name);
+        expect(installed, hasLength(1));
+        expect(installed.single.$1, downloader.finalPath);
+        expect(installed.single.$2, '9.9.9');
+        expect(installed.single.$3.name, package.name);
+        expect(find.text('请在系统安装界面确认安装'), findsOneWidget);
+        expect(find.text('GATE_CHILD'), findsNothing);
+      },
+    );
+
+    testWidgets('download progress is shown while the package streams', (
+      tester,
+    ) async {
+      final gate = Completer<String>();
+      final downloader = _FakeUpdateDownloader(
+        downloadBody: (package, cancellation) => gate.future,
+      );
+      final installed = <String>[];
+      await tester.pumpWidget(
+        _wrap(
+          StartupGate(
+            verifyPin: (pin) async => pin == '0921',
+            checkUpdate: () async => _testRelease(),
+            updateDownloader: downloader,
+            verifyUpdatePackage: ({required path, required version, required package}) async {},
+            installUpdatePackage: ({required path, required version, required package}) async {
+              installed.add(path);
+            },
+            child: const Text('GATE_CHILD'),
+          ),
+        ),
+      );
+      await _enterPin(tester, '0921');
+      await _tapConfirm(tester);
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('立即更新'));
+      await tester.pump();
+      try {
+        expect(find.textContaining('正在下载更新'), findsOneWidget);
+        expect(find.byType(LinearProgressIndicator), findsOneWidget);
+        expect(find.text('正在下载…'), findsOneWidget);
+        expect(find.text('GATE_CHILD'), findsNothing);
+        expect(installed, isEmpty);
+      } finally {
+        if (!gate.isCompleted) {
+          gate.complete(downloader.partialPath);
+        }
+        await tester.pumpAndSettle();
+      }
+      expect(installed, [downloader.finalPath]);
+      expect(find.text('请在系统安装界面确认安装'), findsOneWidget);
+      expect(find.text('GATE_CHILD'), findsNothing);
+    });
+
+    testWidgets(
+      'update failure shows a retry action and keeps the child blocked',
+      (tester) async {
+        final downloader = _FakeUpdateDownloader(
+          downloadBody: (package, cancellation) async {
+            throw const UpdateDownloadException('boom');
+          },
+        );
+        await tester.pumpWidget(
+          _wrap(
+            StartupGate(
+              verifyPin: (pin) async => pin == '0921',
+              checkUpdate: () async => _testRelease(),
+              updateDownloader: downloader,
+              verifyUpdatePackage: ({required path, required version, required package}) async {},
+              installUpdatePackage: ({required path, required version, required package}) async {},
+              child: const Text('GATE_CHILD'),
+            ),
+          ),
+        );
+        await _enterPin(tester, '0921');
+        await _tapConfirm(tester);
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.text('立即更新'));
+        await tester.pumpAndSettle();
+        expect(find.text('更新失败，请重试'), findsOneWidget);
+        expect(find.text('重试'), findsOneWidget);
+        expect(downloader.downloadCount, 1);
+        expect(find.text('GATE_CHILD'), findsNothing);
+
+        await tester.tap(find.text('重试'));
+        await tester.pumpAndSettle();
+        expect(downloader.downloadCount, 2);
+        expect(find.text('更新失败，请重试'), findsOneWidget);
+        expect(find.text('重试'), findsOneWidget);
+        expect(find.text('GATE_CHILD'), findsNothing);
+      },
+    );
   });
 }

@@ -405,7 +405,7 @@ internal class AndroidUpdateInstaller(
         internal fun sessionKey(sessionId: Int): String = "session_$sessionId"
 
         internal fun isManaged(file: File): Boolean =
-            file.name.startsWith("usque-v") &&
+            (file.name.startsWith("usque-v") || file.name.startsWith("kuaiwang-v")) &&
                 (file.name.endsWith(".apk") || file.name.endsWith(".apk.part"))
 
         internal fun variantForAbi(abi: String): String? {

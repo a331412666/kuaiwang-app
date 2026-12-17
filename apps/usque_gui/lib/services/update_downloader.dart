@@ -360,7 +360,7 @@ class UpdateDownloader {
 
   bool _isManagedFile(File file) {
     final name = file.uri.pathSegments.last;
-    return name.startsWith('usque-v') &&
+    return (name.startsWith('usque-v') || name.startsWith('kuaiwang-v')) &&
         (name.endsWith('.msi') ||
             name.endsWith('.apk') ||
             name.endsWith('.AppImage') ||

@@ -4,14 +4,30 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../models/app_models.dart';
 import '../services/force_update_checker.dart';
 import '../services/pin_lock.dart';
+import '../services/update_downloader.dart';
 
 typedef PinVerifier = Future<bool> Function(String pin);
 typedef UpdateChecker = Future<ReleaseInfo?> Function();
 typedef UrlOpener = Future<void> Function(Uri uri);
+typedef UpdatePackageVerifier =
+    Future<void> Function({
+      required String path,
+      required String version,
+      required UpdatePackage package,
+    });
+typedef UpdatePackageInstaller =
+    Future<void> Function({
+      required String path,
+      required String version,
+      required UpdatePackage package,
+    });
 
 enum _GatePhase { locked, checking, updateRequired, ready }
+
+enum _UpdateStage { idle, downloading, verifying, installing, failed }
 
 /// Startup gate: asks for the PIN, then checks for a mandatory update before
 /// letting the main UI ([child]) enter the widget tree.
@@ -22,12 +38,18 @@ class StartupGate extends StatefulWidget {
     this.verifyPin,
     this.checkUpdate,
     this.openUrl,
+    this.updateDownloader,
+    this.verifyUpdatePackage,
+    this.installUpdatePackage,
   });
 
   final Widget child;
   final PinVerifier? verifyPin;
   final UpdateChecker? checkUpdate;
   final UrlOpener? openUrl;
+  final UpdateDownloader? updateDownloader;
+  final UpdatePackageVerifier? verifyUpdatePackage;
+  final UpdatePackageInstaller? installUpdatePackage;
 
   @override
   State<StartupGate> createState() => _StartupGateState();
@@ -49,6 +71,16 @@ class _StartupGateState extends State<StartupGate>
   Timer? _lockoutTimer;
   bool _wasBackgrounded = false;
   int _session = 0;
+  _UpdateStage _updateStage = _UpdateStage.idle;
+  UpdateDownloadCancellation? _cancellation;
+  int _downloadedBytes = 0;
+  int _totalBytes = 0;
+  String? _updateError;
+
+  bool get _updateBusy =>
+      _updateStage == _UpdateStage.downloading ||
+      _updateStage == _UpdateStage.verifying ||
+      _updateStage == _UpdateStage.installing;
 
   @override
   void initState() {
@@ -59,6 +91,7 @@ class _StartupGateState extends State<StartupGate>
 
   @override
   void dispose() {
+    _cancellation?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     _lockoutTimer?.cancel();
     super.dispose();
@@ -86,12 +119,19 @@ class _StartupGateState extends State<StartupGate>
   void _relock() {
     if (!mounted) return;
     _session += 1;
+    final cancellation = _cancellation;
+    _cancellation = null;
+    cancellation?.cancel();
     setState(() {
       _phase = _GatePhase.locked;
       _release = null;
       _verifying = false;
       _pinError = false;
       _pin = '';
+      _updateStage = _UpdateStage.idle;
+      _downloadedBytes = 0;
+      _totalBytes = 0;
+      _updateError = null;
     });
     debugPrint('KUAIWANG_GATE relocked');
   }
@@ -190,9 +230,17 @@ class _StartupGateState extends State<StartupGate>
       return;
     }
     debugPrint('KUAIWANG_GATE update_required ${release.tag}');
+    final package = release.package;
+    if (package != null) {
+      debugPrint('KUAIWANG_GATE update_downloadable ${package.name}');
+    }
     setState(() {
       _release = release;
       _phase = _GatePhase.updateRequired;
+      _updateStage = _UpdateStage.idle;
+      _downloadedBytes = 0;
+      _totalBytes = package?.size ?? 0;
+      _updateError = null;
     });
   }
 
@@ -206,6 +254,109 @@ class _StartupGateState extends State<StartupGate>
       );
     } on Object {
       // Opening the browser can fail (no browser installed); stay blocked.
+    }
+  }
+
+  Future<void> _startUpdate() async {
+    final release = _release;
+    if (release == null || _updateBusy) return;
+    final package = release.package;
+    final downloader = widget.updateDownloader;
+    final verify = widget.verifyUpdatePackage;
+    final install = widget.installUpdatePackage;
+    if (package == null ||
+        downloader == null ||
+        verify == null ||
+        install == null) {
+      await _openRelease();
+      return;
+    }
+    final version = release.tag.startsWith('v') || release.tag.startsWith('V')
+        ? release.tag.substring(1)
+        : release.tag;
+    final session = _session;
+    final cancellation = UpdateDownloadCancellation();
+    _cancellation = cancellation;
+    setState(() {
+      _updateStage = _UpdateStage.downloading;
+      _downloadedBytes = 0;
+      _totalBytes = package.size;
+      _updateError = null;
+    });
+    debugPrint('KUAIWANG_GATE update_downloading ${package.name}');
+    try {
+      await downloader.runExclusive(() async {
+        String? partial;
+        try {
+          partial = await downloader.download(
+            package,
+            cancellation: cancellation,
+            onProgress: (downloaded, total) {
+              if (!mounted || session != _session) return;
+              setState(() {
+                _downloadedBytes = downloaded;
+                _totalBytes = total > 0 ? total : package.size;
+              });
+            },
+          );
+          if (!mounted || session != _session) {
+            await downloader.discard(partial);
+            return;
+          }
+          setState(() {
+            _updateStage = _UpdateStage.verifying;
+          });
+          debugPrint('KUAIWANG_GATE update_verifying');
+          await verify(path: partial, version: version, package: package);
+          if (!mounted || session != _session) {
+            await downloader.discard(partial);
+            return;
+          }
+          final published = await downloader.publish(partial, package);
+          partial = published;
+          if (!mounted || session != _session) {
+            await downloader.discard(published);
+            return;
+          }
+          setState(() {
+            _updateStage = _UpdateStage.installing;
+          });
+          debugPrint('KUAIWANG_GATE update_installing');
+          await install(path: published, version: version, package: package);
+        } on UpdateDownloadCancelled {
+          await downloader.discard(partial);
+          if (mounted && session == _session) {
+            setState(() {
+              _updateStage = _UpdateStage.idle;
+              _downloadedBytes = 0;
+              _updateError = null;
+            });
+          }
+        } on Object catch (error) {
+          try {
+            await downloader.discard(partial);
+          } on Object {
+            // Keep the primary failure; cleanup cannot leave the UI busy.
+          }
+          if (!mounted || session != _session) return;
+          setState(() {
+            _updateStage = _UpdateStage.failed;
+            _updateError = '更新失败，请重试';
+          });
+          debugPrint('KUAIWANG_GATE update_failed $error');
+        }
+      });
+    } on Object catch (error) {
+      if (!mounted || session != _session) return;
+      setState(() {
+        _updateStage = _UpdateStage.failed;
+        _updateError = '更新失败，请重试';
+      });
+      debugPrint('KUAIWANG_GATE update_failed $error');
+    } finally {
+      if (session == _session) {
+        _cancellation = null;
+      }
     }
   }
 
@@ -371,6 +522,12 @@ class _StartupGateState extends State<StartupGate>
     );
   }
 
+  String _downloadLabel() {
+    if (_totalBytes <= 0) return '正在下载更新…';
+    final percent = (_downloadedBytes * 100 / _totalBytes).clamp(0, 100).round();
+    return '正在下载更新 $percent%';
+  }
+
   Widget _buildUpdateScreen(BuildContext context) {
     final theme = Theme.of(context);
     final release = _release;
@@ -408,13 +565,60 @@ class _StartupGateState extends State<StartupGate>
                       textAlign: TextAlign.center,
                       style: theme.textTheme.bodyLarge,
                     ),
+                    if (_updateStage == _UpdateStage.downloading) ...<Widget>[
+                      const SizedBox(height: 16),
+                      LinearProgressIndicator(
+                        value: _totalBytes > 0
+                            ? (_downloadedBytes / _totalBytes).clamp(0.0, 1.0)
+                            : null,
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        _downloadLabel(),
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodyMedium,
+                      ),
+                    ] else if (_updateStage == _UpdateStage.verifying) ...<Widget>[
+                      const SizedBox(height: 16),
+                      const LinearProgressIndicator(),
+                      const SizedBox(height: 8),
+                      Text(
+                        '正在校验更新包…',
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodyMedium,
+                      ),
+                    ] else if (_updateStage == _UpdateStage.installing) ...<Widget>[
+                      const SizedBox(height: 16),
+                      Text(
+                        '请在系统安装界面确认安装',
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodyMedium,
+                      ),
+                    ] else if (_updateStage == _UpdateStage.failed) ...<Widget>[
+                      const SizedBox(height: 16),
+                      Text(
+                        _updateError ?? '更新失败，请重试',
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: theme.colorScheme.error,
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: 24),
                     FilledButton(
-                      onPressed: _openRelease,
-                      child: const Text('立即更新'),
+                      key: const ValueKey('update-action'),
+                      onPressed: _updateBusy ? null : _startUpdate,
+                      child: Text(switch (_updateStage) {
+                        _UpdateStage.idle => '立即更新',
+                        _UpdateStage.failed => '重试',
+                        _UpdateStage.downloading => '正在下载…',
+                        _UpdateStage.verifying => '正在校验…',
+                        _UpdateStage.installing => '等待安装确认…',
+                      }),
                     ),
                     const SizedBox(height: 12),
                     OutlinedButton(
+                      key: const ValueKey('update-exit'),
                       onPressed: () {
                         SystemNavigator.pop();
                       },

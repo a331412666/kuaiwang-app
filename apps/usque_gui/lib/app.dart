@@ -53,15 +53,16 @@ class UsqueBootstrap extends StatefulWidget {
 class _UsqueBootstrapState extends State<UsqueBootstrap>
     with WidgetsBindingObserver {
   late final AppController controller;
+  late final EngineClient _engine;
+  late final UpdateDownloader _updateDownloader;
   late final PlatformShellBridge shellBridge;
 
   @override
   void initState() {
     super.initState();
-    controller = AppController(
-      widget.engine ?? createDefaultEngineClient(),
-      updateDownloader: widget.updateDownloader,
-    );
+    _engine = widget.engine ?? createDefaultEngineClient();
+    _updateDownloader = widget.updateDownloader ?? UpdateDownloader(_engine);
+    controller = AppController(_engine, updateDownloader: _updateDownloader);
     controller.noteSystemLocale(
       WidgetsBinding.instance.platformDispatcher.locale,
     );
@@ -196,7 +197,12 @@ class _UsqueBootstrapState extends State<UsqueBootstrap>
                     )
                   : child ?? const SizedBox.shrink();
               final gated = widget.startupGate
-                  ? StartupGate(child: content)
+                  ? StartupGate(
+                      updateDownloader: _updateDownloader,
+                      verifyUpdatePackage: _engine.verifyUpdatePackage,
+                      installUpdatePackage: _engine.installUpdatePackage,
+                      child: content,
+                    )
                   : content;
               return TickerMode(
                 enabled: view.uiVisible,
