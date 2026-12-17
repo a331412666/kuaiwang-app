@@ -79,7 +79,7 @@ use windows_sys::Win32::{
     },
 };
 
-const AGENT_PIPE_NAME: &str = r"\\.\pipe\com.kuaiwang.agent.v1";
+const AGENT_PIPE_NAME: &str = r"\\.\pipe\io.github.georgexie2333.usque.agent.v1";
 const AGENT_PROTOCOL_VERSION: u32 = 3;
 const MAX_AGENT_FRAME_BYTES: usize = 64 * 1024;
 const AGENT_START_TIMEOUT: Duration = Duration::from_secs(30);
@@ -3373,7 +3373,7 @@ struct ScmAgentServiceController {
 impl ScmAgentServiceController {
     fn production() -> Self {
         Self {
-            service_name: Arc::from("KuaiwangAgent"),
+            service_name: Arc::from("UsqueAgent"),
         }
     }
 }
@@ -3450,7 +3450,7 @@ fn ensure_service_started_sync(
                 {
                     return Ok(());
                 }
-                return Err(classify_service_error("start KuaiwangAgent", error));
+                return Err(classify_service_error("start UsqueAgent", error));
             }
             SERVICE_STOP_PENDING => {
                 if std::time::Instant::now() >= deadline {
@@ -3486,7 +3486,7 @@ fn open_agent_service(
     let name = wide(service_name);
     // SAFETY: name is null-terminated and manager is a live SCM handle.
     let service = OwnedScHandle::new(unsafe { OpenServiceW(manager.0, name.as_ptr(), access) })
-        .map_err(|error| classify_service_error("open KuaiwangAgent", error))?;
+        .map_err(|error| classify_service_error("open UsqueAgent", error))?;
     Ok((manager, service))
 }
 
@@ -3507,7 +3507,7 @@ fn query_service_status(
     } == 0
     {
         return Err(classify_service_error(
-            "query KuaiwangAgent status",
+            "query UsqueAgent status",
             io::Error::last_os_error(),
         ));
     }
@@ -3560,22 +3560,22 @@ fn wide(value: &str) -> Vec<u16> {
 
 #[derive(Debug, thiserror::Error)]
 pub(crate) enum AgentServiceControlError {
-    #[error("Windows denied permission to start the Kuaiwang Agent service")]
+    #[error("Windows denied permission to start the Usque Agent service")]
     AccessDenied,
-    #[error("the Kuaiwang Agent service is disabled")]
+    #[error("the Usque Agent service is disabled")]
     Disabled,
-    #[error("the Kuaiwang Agent service is not installed")]
+    #[error("the Usque Agent service is not installed")]
     Missing,
-    #[error("the Kuaiwang Agent service is marked for deletion")]
+    #[error("the Usque Agent service is marked for deletion")]
     MarkedForDelete,
-    #[error("the Service Control Manager timed out while starting Kuaiwang Agent")]
+    #[error("the Service Control Manager timed out while starting Usque Agent")]
     RequestTimeout,
-    #[error("the Kuaiwang Agent service entered unsupported state {0}")]
+    #[error("the Usque Agent service entered unsupported state {0}")]
     UnexpectedState(u32),
-    #[error("the Kuaiwang Agent service did not become ready before timeout (state {state})")]
+    #[error("the Usque Agent service did not become ready before timeout (state {state})")]
     Timeout { state: u32 },
     #[error(
-        "the Kuaiwang Agent service stopped before its pipe became ready (Win32 {win32_exit_code}, service {service_exit_code})"
+        "the Usque Agent service stopped before its pipe became ready (Win32 {win32_exit_code}, service {service_exit_code})"
     )]
     Stopped {
         win32_exit_code: u32,

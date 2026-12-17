@@ -1,19 +1,19 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kuaiwang/core/app_strings.dart';
-import 'package:kuaiwang/core/chain_exit_presentation.dart';
-import 'package:kuaiwang/models/app_models.dart';
-import 'package:kuaiwang/widgets/common.dart' show StatusTone;
+import 'package:usque/core/app_strings.dart';
+import 'package:usque/core/chain_exit_presentation.dart';
+import 'package:usque/models/app_models.dart';
+import 'package:usque/widgets/common.dart' show StatusTone;
 
 import 'chain_proxy_test.dart' show imported;
 import 'vpngate_test.dart' show server;
 
-KuaiwangProfile _profile({
+UsqueProfile _profile({
   bool enabled = false,
   ChainSource source = ChainSource.openvpnCustom,
   String? profileId,
   bool gateSelection = false,
 }) {
-  final base = KuaiwangProfile.defaultProfile();
+  final base = UsqueProfile.defaultProfile();
   return source == ChainSource.vpnGate
       ? base.copyWith(
           vpnGate: VpnGateSettings(

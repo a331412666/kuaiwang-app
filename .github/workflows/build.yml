@@ -405,7 +405,7 @@ jobs:
       - name: Preserve matching Windows Flutter symbols separately
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: kuaiwang-flutter-symbols-windows-${{ matrix.variant }}
+          name: usque-flutter-symbols-windows-${{ matrix.variant }}
           path: ${{ runner.temp }}/flutter-symbol-archives
           if-no-files-found: error
           retention-days: 90
@@ -608,7 +608,7 @@ jobs:
       - name: Preserve matching Android Flutter symbols separately
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: kuaiwang-flutter-symbols-android
+          name: usque-flutter-symbols-android
           path: ${{ runner.temp }}/flutter-symbol-archives
           if-no-files-found: error
           retention-days: 90

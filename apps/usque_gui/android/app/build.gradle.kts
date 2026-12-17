@@ -8,7 +8,7 @@ plugins {
 }
 
 android {
-    namespace = "com.kuaiwang"
+    namespace = "io.github.georgexie2333.usque"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = "29.0.14206865"
 

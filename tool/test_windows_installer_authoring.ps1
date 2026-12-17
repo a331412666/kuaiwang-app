@@ -178,7 +178,7 @@ try {
             "-define", "ProductCode=$productCode",
             "-define", "Variant=$Variant",
             "-define", "SignerSha256=$signer",
-            "-define", "IconPath=$(Join-Path $repositoryRoot 'assets/branding/kuaiwang-app-icon.ico')",
+            "-define", "IconPath=$(Join-Path $repositoryRoot 'assets/branding/usque-app-icon.ico')",
             "-define", "LicensePath=$(Join-Path $repositoryRoot 'packaging/windows/LICENSE.rtf')",
             "-define", "UsqueLocalizationPath=$include",
             "-define", "UsqueQuietUninstallScript=$quietUninstallScript",
@@ -226,7 +226,7 @@ try {
         -ext "WixToolset.BootstrapperApplications.wixext/5.0.2" `
         -define "DisplayVersion=$version" -define "BundleVersion=$version" `
         -define "BundleUpgradeCode=$bundleUpgradeCode" -define "Variant=$Variant" `
-        -define "IconPath=$(Join-Path $repositoryRoot 'assets/branding/kuaiwang-app-icon.ico')" `
+        -define "IconPath=$(Join-Path $repositoryRoot 'assets/branding/usque-app-icon.ico')" `
         -define "BootstrapperPath=$bootstrapper" `
         -define "LicensePath=$(Join-Path $repositoryRoot 'packaging/windows/LICENSE.rtf')" `
         -define "MsiPath=$baseMsi" -define "TransformDirectory=$transformDirectory" `

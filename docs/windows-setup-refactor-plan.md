@@ -95,14 +95,14 @@ All five batches were implemented on 2026-11-06.
   the Dart token it mirrors, seven derived colours with their formulas and the
   shared metrics. `tool/generate_windows_setup_tokens.py` writes the
   checked-in `setup_tokens.h` and `tokens_generated.rs`; its test rejects stale
-  projections and any value that differs from `kuaiwang_theme.dart`.
+  projections and any value that differs from `usque_theme.dart`.
 - `crates/usque-uninstall/src/paint.rs` and
   `packaging/windows/bootstrapper/paint.h` implement the same pure,
   anti-aliased rasterizer, bar renderer, bar motion and button roles, each
   with its own tests. Text stays native GDI.
 - Progress: a 6-pixel pill with a hairline track and primary fill. The waiting
-  segment travels over `KuaiwangMotion.scan`; values ease over
-  `KuaiwangMotion.base`; after 1.2 seconds without progress a soft highlight
+  segment travels over `UsqueMotion.scan`; values ease over
+  `UsqueMotion.base`; after 1.2 seconds without progress a soft highlight
   moves across the fill; rollback uses the caution tone. With client-area
   animation off, values jump and nothing moves. The native control still owns
   range, value and marquee state for accessibility; only its painting and
@@ -125,7 +125,7 @@ window opens where the setup window was, and the failure page keeps **Back**.
 
 - Setup's working page shows `working_note` ("keep this window open") instead
   of the install scope the user already accepted, and its step line names the
-  MSI phase: preparing, closing Kuaiwang, updating program files, setting up the
+  MSI phase: preparing, closing Usque, updating program files, setting up the
   background service, removing the previous version, restoring network
   settings or finishing. `SetupStepKey` maps actions per context, so a fresh
   installation never claims to close or remove an older version, and unlisted

@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:kuaiwang/core/chain_strings.dart';
-import 'package:kuaiwang/models/app_models.dart';
-import 'package:kuaiwang/screens/proxy_section.dart';
-import 'package:kuaiwang/screens/shell_screen.dart';
-import 'package:kuaiwang/screens/vpn_gate_chain_editor.dart';
-import 'package:kuaiwang/state/app_controller.dart';
+import 'package:usque/core/chain_strings.dart';
+import 'package:usque/models/app_models.dart';
+import 'package:usque/screens/proxy_section.dart';
+import 'package:usque/screens/shell_screen.dart';
+import 'package:usque/screens/vpn_gate_chain_editor.dart';
+import 'package:usque/state/app_controller.dart';
 
 import 'ui_workflow_test.dart' show workflowHost;
 import 'vpngate_test.dart' show GateEngine, server;

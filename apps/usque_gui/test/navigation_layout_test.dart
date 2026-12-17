@@ -7,15 +7,15 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kuaiwang/core/app_strings.dart';
-import 'package:kuaiwang/core/kuaiwang_theme.dart';
-import 'package:kuaiwang/models/app_models.dart';
-import 'package:kuaiwang/screens/advanced_settings_screen.dart';
-import 'package:kuaiwang/screens/diagnostics_screen.dart';
-import 'package:kuaiwang/screens/proxy_screen.dart';
-import 'package:kuaiwang/screens/shell_screen.dart';
-import 'package:kuaiwang/services/engine_client.dart';
-import 'package:kuaiwang/state/app_controller.dart';
+import 'package:usque/core/app_strings.dart';
+import 'package:usque/core/usque_theme.dart';
+import 'package:usque/models/app_models.dart';
+import 'package:usque/screens/advanced_settings_screen.dart';
+import 'package:usque/screens/diagnostics_screen.dart';
+import 'package:usque/screens/proxy_screen.dart';
+import 'package:usque/screens/shell_screen.dart';
+import 'package:usque/services/engine_client.dart';
+import 'package:usque/state/app_controller.dart';
 
 import 'app_test.dart' show FakeEngineClient;
 
@@ -148,7 +148,7 @@ void main() {
               key: ValueKey<String>(
                 'nav-${size.width}-$textScaleFactor-${preference.name}',
               ),
-              theme: KuaiwangTheme.light(),
+              theme: UsqueTheme.light(),
               locale: locale,
               supportedLocales: <Locale>[locale],
               localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
@@ -250,7 +250,7 @@ void main() {
           await tester.pumpWidget(
             MaterialApp(
               key: ValueKey<String>('rail-${preference.name}'),
-              theme: KuaiwangTheme.light(),
+              theme: UsqueTheme.light(),
               locale: locale,
               supportedLocales: <Locale>[locale],
               localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
@@ -356,7 +356,7 @@ void main() {
           await tester.pumpWidget(const SizedBox.shrink());
           await tester.pumpWidget(
             MaterialApp(
-              theme: rtl ? KuaiwangTheme.dark() : KuaiwangTheme.light(),
+              theme: rtl ? UsqueTheme.dark() : UsqueTheme.light(),
               locale: locale,
               supportedLocales: [locale],
               localizationsDelegates: const [

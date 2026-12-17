@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../core/kuaiwang_motion.dart';
+import '../core/usque_motion.dart';
 
 /// [IndexedStack] with a fade-through between sections.
 ///
@@ -13,7 +13,7 @@ class AnimatedIndexStack extends StatefulWidget {
   const AnimatedIndexStack({
     required this.index,
     required this.children,
-    this.duration = KuaiwangMotion.gentle,
+    this.duration = UsqueMotion.gentle,
     super.key,
   });
 
@@ -34,11 +34,11 @@ class _AnimatedIndexStackState extends State<AnimatedIndexStack>
   );
   late final CurvedAnimation _enter = CurvedAnimation(
     parent: _controller,
-    curve: const Interval(0.25, 1, curve: KuaiwangMotion.emphasized),
+    curve: const Interval(0.25, 1, curve: UsqueMotion.emphasized),
   );
   late final CurvedAnimation _leave = CurvedAnimation(
     parent: _controller,
-    curve: const Interval(0, 0.45, curve: KuaiwangMotion.exit),
+    curve: const Interval(0, 0.45, curve: UsqueMotion.exit),
   );
   late final Animation<double> _leaveOpacity = Tween<double>(
     begin: 1,
@@ -65,7 +65,7 @@ class _AnimatedIndexStackState extends State<AnimatedIndexStack>
     _outgoing = _incoming;
     _incoming = widget.index;
     _controller
-      ..duration = KuaiwangMotion.of(context, widget.duration)
+      ..duration = UsqueMotion.of(context, widget.duration)
       ..forward(from: 0).whenComplete(() {
         if (mounted) {
           setState(() => _outgoing = null);

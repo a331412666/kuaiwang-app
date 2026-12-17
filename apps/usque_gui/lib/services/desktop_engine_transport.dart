@@ -11,7 +11,7 @@ import 'engine_client.dart';
 import 'gui_startup_observation.dart';
 
 const String _pipePrefix =
-    r'\\.\pipe\com.kuaiwang.engine.v1-ui-';
+    r'\\.\pipe\io.github.georgexie2333.usque.engine.v1-ui-';
 const Duration _windowsEngineReadyTimeout = Duration(seconds: 30);
 const int _maximumStartupStderrBytes = 4096;
 
@@ -89,10 +89,10 @@ class DesktopEngineTransport {
        _fixedEndpoint = 'test-endpoint';
 
   static const MethodChannel _nativeTransport = MethodChannel(
-    'com.kuaiwang/engine',
+    'io.github.georgexie2333.usque/engine',
   );
   static const EventChannel _nativeEvents = EventChannel(
-    'com.kuaiwang/engine_events',
+    'io.github.georgexie2333.usque/engine_events',
   );
 
   final Future<Uint8List> Function(Uint8List request)? _testExchange;
@@ -219,7 +219,7 @@ class DesktopEngineTransport {
         .listen(
           (Object? value) {
             if (value is! Uint8List) {
-              debugPrint('Kuaiwang: ignored invalid engine event frame type.');
+              debugPrint('Usque: ignored invalid engine event frame type.');
               return;
             }
             if (!controller.isClosed) {
@@ -620,7 +620,7 @@ class DesktopEngineTransport {
       throw EngineException(
         error.code,
         error.message ??
-            'The local Kuaiwang Engine did not create its Named Pipe in time.',
+            'The local Usque Engine did not create its Named Pipe in time.',
       );
     }
   }
@@ -740,14 +740,14 @@ String _configPath() {
         'LOCALAPPDATA is unavailable.',
       );
     }
-    return '$localAppData${Platform.pathSeparator}Kuaiwang'
+    return '$localAppData${Platform.pathSeparator}Usque'
         '${Platform.pathSeparator}config.json';
   }
   final home = Platform.environment['HOME'];
   if (home == null || home.isEmpty) {
     throw const EngineException('APP_DATA_UNAVAILABLE', 'HOME is unavailable.');
   }
-  return '$home/Library/Application Support/Kuaiwang/config.json';
+  return '$home/Library/Application Support/Usque/config.json';
 }
 
 String _macSocketPath() {
@@ -755,7 +755,7 @@ String _macSocketPath() {
   if (home == null || home.isEmpty) {
     throw const EngineException('APP_DATA_UNAVAILABLE', 'HOME is unavailable.');
   }
-  return '$home/Library/Caches/Kuaiwang/engine-$pid.sock';
+  return '$home/Library/Caches/Usque/engine-$pid.sock';
 }
 
 /// XDG paths are absolute; relative environment values are ignored by spec.
@@ -779,7 +779,7 @@ String linuxSocketPath(Map<String, String> environment, {int? effectiveUid}) {
   if (effectiveUid == 0) {
     throw const EngineException(
       'LINUX_USER_SESSION_REQUIRED',
-      'Kuaiwang cannot run as root.',
+      'Usque cannot run as root.',
     );
   }
   final runtime = environment['XDG_RUNTIME_DIR'];

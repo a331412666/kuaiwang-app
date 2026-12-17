@@ -234,7 +234,7 @@ async fn run(
     info!(
         profiles = config.profiles.len(),
         active_profile = ?config.active_profile_id,
-        "Kuaiwang control service initialized"
+        "Usque control service initialized"
     );
 
     #[cfg(windows)]

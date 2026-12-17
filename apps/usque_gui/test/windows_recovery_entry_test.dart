@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:kuaiwang/app.dart';
-import 'package:kuaiwang/models/app_models.dart';
-import 'package:kuaiwang/state/app_controller.dart';
+import 'package:usque/app.dart';
+import 'package:usque/models/app_models.dart';
+import 'package:usque/state/app_controller.dart';
 
 import 'app_test.dart' show FakeEngineClient;
 
@@ -26,7 +26,7 @@ void main() {
     tester,
   ) async {
     final engine = FakeEngineClient()..current = exhausted;
-    await tester.pumpWidget(KuaiwangBootstrap(engine: engine));
+    await tester.pumpWidget(UsqueBootstrap(engine: engine));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Retry'));
     await tester.pumpAndSettle();

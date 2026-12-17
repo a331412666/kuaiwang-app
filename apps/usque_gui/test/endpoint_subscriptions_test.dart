@@ -5,22 +5,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:kuaiwang/dev/preview_engine.dart';
-import 'package:kuaiwang/dev/preview_update_downloader.dart';
-import 'package:kuaiwang/models/app_models.dart';
-import 'package:kuaiwang/models/endpoint_subscriptions.dart';
-import 'package:kuaiwang/models/scenarios.dart';
-import 'package:kuaiwang/screens/advanced_settings_screen.dart';
-import 'package:kuaiwang/screens/profiles_screen.dart' show AccountsScreen;
-import 'package:kuaiwang/screens/scenario_editor_screen.dart';
-import 'package:kuaiwang/screens/shell_screen.dart';
-import 'package:kuaiwang/services/control_codec.dart';
-import 'package:kuaiwang/services/desktop_engine_client.dart';
-import 'package:kuaiwang/services/engine_client.dart';
-import 'package:kuaiwang/state/app_controller.dart';
-import 'package:kuaiwang/state/endpoint_subscriptions_controller.dart';
-import 'package:kuaiwang/widgets/endpoint_fields.dart';
-import 'package:kuaiwang/widgets/zero_trust_endpoint_warning.dart';
+import 'package:usque/dev/preview_engine.dart';
+import 'package:usque/dev/preview_update_downloader.dart';
+import 'package:usque/models/app_models.dart';
+import 'package:usque/models/endpoint_subscriptions.dart';
+import 'package:usque/models/scenarios.dart';
+import 'package:usque/screens/advanced_settings_screen.dart';
+import 'package:usque/screens/profiles_screen.dart' show AccountsScreen;
+import 'package:usque/screens/scenario_editor_screen.dart';
+import 'package:usque/screens/shell_screen.dart';
+import 'package:usque/services/control_codec.dart';
+import 'package:usque/services/desktop_engine_client.dart';
+import 'package:usque/services/engine_client.dart';
+import 'package:usque/state/app_controller.dart';
+import 'package:usque/state/endpoint_subscriptions_controller.dart';
+import 'package:usque/widgets/endpoint_fields.dart';
+import 'package:usque/widgets/zero_trust_endpoint_warning.dart';
 
 import 'endpoint_selection_test.dart'
     show apply, choose, decodeProfile, response;
@@ -33,7 +33,7 @@ class SubscriptionTestEngine extends SceneEngine
     implements EndpointSubscriptionClient {
   SubscriptionTestEngine() {
     storedIdentityStatuses = {
-      KuaiwangProfile.defaultProfileId: const ProfileIdentityStatus(
+      UsqueProfile.defaultProfileId: const ProfileIdentityStatus(
         state: ProfileIdentityState.ready,
         provider: IdentityProvider.consumer,
         licenseState: LicenseState.free,
@@ -216,7 +216,7 @@ class SubscriptionTestEngine extends SceneEngine
   Future<NetworkSettingsState> saveNetworkSettings(
     String operationId,
     String accountId,
-    KuaiwangProfile values,
+    UsqueProfile values,
     List<String> changedFields,
   ) async {
     lastNetworkChangedFields = changedFields;
@@ -608,15 +608,15 @@ void main() {
   );
 
   test(
-    'KuaiwangProfile, ControlCodec, and RPC timeouts round-trip append-only subscription fields',
+    'UsqueProfile, ControlCodec, and RPC timeouts round-trip append-only subscription fields',
     () {
       const subId = '11111111-1111-4111-8111-111111111111';
-      final profile = KuaiwangProfile.defaultProfile().copyWith(
+      final profile = UsqueProfile.defaultProfile().copyWith(
         endpointSelection: EndpointSelection.custom,
         endpointSubscriptionId: subId,
       );
       expect(
-        KuaiwangProfile.fromMap(profile.toMap()).endpointSubscriptionId,
+        UsqueProfile.fromMap(profile.toMap()).endpointSubscriptionId,
         subId,
       );
       expect(
@@ -631,7 +631,7 @@ void main() {
         isNull,
       );
       expect(
-        networkSettingsChangedFields(KuaiwangProfile.defaultProfile(), profile),
+        networkSettingsChangedFields(UsqueProfile.defaultProfile(), profile),
         contains('endpoint.subscription_id'),
       );
 
@@ -800,7 +800,7 @@ void main() {
         ..selected = 'scene-a'
         ..activeSubByTier['free'] = 'sub-free-a';
       engine.storedProfiles = [
-        KuaiwangProfile.defaultProfile().copyWith(
+        UsqueProfile.defaultProfile().copyWith(
           endpointSelection: EndpointSelection.custom,
           endpointSubscriptionId: 'sub-free-a',
         ),
@@ -870,7 +870,7 @@ void main() {
     (tester) async {
       final engine = SubscriptionTestEngine()
         ..storedIdentityStatuses = {
-          KuaiwangProfile.defaultProfileId: const ProfileIdentityStatus(
+          UsqueProfile.defaultProfileId: const ProfileIdentityStatus(
             state: ProfileIdentityState.ready,
             provider: IdentityProvider.zeroTrust,
             licenseState: LicenseState.notApplicable,
@@ -950,13 +950,13 @@ void main() {
         },
       };
       engine.storedProfiles = [
-        KuaiwangProfile.defaultProfile().copyWith(
+        UsqueProfile.defaultProfile().copyWith(
           id: 'free-id',
           name: 'Free',
           endpointSelection: EndpointSelection.custom,
           endpointSubscriptionId: 'sub-free-a',
         ),
-        KuaiwangProfile.defaultProfile().copyWith(
+        UsqueProfile.defaultProfile().copyWith(
           id: 'unverified-id',
           name: 'Unverified',
         ),
@@ -1070,8 +1070,8 @@ void main() {
     (tester) async {
       final engine = SubscriptionTestEngine()
         ..storedProfiles = [
-          KuaiwangProfile.defaultProfile().copyWith(id: 'acc-1', name: 'One'),
-          KuaiwangProfile.defaultProfile().copyWith(id: 'acc-2', name: 'Two'),
+          UsqueProfile.defaultProfile().copyWith(id: 'acc-1', name: 'One'),
+          UsqueProfile.defaultProfile().copyWith(id: 'acc-2', name: 'Two'),
         ]
         ..storedActiveProfileId = 'acc-1'
         ..storedIdentityStatuses = {
@@ -1191,7 +1191,7 @@ void main() {
     'Advanced Settings and Scenario Editor filter subscriptions by tier and surface deleted/mismatched notices in Scenes list',
     (tester) async {
       final engine = SubscriptionTestEngine();
-      final missingSubProfile = KuaiwangProfile.defaultProfile().copyWith(
+      final missingSubProfile = UsqueProfile.defaultProfile().copyWith(
         endpointSelection: EndpointSelection.custom,
         endpointSubscriptionId: 'deleted-sub-id',
       );
@@ -1207,7 +1207,7 @@ void main() {
           'name': 'ZT Sub on Free Scene',
           'revision': 'r2',
           'settings': ScenarioSettings.fromProfile(
-            KuaiwangProfile.defaultProfile().copyWith(
+            UsqueProfile.defaultProfile().copyWith(
               endpointSelection: EndpointSelection.custom,
               endpointSubscriptionId: 'sub-zt',
             ),
@@ -1267,7 +1267,7 @@ void main() {
               'name': 'Free Sub Scene',
               'revision': 'r3',
               'settings': ScenarioSettings.fromProfile(
-                KuaiwangProfile.defaultProfile().copyWith(
+                UsqueProfile.defaultProfile().copyWith(
                   endpointSelection: EndpointSelection.custom,
                   endpointSubscriptionId: 'sub-free-b',
                 ),
@@ -1292,7 +1292,7 @@ void main() {
           'revision': 'r1',
           'bound_account_id': null,
           'settings': ScenarioSettings.fromProfile(
-            KuaiwangProfile.defaultProfile().copyWith(
+            UsqueProfile.defaultProfile().copyWith(
               endpointSelection: EndpointSelection.custom,
               endpointPort: 8443,
             ),
@@ -1342,7 +1342,7 @@ void main() {
     (tester) async {
       final engine = SubscriptionTestEngine();
       engine.storedProfiles = [
-        KuaiwangProfile.defaultProfile().copyWith(
+        UsqueProfile.defaultProfile().copyWith(
           endpointSelection: EndpointSelection.custom,
           endpointPort: 8443,
         ),

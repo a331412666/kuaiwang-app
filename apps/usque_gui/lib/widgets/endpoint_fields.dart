@@ -5,7 +5,7 @@ import '../core/app_strings.dart';
 import '../models/app_models.dart';
 import '../models/endpoint_subscriptions.dart';
 import 'common.dart';
-import 'kuaiwang_dialog.dart';
+import 'usque_dialog.dart';
 
 enum EndpointCustomSource { manual, preset, subscription }
 
@@ -364,7 +364,7 @@ Future<IpPolicy?> chooseEndpointPresetPolicy(
   return showDialog<IpPolicy>(
     context: context,
     builder: (context) => StatefulBuilder(
-      builder: (context, update) => KuaiwangDialog(
+      builder: (context, update) => UsqueDialog(
         icon: LucideIcons.globe,
         title: strings.get('endpoint_preset_policy'),
         content: RadioGroup<IpPolicy>(

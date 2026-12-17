@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kuaiwang/core/app_strings.dart';
-import 'package:kuaiwang/models/app_models.dart';
-import 'package:kuaiwang/models/network_settings.dart';
-import 'package:kuaiwang/screens/home_screen.dart';
-import 'package:kuaiwang/state/app_controller.dart';
-import 'package:kuaiwang/widgets/common.dart';
+import 'package:usque/core/app_strings.dart';
+import 'package:usque/models/app_models.dart';
+import 'package:usque/models/network_settings.dart';
+import 'package:usque/screens/home_screen.dart';
+import 'package:usque/state/app_controller.dart';
+import 'package:usque/widgets/common.dart';
 
 import 'endpoint_selection_test.dart' show screen;
 import 'ui_workflow_test.dart' show workflowHost;
@@ -42,7 +42,7 @@ Future<AppController> home(
 void observe(
   AppController app, {
   required int sequence,
-  KuaiwangProfile? applied,
+  UsqueProfile? applied,
 }) {
   app.networkSettings.accept(
     NetworkSettingsState(
@@ -112,7 +112,7 @@ void main() {
       observe(app, sequence: 1, applied: custom);
       await tester.pumpAndSettle();
       expect(risk, findsOneWidget);
-      app.setActiveProfile(KuaiwangProfile.defaultProfileId);
+      app.setActiveProfile(UsqueProfile.defaultProfileId);
       await tester.pumpAndSettle();
       expect(risk, findsOneWidget);
       app.snapshot = const EngineSnapshot(phase: ConnectionPhase.disconnected);
@@ -154,7 +154,7 @@ void main() {
     tester,
   ) async {
     final engine = ztEngine(custom: true)
-      ..storedActiveProfileId = KuaiwangProfile.defaultProfileId;
+      ..storedActiveProfileId = UsqueProfile.defaultProfileId;
     engine.storedProfiles = [
       engine.storedProfiles.first.copyWith(
         endpointIpv4: '192.0.2.45',

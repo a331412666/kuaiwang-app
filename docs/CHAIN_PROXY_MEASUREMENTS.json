@@ -9,17 +9,17 @@
     "Cargo.toml": "088a2c1b8be2241e5ec04d4881feaa8d15fe523e7ff71e06d66c9ea7fcd28b9f",
     "README.md": "78a4b94de2c65d30c37f47e97293f262057cd17d488ef085855ab1a3f73fd26e",
     "README.zh-CN.md": "2edf106aaa9c54c4a1ddac0a56c00d9c98289c432b748825835dae234188b1c8",
-    "apps/usque_gui/android/app/src/main/kotlin/com/kuaiwang/AndroidEngineMethodHandler.kt": "e804313c46e29146272c23f1880c8e5ec9f050dc47cb9f85076a59aa6d172c86",
-    "apps/usque_gui/android/app/src/main/kotlin/com/kuaiwang/AndroidVpnConfiguration.kt": "3a6d8e896e200fb985b852cb19ae0b1ab2c8c39c476c1d32239d8248717e6e76",
-    "apps/usque_gui/android/app/src/main/kotlin/com/kuaiwang/ChainProfileCipher.kt": "63b148d1ab651371c8e9cefa76ba6f3f6ab19f6e1171d76eb0d5091ccd0c686a",
-    "apps/usque_gui/android/app/src/main/kotlin/com/kuaiwang/ChainProfileFields.kt": "33893ab90b8aafbf56971cb04dce0299e3f9b995738af29a1b6a13a01f2653e0",
-    "apps/usque_gui/android/app/src/main/kotlin/com/kuaiwang/MainActivity.kt": "4158e6bdc01864070b03e8e58fc48adaffa17b3eff3bd240684b951719a72b51",
-    "apps/usque_gui/android/app/src/main/kotlin/com/kuaiwang/NativeEngine.kt": "6a67be5b8176e91ed90ff9fcb1824f46aa827c4f5372116a3442e9e6534ad183",
-    "apps/usque_gui/android/app/src/main/kotlin/com/kuaiwang/NetworkQualityFields.kt": "35185e78d9c495db8d96fcebb2b332615f8df088fef541c1453e2a7daf715482",
-    "apps/usque_gui/android/app/src/main/kotlin/com/kuaiwang/KuaiwangVpnService.kt": "dd4c1d374f883d2a25fd3c3395706b89082203107b7d236e0b41583df577ba1d",
-    "apps/usque_gui/android/app/src/main/kotlin/com/kuaiwang/VpnControlClient.kt": "d3d7bebb9b882c953882c9a611e39c43a4a2a5bec7531f19724d34a40b4049fb",
-    "apps/usque_gui/android/app/src/main/kotlin/com/kuaiwang/VpnGateFields.kt": "8eb6e840b8698c38585bd9b3b33a375eb562c076dc1b36fb056d28b035aa1f55",
-    "apps/usque_gui/android/app/src/test/kotlin/com/kuaiwang/ChainProfileFieldsTest.kt": "f47f005f9652e492f82f5a6f39538c537ff091de82cdd8811525541c23b37ba7",
+    "apps/usque_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/AndroidEngineMethodHandler.kt": "e804313c46e29146272c23f1880c8e5ec9f050dc47cb9f85076a59aa6d172c86",
+    "apps/usque_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/AndroidVpnConfiguration.kt": "3a6d8e896e200fb985b852cb19ae0b1ab2c8c39c476c1d32239d8248717e6e76",
+    "apps/usque_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/ChainProfileCipher.kt": "63b148d1ab651371c8e9cefa76ba6f3f6ab19f6e1171d76eb0d5091ccd0c686a",
+    "apps/usque_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/ChainProfileFields.kt": "33893ab90b8aafbf56971cb04dce0299e3f9b995738af29a1b6a13a01f2653e0",
+    "apps/usque_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/MainActivity.kt": "4158e6bdc01864070b03e8e58fc48adaffa17b3eff3bd240684b951719a72b51",
+    "apps/usque_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/NativeEngine.kt": "6a67be5b8176e91ed90ff9fcb1824f46aa827c4f5372116a3442e9e6534ad183",
+    "apps/usque_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/NetworkQualityFields.kt": "35185e78d9c495db8d96fcebb2b332615f8df088fef541c1453e2a7daf715482",
+    "apps/usque_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/UsqueVpnService.kt": "dd4c1d374f883d2a25fd3c3395706b89082203107b7d236e0b41583df577ba1d",
+    "apps/usque_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/VpnControlClient.kt": "d3d7bebb9b882c953882c9a611e39c43a4a2a5bec7531f19724d34a40b4049fb",
+    "apps/usque_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/VpnGateFields.kt": "8eb6e840b8698c38585bd9b3b33a375eb562c076dc1b36fb056d28b035aa1f55",
+    "apps/usque_gui/android/app/src/test/kotlin/io/github/georgexie2333/usque/ChainProfileFieldsTest.kt": "f47f005f9652e492f82f5a6f39538c537ff091de82cdd8811525541c23b37ba7",
     "apps/usque_gui/assets/icons/openvpn.svg": "156b5059455978830072176455788d00e9f0d45bde23688c585b413d63a07a89",
     "apps/usque_gui/assets/icons/wireguard.svg": "4b9556bd4d7f38793cac2b992881572e52bbea16733d81bcd62c8d9d6061338f",
     "apps/usque_gui/assets/licenses/boringtun.txt": "6dbef24708bad8c727bd80cca58ba8aa1637cdcb2cc6e9a31ea49235717e9391",
@@ -239,7 +239,7 @@
           "bytes": 17547,
           "sha256": "fc5df19ac1042b6edc8d66aa2c0b2ef9ff7a9b676b92f0ed1bf87160fe344b9c"
         },
-        "data/flutter_assets/assets/branding/kuaiwang-ui-icon.png": {
+        "data/flutter_assets/assets/branding/usque-ui-icon.png": {
           "bytes": 45068,
           "sha256": "b5d369b610f84c4ec4843e88d617decf7c531bf955dd8b3eeff0f618ef6bcfe5"
         },
@@ -1384,7 +1384,7 @@
           "bytes": 17620,
           "sha256": "e4a5bd86f38a16c159ea106f9052d8a49e672ed9b52fe05a9b5c55a9574db2df"
         },
-        "data/flutter_assets/assets/branding/kuaiwang-ui-icon.png": {
+        "data/flutter_assets/assets/branding/usque-ui-icon.png": {
           "bytes": 45068,
           "sha256": "b5d369b610f84c4ec4843e88d617decf7c531bf955dd8b3eeff0f618ef6bcfe5"
         },
@@ -2533,7 +2533,7 @@
           "bytes": 17750,
           "sha256": "cb8dbc089aa68650cdaa0b35d2314fcdd9ad2c785874048bce3b7342bdfc37d1"
         },
-        "data/flutter_assets/assets/branding/kuaiwang-ui-icon.png": {
+        "data/flutter_assets/assets/branding/usque-ui-icon.png": {
           "bytes": 45068,
           "sha256": "b5d369b610f84c4ec4843e88d617decf7c531bf955dd8b3eeff0f618ef6bcfe5"
         },

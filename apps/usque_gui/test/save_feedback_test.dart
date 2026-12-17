@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kuaiwang/models/app_models.dart';
-import 'package:kuaiwang/screens/advanced_settings_screen.dart';
-import 'package:kuaiwang/widgets/save_changes_bar.dart';
+import 'package:usque/models/app_models.dart';
+import 'package:usque/screens/advanced_settings_screen.dart';
+import 'package:usque/widgets/save_changes_bar.dart';
 
 import 'ui_workflow_test.dart';
 

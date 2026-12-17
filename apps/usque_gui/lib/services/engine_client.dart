@@ -18,7 +18,7 @@ const identityRegistrationTimeout = Duration(seconds: 180);
 
 abstract interface class InitialIdentityClient {
   Future<InitialIdentityState> initializeIdentity(
-    KuaiwangProfile profile, {
+    UsqueProfile profile, {
     required String operationId,
     required IdentityProvisioningMethod method,
     bool resumeOnly = false,
@@ -76,14 +76,14 @@ abstract interface class IdentityConfigurationClient {
 
   /// First-run setup from a file. Fills the same journal as the other methods.
   Future<InitialIdentityState> initializeIdentityFromConfiguration(
-    KuaiwangProfile profile, {
+    UsqueProfile profile, {
     required String operationId,
     required IdentityConfigurationFile file,
     String? teamName,
   });
 
   Future<ProfileCatalog> createProfileFromConfiguration(
-    KuaiwangProfile profile, {
+    UsqueProfile profile, {
     required IdentityConfigurationFile file,
     String? teamName,
   });
@@ -91,7 +91,7 @@ abstract interface class IdentityConfigurationClient {
   /// Repairs a profile whose identity is missing or invalid; never replaces a
   /// working one.
   Future<void> provisionIdentityFromConfiguration(
-    KuaiwangProfile profile, {
+    UsqueProfile profile, {
     required IdentityConfigurationFile file,
     String? teamName,
   });
@@ -100,7 +100,7 @@ abstract interface class IdentityConfigurationClient {
 /// Reads one `config.json` through the platform picker, shared by every
 /// platform's native bridge.
 Future<IdentityConfigurationFile?> pickIdentityConfigurationFile() async {
-  const channel = MethodChannel('com.kuaiwang/engine');
+  const channel = MethodChannel('io.github.georgexie2333.usque/engine');
   Map<Object?, Object?>? picked;
   try {
     picked = await channel.invokeMapMethod<Object?, Object?>(
@@ -170,7 +170,7 @@ String _displayName(Object? raw) {
 
 abstract interface class MacosKeychainClient {
   Future<EngineSnapshot> connect(
-    KuaiwangProfile profile, {
+    UsqueProfile profile, {
     bool background = false,
   });
   Future<InitialIdentityState> getInitialIdentityState(
@@ -308,7 +308,7 @@ abstract interface class EngineClient {
   Future<NetworkSettingsState> saveNetworkSettings(
     String operationId,
     String accountId,
-    KuaiwangProfile values,
+    UsqueProfile values,
     List<String> changedFields,
   );
 
@@ -320,11 +320,11 @@ abstract interface class EngineClient {
   Stream<EngineSnapshotEvent> get snapshotEvents;
 
   Future<ProfileCatalog> importLegacyProfiles(
-    List<KuaiwangProfile> profiles,
+    List<UsqueProfile> profiles,
     String activeProfileId,
   );
 
-  Future<void> upsertProfile(KuaiwangProfile profile);
+  Future<void> upsertProfile(UsqueProfile profile);
 
   Future<void> renameProfile(String profileId, String name);
 
@@ -333,7 +333,7 @@ abstract interface class EngineClient {
   Future<void> setActiveProfile(String profileId);
 
   Future<void> provisionIdentity(
-    KuaiwangProfile profile, {
+    UsqueProfile profile, {
     required IdentityProvisioningMethod method,
     String? licenseKey,
     String? teamName,
@@ -341,14 +341,14 @@ abstract interface class EngineClient {
   });
 
   Future<ProfileCatalog> createProfileWithIdentity(
-    KuaiwangProfile profile, {
+    UsqueProfile profile, {
     required IdentityProvisioningMethod method,
     String? licenseKey,
     String? teamName,
     String? callbackUri,
   });
 
-  Future<void> reconfigureActiveProfile(KuaiwangProfile profile);
+  Future<void> reconfigureActiveProfile(UsqueProfile profile);
 
   Future<void> updateProxyAuth(
     String profileId, {
@@ -391,7 +391,7 @@ abstract interface class EngineClient {
 
   Future<Uint8List?> getAppIcon(String packageName);
 
-  Future<EngineSnapshot> connect(KuaiwangProfile profile);
+  Future<EngineSnapshot> connect(UsqueProfile profile);
 
   Future<EngineSnapshot> disconnect();
 
@@ -503,7 +503,7 @@ abstract interface class ChainProfileClient {
 }
 
 Future<List<ChainConfigurationFile>> pickChainConfigurationFiles() async {
-  const channel = MethodChannel('com.kuaiwang/engine');
+  const channel = MethodChannel('io.github.georgexie2333.usque/engine');
   List<Object?>? files;
   try {
     files = await channel.invokeListMethod<Object?>('readChainConfigurations');
@@ -606,7 +606,7 @@ class MethodChannelEngineClient
 
   @override
   Future<InitialIdentityState> initializeIdentity(
-    KuaiwangProfile profile, {
+    UsqueProfile profile, {
     required String operationId,
     required IdentityProvisioningMethod method,
     bool resumeOnly = false,
@@ -655,7 +655,7 @@ class MethodChannelEngineClient
 
   @override
   Future<InitialIdentityState> initializeIdentityFromConfiguration(
-    KuaiwangProfile profile, {
+    UsqueProfile profile, {
     required String operationId,
     required IdentityConfigurationFile file,
     String? teamName,
@@ -681,7 +681,7 @@ class MethodChannelEngineClient
 
   @override
   Future<ProfileCatalog> createProfileFromConfiguration(
-    KuaiwangProfile profile, {
+    UsqueProfile profile, {
     required IdentityConfigurationFile file,
     String? teamName,
   }) async => _profileCatalogFromMap(
@@ -700,7 +700,7 @@ class MethodChannelEngineClient
 
   @override
   Future<void> provisionIdentityFromConfiguration(
-    KuaiwangProfile profile, {
+    UsqueProfile profile, {
     required IdentityConfigurationFile file,
     String? teamName,
   }) async {
@@ -866,7 +866,7 @@ class MethodChannelEngineClient
   Future<NetworkSettingsState> saveNetworkSettings(
     String operationId,
     String accountId,
-    KuaiwangProfile values,
+    UsqueProfile values,
     List<String> changedFields,
   ) async {
     final result = await _invoke<Map<Object?, Object?>>('saveNetworkSettings', {
@@ -885,10 +885,10 @@ class MethodChannelEngineClient
             const {},
       );
   static const MethodChannel _channel = MethodChannel(
-    'com.kuaiwang/engine',
+    'io.github.georgexie2333.usque/engine',
   );
   static const EventChannel _events = EventChannel(
-    'com.kuaiwang/engine_events',
+    'io.github.georgexie2333.usque/engine_events',
   );
 
   static EngineSnapshot _snapshotFromMap(Map<Object?, Object?>? value) {
@@ -1000,7 +1000,7 @@ class MethodChannelEngineClient
 
   @override
   Future<ProfileCatalog> importLegacyProfiles(
-    List<KuaiwangProfile> profiles,
+    List<UsqueProfile> profiles,
     String activeProfileId,
   ) async {
     final result = await _invoke<Map<Object?, Object?>>(
@@ -1016,10 +1016,10 @@ class MethodChannelEngineClient
             ?.whereType<Map<Object?, Object?>>()
             .map(
               (profile) =>
-                  KuaiwangProfile.fromMap(Map<String, Object?>.from(profile)),
+                  UsqueProfile.fromMap(Map<String, Object?>.from(profile)),
             )
             .toList(growable: false) ??
-        const <KuaiwangProfile>[];
+        const <UsqueProfile>[];
     final active = map['active_profile_id'] as String?;
     if (decodedProfiles.isEmpty || active == null) {
       throw const EngineException(
@@ -1029,7 +1029,7 @@ class MethodChannelEngineClient
     }
     return ProfileCatalog(
       sharedNetwork: map['shared_network_profile'] is Map
-          ? KuaiwangProfile.fromMap(
+          ? UsqueProfile.fromMap(
               Map<String, Object?>.from(map['shared_network_profile'] as Map),
             )
           : null,
@@ -1116,7 +1116,7 @@ class MethodChannelEngineClient
       _invoke<void>('openAlwaysOnVpnSettings');
 
   @override
-  Future<void> upsertProfile(KuaiwangProfile profile) =>
+  Future<void> upsertProfile(UsqueProfile profile) =>
       _invoke<void>('upsertProfile', profile.toMap());
 
   @override
@@ -1135,7 +1135,7 @@ class MethodChannelEngineClient
 
   @override
   Future<void> provisionIdentity(
-    KuaiwangProfile profile, {
+    UsqueProfile profile, {
     required IdentityProvisioningMethod method,
     String? licenseKey,
     String? teamName,
@@ -1154,7 +1154,7 @@ class MethodChannelEngineClient
 
   @override
   Future<ProfileCatalog> createProfileWithIdentity(
-    KuaiwangProfile profile, {
+    UsqueProfile profile, {
     required IdentityProvisioningMethod method,
     String? licenseKey,
     String? teamName,
@@ -1182,10 +1182,10 @@ class MethodChannelEngineClient
         (map['profiles'] as List?)
             ?.whereType<Map<Object?, Object?>>()
             .map(
-              (value) => KuaiwangProfile.fromMap(Map<String, Object?>.from(value)),
+              (value) => UsqueProfile.fromMap(Map<String, Object?>.from(value)),
             )
             .toList(growable: false) ??
-        const <KuaiwangProfile>[];
+        const <UsqueProfile>[];
     final active = map['active_profile_id'] as String?;
     if (profiles.isEmpty || active == null) {
       throw const EngineException(
@@ -1199,7 +1199,7 @@ class MethodChannelEngineClient
       identityStates: _identityStatesFromMap(map),
       identityStatuses: _identityStatusesFromMap(map),
       sharedNetwork: map['shared_network_profile'] is Map
-          ? KuaiwangProfile.fromMap(
+          ? UsqueProfile.fromMap(
               Map<String, Object?>.from(map['shared_network_profile'] as Map),
             )
           : null,
@@ -1207,7 +1207,7 @@ class MethodChannelEngineClient
   }
 
   @override
-  Future<void> reconfigureActiveProfile(KuaiwangProfile profile) {
+  Future<void> reconfigureActiveProfile(UsqueProfile profile) {
     return _invoke<void>('reconfigureActiveProfile', profile.toMap());
   }
 
@@ -1258,7 +1258,7 @@ class MethodChannelEngineClient
   );
 
   @override
-  Future<EngineSnapshot> connect(KuaiwangProfile profile) async {
+  Future<EngineSnapshot> connect(UsqueProfile profile) async {
     final result = await _invoke<Map<Object?, Object?>>('connect', {
       ...profile.toMap(),
       if (_continuousConnection) 'continuous': true,

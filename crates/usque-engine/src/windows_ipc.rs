@@ -22,7 +22,7 @@ use windows_sys::{
 
 use crate::{ControlService, event_stream::handle_event_stream, ipc_stream::handle_stream};
 
-const PIPE_PREFIX: &str = r"\\.\pipe\com.kuaiwang.engine.v1";
+const PIPE_PREFIX: &str = r"\\.\pipe\io.github.georgexie2333.usque.engine.v1";
 
 pub fn current_user_pipe_name() -> io::Result<String> {
     Ok(format!("{PIPE_PREFIX}-{}", current_user_sid()?))
@@ -37,7 +37,7 @@ pub fn event_pipe_name(control_pipe_name: &str) -> io::Result<String> {
     {
         return Err(io::Error::new(
             io::ErrorKind::InvalidInput,
-            "control pipe name is outside the Kuaiwang namespace",
+            "control pipe name is outside the Usque namespace",
         ));
     }
     Ok(format!("{control_pipe_name}.events"))

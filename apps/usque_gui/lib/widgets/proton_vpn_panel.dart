@@ -14,7 +14,7 @@ import 'chain_editor_layout.dart';
 import 'common.dart';
 import 'country_flag.dart';
 import 'tv_text_input.dart';
-import 'kuaiwang_dialog.dart';
+import 'usque_dialog.dart';
 
 /// Native controls around a native-owned, cancellable authentication job.
 class ProtonVpnPanel extends StatefulWidget {
@@ -411,7 +411,7 @@ class ProtonVpnPanelState extends State<ProtonVpnPanel> {
     if (id is! String || _blocked) return;
     final action = await showDialog<String>(
       context: context,
-      builder: (context) => KuaiwangDialog(
+      builder: (context) => UsqueDialog(
         icon: LucideIcons.trash2,
         danger: true,
         title: p('remove_account'),
@@ -1151,7 +1151,7 @@ class _ProtonServerPickerState extends State<_ProtonServerPicker> {
     final available =
         MediaQuery.sizeOf(context).height -
         MediaQuery.viewInsetsOf(context).bottom;
-    return KuaiwangDialog(
+    return UsqueDialog(
       icon: LucideIcons.globe,
       title: widget.text('choose_server'),
       content: SizedBox(
@@ -1277,7 +1277,7 @@ class _ProtonLoginDialogState extends State<_ProtonLoginDialog> {
   @override
   Widget build(BuildContext context) {
     final strings = widget.controller.strings;
-    return KuaiwangDialog(
+    return UsqueDialog(
       icon: LucideIcons.user,
       title: strings.proton('login'),
       content: Column(

@@ -20,7 +20,7 @@ pub const SERVICE_FILES: [&str; 5] = [
     "usr/lib/usque/usque-engine",
     "usr/lib/usque/usque-update",
     "usr/lib/systemd/system/usque-agent.service",
-    "usr/share/polkit-1/actions/com.kuaiwang.policy",
+    "usr/share/polkit-1/actions/io.github.georgexie2333.usque.policy",
 ];
 
 const RELEASE_KEY: &str = include_str!("../../../packaging/linux/release-public-key.hex");

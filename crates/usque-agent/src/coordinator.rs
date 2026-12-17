@@ -2471,7 +2471,7 @@ mod tests {
                     *self.adapter_guid.lock().await = Some(adapter_guid);
                     MutationReceipt::WintunAdapter {
                         adapter_name: format!(
-                            "Kuaiwang-{}",
+                            "Usque-{}",
                             &plan.profile_id.simple().to_string()[..12]
                         ),
                         adapter_guid,
@@ -2806,7 +2806,7 @@ mod tests {
 
     fn caller() -> AuthenticatedCaller {
         #[cfg(windows)]
-        let executable_path = PathBuf::from(r"C:\Program Files\Kuaiwang\usque-engine.exe");
+        let executable_path = PathBuf::from(r"C:\Program Files\Usque\usque-engine.exe");
         #[cfg(not(windows))]
         let executable_path = PathBuf::from("/opt/usque/usque-engine");
 

@@ -56,5 +56,5 @@ void main() {
   if (!kIsWeb && (Platform.isWindows || Platform.isMacOS)) {
     WindowFrame.instance.enable();
   }
-  runApp(const KuaiwangBootstrap());
+  runApp(const UsqueBootstrap());
 }

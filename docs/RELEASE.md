@@ -6,12 +6,12 @@ executable contracts are [release.yml](../.github/workflows/release.yml) and
 [release_contract.py](../tool/release_contract.py).
 
 The checked-in application metadata and workflow target `v0.4.0` /
-`0.4.0+33`. The current stable release is [v0.3.5](https://github.com/a331412666/kuaiwang-app/releases/tag/v0.3.5),
-followed by the [v0.3.6-beta.1](https://github.com/a331412666/kuaiwang-app/releases/tag/v0.3.6-beta.1) prerelease.
-[v0.3.3](https://github.com/a331412666/kuaiwang-app/releases/tag/v0.3.3) was
+`0.4.0+33`. The current stable release is [v0.3.5](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.3.5),
+followed by the [v0.3.6-beta.1](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.3.6-beta.1) prerelease.
+[v0.3.3](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.3.3) was
 published as the stable Latest on 2026-10-26 (UTC) from
 `1d44597ddb6dee7fca6700c0442e0d3856eea31b` with 34 public assets.
-[v0.3.2](https://github.com/a331412666/kuaiwang-app/releases/tag/v0.3.2) was
+[v0.3.2](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.3.2) was
 published on 2026-10-17 from `02685ee399debf93731751f59b33cdfaef49dcdf`.
 See [Preparing v0.4.0](#preparing-v040). Published release tags must not
 be moved or reused. A stable tag must match the current main tip and its
@@ -231,7 +231,7 @@ authorize reusing its tag for the later packaging changes above.
 The [v0.3.2 readiness review](RELEASE_V0.3.2_READINESS.md) separates baseline
 checks from final-candidate evidence. Synchronize all 12 first-party Cargo
 packages and lock entries to `0.3.2`, Flutter to `0.3.2+26`, all 21 registered
-catalogs to `Kuaiwang 0.3.2`, and the workflow trigger/environment/CI contract
+catalogs to `Usque 0.3.2`, and the workflow trigger/environment/CI contract
 to `v0.3.2` and Android base versionCode `26`.
 
 ```shell
@@ -279,7 +279,7 @@ supply-chain and approval requirements.
 This historical anchor remains for review links. v0.3.1 was published from
 `6916ae97575f01664b4c227978d791597951cf7a`, using `0.3.1+25`,
 configuration schema 24 and recovery journal 5. Its
-[tagged release guide](https://github.com/a331412666/kuaiwang-app/blob/v0.3.1/docs/RELEASE.md)
+[tagged release guide](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.1/docs/RELEASE.md)
 and [readiness review](RELEASE_V0.3.1_READINESS.md) retain their original scope
 and limits; later source changes do not retroactively alter its validation.
 
@@ -287,8 +287,8 @@ and limits; later source changes do not retroactively alter its validation.
 
 This anchor is retained for historical review links. v0.3.0 was published on
 2026-10-07 from `274bc3c2a51f78d141972ea78d0828b7d43f8f8e`, using `0.3.0+24`
-and configuration schema 23. Its [tagged release guide](https://github.com/a331412666/kuaiwang-app/blob/v0.3.0/docs/RELEASE.md)
-and [published release](https://github.com/a331412666/kuaiwang-app/releases/tag/v0.3.0)
+and configuration schema 23. Its [tagged release guide](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.0/docs/RELEASE.md)
+and [published release](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.3.0)
 define that version's scope. The earlier [readiness review](RELEASE_V0.3.0_READINESS.md)
 retains its original source and unavailable checks; later publication does not
 retroactively make that review final-candidate validation.
@@ -312,7 +312,7 @@ Which signatures count as official, how fingerprints are published, and what hap
   PRs and `release/<tag>` pushes keep their normal checks. A Beta candidate
   requires its own release-branch push CI and CodeQL and a successful Build.
 - `release-signing` and `release-publish` both require approval.
-- Android Developer Console must show `com.kuaiwang` and the certificate fingerprint in `ANDROID_SIGNER_SHA256` as **Registered**.
+- Android Developer Console must show `io.github.georgexie2333.usque` and the certificate fingerprint in `ANDROID_SIGNER_SHA256` as **Registered**.
 - Signing material stays in environment secrets. Do not put it in repository variables, files, artifacts, logs, or caches.
 
 Review the live `main` ruleset, tag restrictions and both environment approval
@@ -548,7 +548,7 @@ The real SemVer stays in
 ProductName and the filenames, and packaging
 rejects an unversioned or mismatched Agent. Equal-version major upgrades are
 enabled so a validation build can replace the same product instead of
-installing a second copy under `Program Files\Kuaiwang`. WiX validation suppresses
+installing a second copy under `Program Files\Usque`. WiX validation suppresses
 only ICE61, which assumes upgrades must raise the version; every other standard
 ICE check stays on.
 
@@ -667,7 +667,7 @@ data.
 ### Data retention and MSI-only deployments
 
 An administrator may request deletion explicitly; deletion covers
-only that user's Kuaiwang directories and credential namespace. A direct
+only that user's Usque directories and credential namespace. A direct
 `msiexec /x` command is reserved for MSI-only deployments because it cannot
 clean an EXE bundle registration. The shared Wintun driver package is not
 removed.
@@ -693,7 +693,7 @@ remove partial downloads; abandoned update packages expire after seven days.
 
 On Windows, **Restart and update** flushes local settings, disconnects the Engine normally, and starts the signed `usque-update.exe` helper. The helper checks the MSI digest, Authenticode signer, UpgradeCode, ProductVersion, architecture, and installed variant before waiting for the GUI to exit and running Windows Installer in passive, no-restart mode. It deletes the MSI at a terminal result and starts the installed application again unless Windows requires a reboot. Validate the real upgrade and failure-recovery paths only in a snapshot-enabled VM.
 
-On Android, **Install update** verifies that the APK stays in Kuaiwang's private cache and has the same package name and signing identity, a higher version code, the advertised version, and native code for the running ABI. Android may first open the permission page for installing unknown apps; Kuaiwang then submits the APK with `PackageInstaller` and Android shows its normal confirmation UI. Success, failure, cancellation, package replacement, and the next startup all clean the cached APK. Validate this path only on a dedicated phone or TV.
+On Android, **Install update** verifies that the APK stays in Usque's private cache and has the same package name and signing identity, a higher version code, the advertised version, and native code for the running ABI. Android may first open the permission page for installing unknown apps; Usque then submits the APK with `PackageInstaller` and Android shows its normal confirmation UI. Success, failure, cancellation, package replacement, and the next startup all clean the cached APK. Validate this path only on a dedicated phone or TV.
 
 These checks complement the user-facing [update steps](INSTALLATION.md#updates).
 They do not authorize a development workstation to install or exercise a package.

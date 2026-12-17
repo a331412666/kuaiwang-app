@@ -4,19 +4,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:kuaiwang/core/app_strings.dart';
-import 'package:kuaiwang/models/app_models.dart';
-import 'package:kuaiwang/screens/advanced_settings_screen.dart';
-import 'package:kuaiwang/services/control_codec.dart';
-import 'package:kuaiwang/services/engine_client.dart';
-import 'package:kuaiwang/state/app_controller.dart';
+import 'package:usque/core/app_strings.dart';
+import 'package:usque/models/app_models.dart';
+import 'package:usque/screens/advanced_settings_screen.dart';
+import 'package:usque/services/control_codec.dart';
+import 'package:usque/services/engine_client.dart';
+import 'package:usque/state/app_controller.dart';
 
 import 'app_test.dart' show FakeEngineClient;
 import 'ui_workflow_test.dart' show workflowHost;
 
 class EndpointEngine extends FakeEngineClient {
   bool automaticSupported = true;
-  KuaiwangProfile? submitted;
+  UsqueProfile? submitted;
   List<String> fields = [];
 
   @override
@@ -30,7 +30,7 @@ class EndpointEngine extends FakeEngineClient {
   Future<NetworkSettingsState> saveNetworkSettings(
     String operationId,
     String accountId,
-    KuaiwangProfile values,
+    UsqueProfile values,
     List<String> changedFields,
   ) {
     submitted = values;
@@ -64,14 +64,14 @@ Uint8List response(int field, Uint8List payload) => codec.frame(
       .takeBytes(),
 );
 
-KuaiwangProfile decodeProfile(Uint8List bytes) => codec
+UsqueProfile decodeProfile(Uint8List bytes) => codec
     .requireProfileCatalog(
       codec.decodeResponse(
         response(
           12,
           (ControlPayloadWriter()
                 ..message(1, bytes)
-                ..string(2, KuaiwangProfile.defaultProfileId))
+                ..string(2, UsqueProfile.defaultProfileId))
               .takeBytes(),
         ),
         'endpoint',
@@ -127,12 +127,12 @@ Future<void> apply(WidgetTester tester, AppController app) async {
 
 void main() {
   test('new and reset profiles use Automatic; legacy JSON keeps Custom', () {
-    final profile = KuaiwangProfile.defaultProfile();
+    final profile = UsqueProfile.defaultProfile();
     expect(profile.endpointSelection, EndpointSelection.automatic);
     for (final selection in EndpointSelection.values) {
       final selected = profile.copyWith(endpointSelection: selection);
       expect(
-        KuaiwangProfile.fromMap(selected.toMap()).endpointSelection,
+        UsqueProfile.fromMap(selected.toMap()).endpointSelection,
         selection,
       );
       expect(
@@ -146,12 +146,12 @@ void main() {
     }
     final legacy = profile.toMap()..remove('endpoint_selection');
     expect(
-      KuaiwangProfile.fromMap(legacy).endpointSelection,
+      UsqueProfile.fromMap(legacy).endpointSelection,
       EndpointSelection.custom,
     );
     for (final invalid in ['Auto', 'unknown', 0, null]) {
       expect(
-        () => KuaiwangProfile.fromMap({...legacy, 'endpoint_selection': invalid}),
+        () => UsqueProfile.fromMap({...legacy, 'endpoint_selection': invalid}),
         throwsFormatException,
       );
     }
@@ -167,14 +167,14 @@ void main() {
   test('absent and unspecified endpoint wire modes keep Custom', () {
     for (final value in [null, 0, 1, 2, 3]) {
       final endpoint = ControlPayloadWriter()
-        ..string(1, KuaiwangProfile.defaultEndpointIpv4)
-        ..string(2, KuaiwangProfile.defaultEndpointIpv6)
+        ..string(1, UsqueProfile.defaultEndpointIpv4)
+        ..string(2, UsqueProfile.defaultEndpointIpv6)
         ..unsigned(3, 443)
-        ..string(4, KuaiwangProfile.defaultSni);
+        ..string(4, UsqueProfile.defaultSni);
       if (value != null) endpoint.enumeration(5, value);
       final bytes =
           (ControlPayloadWriter()
-                ..string(1, KuaiwangProfile.defaultProfileId)
+                ..string(1, UsqueProfile.defaultProfileId)
                 ..string(2, 'Legacy')
                 ..message(5, endpoint.takeBytes()))
               .takeBytes();
@@ -224,7 +224,7 @@ void main() {
   ) async {
     final engine = EndpointEngine()
       ..storedProfiles = [
-        KuaiwangProfile.defaultProfile().copyWith(
+        UsqueProfile.defaultProfile().copyWith(
           endpointSelection: EndpointSelection.custom,
         ),
       ];
@@ -242,7 +242,7 @@ void main() {
     );
     await apply(tester, app);
     expect(engine.submitted!.endpointSelection, EndpointSelection.automatic);
-    expect(engine.submitted!.endpointIpv4, KuaiwangProfile.defaultEndpointIpv4);
+    expect(engine.submitted!.endpointIpv4, UsqueProfile.defaultEndpointIpv4);
     expect(
       engine.fields,
       containsAll(['endpoint.selection', 'endpoint.port', 'endpoint.sni']),
@@ -278,7 +278,7 @@ void main() {
   ) async {
     final engine = EndpointEngine()
       ..storedProfiles = [
-        KuaiwangProfile.defaultProfile().copyWith(
+        UsqueProfile.defaultProfile().copyWith(
           endpointSelection: EndpointSelection.custom,
         ),
       ];
@@ -290,7 +290,7 @@ void main() {
     await choose(tester, 'Automatic');
     await apply(tester, app);
     expect(engine.fields, ['endpoint.selection']);
-    expect(app.activeProfile.endpointIpv4, KuaiwangProfile.defaultEndpointIpv4);
+    expect(app.activeProfile.endpointIpv4, UsqueProfile.defaultEndpointIpv4);
     expect(
       tester.widget<PopScope<Object?>>(find.byType(PopScope<Object?>)).canPop,
       isTrue,
@@ -324,7 +324,7 @@ void main() {
   testWidgets('reset stages Automatic until Apply', (tester) async {
     final engine = EndpointEngine()
       ..storedProfiles = [
-        KuaiwangProfile.defaultProfile().copyWith(
+        UsqueProfile.defaultProfile().copyWith(
           endpointSelection: EndpointSelection.custom,
         ),
       ];
@@ -378,7 +378,7 @@ void main() {
       final engine = DelayedEndpointEngine()
         ..legacyProfilesImported = true
         ..storedProfiles = [
-          KuaiwangProfile.defaultProfile().copyWith(
+          UsqueProfile.defaultProfile().copyWith(
             endpointSelection: EndpointSelection.custom,
           ),
         ];
@@ -434,7 +434,7 @@ void main() {
   testWidgets('Zero Trust hides selection and preserves the consumer mode', (
     tester,
   ) async {
-    final consumer = KuaiwangProfile.defaultProfile().copyWith(
+    final consumer = UsqueProfile.defaultProfile().copyWith(
       endpointSelection: EndpointSelection.custom,
     );
     final managed = consumer.copyWith(

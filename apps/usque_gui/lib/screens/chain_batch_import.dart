@@ -214,7 +214,7 @@ class _BatchImportDialogState extends State<_BatchImportDialog> {
     final saved = _items.where((item) => item.saved).length;
     return PopScope(
       canPop: !_saving,
-      child: KuaiwangDialog(
+      child: UsqueDialog(
         icon: LucideIcons.files,
         title: _text('batch_title'),
         width: 640,

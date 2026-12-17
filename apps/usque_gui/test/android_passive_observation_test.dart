@@ -2,13 +2,13 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:kuaiwang/models/app_models.dart';
-import 'package:kuaiwang/models/scenarios.dart';
-import 'package:kuaiwang/services/engine_client.dart';
-import 'package:kuaiwang/state/app_controller.dart';
-import 'package:kuaiwang/state/network_settings_controller.dart';
-import 'package:kuaiwang/state/scenario_gate_leases.dart';
-import 'package:kuaiwang/state/scenarios_controller.dart';
+import 'package:usque/models/app_models.dart';
+import 'package:usque/models/scenarios.dart';
+import 'package:usque/services/engine_client.dart';
+import 'package:usque/state/app_controller.dart';
+import 'package:usque/state/network_settings_controller.dart';
+import 'package:usque/state/scenario_gate_leases.dart';
+import 'package:usque/state/scenarios_controller.dart';
 
 import 'network_settings_test.dart' show SettingsEngine;
 import 'scenario_gate_leases_test.dart' show LeaseEngine, host;
@@ -18,7 +18,7 @@ import 'vpngate_test.dart' show server;
 NetworkSettingsState storedSettings({int mtu = 1400}) =>
     NetworkSettingsState.fromMap({
       'runtime_observed': false,
-      'stored_profile': KuaiwangProfile.defaultProfile()
+      'stored_profile': UsqueProfile.defaultProfile()
           .copyWith(mtu: mtu)
           .toMap(),
     });
@@ -174,8 +174,8 @@ void main() {
       'operation_id': 'unconfirmed-write',
       'persisted': true,
       'persisted_operation_ids': ['unconfirmed-write'],
-      'applied_profile': KuaiwangProfile.defaultProfile().toMap(),
-      'stored_profile': KuaiwangProfile.defaultProfile()
+      'applied_profile': UsqueProfile.defaultProfile().toMap(),
+      'stored_profile': UsqueProfile.defaultProfile()
           .copyWith(mtu: 1400)
           .toMap(),
     });
@@ -247,7 +247,7 @@ void main() {
     final controller = NetworkSettingsController(engine)..supported = true;
     addTearDown(controller.dispose);
     expect(
-      await controller.save(KuaiwangProfile.defaultProfile().copyWith(mtu: 1400), [
+      await controller.save(UsqueProfile.defaultProfile().copyWith(mtu: 1400), [
         'mtu',
       ]),
       false,
@@ -277,7 +277,7 @@ void main() {
       expect(controller.unconfirmed, false);
       expect(
         await controller.save(
-          KuaiwangProfile.defaultProfile().copyWith(mtu: 1450),
+          UsqueProfile.defaultProfile().copyWith(mtu: 1450),
           ['mtu'],
         ),
         true,
@@ -335,7 +335,7 @@ void main() {
         await controller.save(
           name: 'Changed',
           boundAccountId: null,
-          settings: ScenarioSettings.fromProfile(KuaiwangProfile.defaultProfile()),
+          settings: ScenarioSettings.fromProfile(UsqueProfile.defaultProfile()),
         ),
         isNull,
       );

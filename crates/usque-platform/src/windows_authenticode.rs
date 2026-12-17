@@ -271,7 +271,7 @@ pub enum AuthenticodeError {
     Windows(&'static str, io::Error),
     #[error("Authenticode verification failed with HRESULT 0x{0:08x}")]
     Verification(i32),
-    #[error("the embedded signer certificate does not match the trusted Kuaiwang identity")]
+    #[error("the embedded signer certificate does not match the trusted Usque identity")]
     SignerMismatch,
     #[error("signer fingerprint must contain exactly 64 hexadecimal digits")]
     InvalidFingerprint,

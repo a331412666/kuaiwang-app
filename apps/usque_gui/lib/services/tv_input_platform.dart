@@ -24,7 +24,7 @@ class MethodChannelTvInputPlatform extends TvInputPlatform {
   }
 
   static const _channel = MethodChannel(
-    'com.kuaiwang/tv_input',
+    'io.github.georgexie2333.usque/tv_input',
   );
 
   @override

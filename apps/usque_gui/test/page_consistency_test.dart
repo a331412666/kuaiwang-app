@@ -2,19 +2,19 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:kuaiwang/models/app_models.dart';
-import 'package:kuaiwang/screens/about_screen.dart';
-import 'package:kuaiwang/screens/advanced_settings_screen.dart';
-import 'package:kuaiwang/screens/geo_direct_settings_screen.dart';
-import 'package:kuaiwang/screens/profiles_screen.dart';
-import 'package:kuaiwang/screens/proxy_screen.dart';
-import 'package:kuaiwang/screens/settings_screen.dart';
-import 'package:kuaiwang/state/app_controller.dart';
-import 'package:kuaiwang/widgets/common.dart';
+import 'package:usque/models/app_models.dart';
+import 'package:usque/screens/about_screen.dart';
+import 'package:usque/screens/advanced_settings_screen.dart';
+import 'package:usque/screens/geo_direct_settings_screen.dart';
+import 'package:usque/screens/profiles_screen.dart';
+import 'package:usque/screens/proxy_screen.dart';
+import 'package:usque/screens/settings_screen.dart';
+import 'package:usque/state/app_controller.dart';
+import 'package:usque/widgets/common.dart';
 
 import 'ui_workflow_test.dart' show WorkflowEngine, pumpWorkflow, workflowHost;
 
-final _work = KuaiwangProfile.defaultProfile().copyWith(id: 'work', name: 'Work');
+final _work = UsqueProfile.defaultProfile().copyWith(id: 'work', name: 'Work');
 
 Future<AppController> _accounts(
   WidgetTester tester, {
@@ -29,7 +29,7 @@ Future<AppController> _accounts(
     size: size,
   );
   app
-    ..profiles = [KuaiwangProfile.defaultProfile(), if (second) _work]
+    ..profiles = [UsqueProfile.defaultProfile(), if (second) _work]
     ..snapshot = EngineSnapshot(phase: phase);
   await tester.pumpWidget(
     workflowHost(
@@ -52,7 +52,7 @@ void main() {
     expect(find.text(body), findsOneWidget);
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
-    expect(app.activeProfileId, KuaiwangProfile.defaultProfileId);
+    expect(app.activeProfileId, UsqueProfile.defaultProfileId);
 
     await tester.tap(find.byKey(const ValueKey('profile-activate-work')));
     await tester.pumpAndSettle();
@@ -86,13 +86,13 @@ void main() {
     expect(find.text('Rename'), findsNothing);
     expect(find.byIcon(LucideIcons.trash2), findsNothing);
     await tester.tap(
-      find.byKey(ValueKey('profile-menu-${KuaiwangProfile.defaultProfileId}')),
+      find.byKey(ValueKey('profile-menu-${UsqueProfile.defaultProfileId}')),
     );
     await tester.pumpAndSettle();
     expect(find.text(app.strings.get('edit_profile')), findsOneWidget);
     final delete = tester.widget<PopupMenuItem<String>>(
       find.byKey(
-        ValueKey('profile-menu-delete-${KuaiwangProfile.defaultProfileId}'),
+        ValueKey('profile-menu-delete-${UsqueProfile.defaultProfileId}'),
       ),
     );
     expect(delete.enabled, isFalse);
@@ -106,7 +106,7 @@ void main() {
             .getTopLeft(
               find.byKey(
                 ValueKey(
-                  'profile-menu-delete-${KuaiwangProfile.defaultProfileId}',
+                  'profile-menu-delete-${UsqueProfile.defaultProfileId}',
                 ),
               ),
             )
@@ -145,12 +145,12 @@ void main() {
       size: const Size(390, 844),
     );
     await tester.tap(
-      find.byKey(ValueKey('profile-menu-${KuaiwangProfile.defaultProfileId}')),
+      find.byKey(ValueKey('profile-menu-${UsqueProfile.defaultProfileId}')),
     );
     await tester.pumpAndSettle();
     final delete = tester.widget<PopupMenuItem<String>>(
       find.byKey(
-        ValueKey('profile-menu-delete-${KuaiwangProfile.defaultProfileId}'),
+        ValueKey('profile-menu-delete-${UsqueProfile.defaultProfileId}'),
       ),
     );
     expect(delete.enabled, isFalse);

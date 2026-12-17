@@ -4,13 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../core/app_strings.dart';
-import '../../core/kuaiwang_motion.dart';
-import '../../core/kuaiwang_theme.dart';
+import '../../core/usque_motion.dart';
+import '../../core/usque_theme.dart';
 import '../../models/endpoint_subscriptions.dart';
 import '../../state/app_controller.dart';
 import '../common.dart';
 import '../tv_text_input.dart';
-import '../kuaiwang_dialog.dart';
+import '../usque_dialog.dart';
 
 /// Compact Home row shown only when the active account uses an endpoint
 /// subscription, enabling single-click switching within that subscription.
@@ -98,12 +98,12 @@ class EndpointSubscriptionHomeLink extends StatelessWidget {
                     ExcludeSemantics(
                       child: Icon(LucideIcons.globe, size: 16, color: muted),
                     ),
-                    const SizedBox(width: KuaiwangSpace.xs - 2),
+                    const SizedBox(width: UsqueSpace.xs - 2),
                     Text(
                       strings.get('endpoint_section'),
                       style: theme.textTheme.bodySmall?.copyWith(color: muted),
                     ),
-                    const SizedBox(width: KuaiwangSpace.xs - 2),
+                    const SizedBox(width: UsqueSpace.xs - 2),
                     Flexible(child: value),
                   ],
                 ),
@@ -112,7 +112,7 @@ class EndpointSubscriptionHomeLink extends StatelessWidget {
       // On phones the readout rows below keep the same rhythm as above.
       return compact
           ? Padding(
-              padding: const EdgeInsets.only(bottom: KuaiwangSpace.m),
+              padding: const EdgeInsets.only(bottom: UsqueSpace.m),
               child: row,
             )
           : row;
@@ -136,7 +136,7 @@ class EndpointSubscriptionHomeLink extends StatelessWidget {
             useSafeArea: true,
             isScrollControlled: true,
             showDragHandle: true,
-            sheetAnimationStyle: KuaiwangMotion.reduced(context)
+            sheetAnimationStyle: UsqueMotion.reduced(context)
                 ? AnimationStyle.noAnimation
                 : null,
             builder: (sheetContext) => _QuickSwitchContent(
@@ -152,7 +152,7 @@ class EndpointSubscriptionHomeLink extends StatelessWidget {
           )
         : await showDialog<String>(
             context: context,
-            builder: (dialogContext) => KuaiwangDialog(
+            builder: (dialogContext) => UsqueDialog(
               icon: LucideIcons.globe,
               title: controller.strings.get('sub_switch_quick'),
               subtitle: sub.name,
@@ -350,7 +350,7 @@ class _QuickSwitchContentState extends State<_QuickSwitchContent> {
                         ? Text(
                             ep.addressLabel(widget.defaultPort),
                             textDirection: TextDirection.ltr,
-                            style: KuaiwangTheme.readout(context, size: 12),
+                            style: UsqueTheme.readout(context, size: 12),
                           )
                         : null,
                     trailing: _trailingRtt(

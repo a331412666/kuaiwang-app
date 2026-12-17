@@ -57,7 +57,7 @@ use crate::{
     },
 };
 
-pub const AGENT_PIPE_NAME: &str = r"\\.\pipe\com.kuaiwang.agent.v1";
+pub const AGENT_PIPE_NAME: &str = r"\\.\pipe\io.github.georgexie2333.usque.agent.v1";
 const MAX_AGENT_FRAME_BYTES: usize = 64 * 1024;
 const READ_CHUNK_BYTES: usize = 16 * 1024;
 const MAX_REQUEST_ID_BYTES: usize = 128;
@@ -4368,7 +4368,7 @@ mod tests {
         AuthenticatedCaller {
             process_id: 42,
             user_sid: "S-1-5-21-1000".to_owned(),
-            executable_path: std::path::PathBuf::from(r"C:\Program Files\Kuaiwang\usque-engine.exe"),
+            executable_path: std::path::PathBuf::from(r"C:\Program Files\Usque\usque-engine.exe"),
             process_handle: None,
         }
     }
@@ -4675,7 +4675,7 @@ mod tests {
         let caller = AuthenticatedCaller {
             process_id: 42,
             user_sid: "S-1-5-21-1000".to_owned(),
-            executable_path: std::path::PathBuf::from(r"C:\Program Files\Kuaiwang\usque-engine.exe"),
+            executable_path: std::path::PathBuf::from(r"C:\Program Files\Usque\usque-engine.exe"),
             process_handle: None,
         };
         coordinator

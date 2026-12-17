@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../core/kuaiwang_theme.dart';
+import '../../core/usque_theme.dart';
 import '../../state/app_controller.dart';
 import '../common.dart';
 import '../listenable_selector.dart';
-import '../kuaiwang_dialog.dart';
+import '../usque_dialog.dart';
 
 /// States what the bundle contains and excludes before writing it, then
 /// reports where it was saved. Nothing is uploaded.
@@ -16,7 +16,7 @@ Future<void> exportDiagnosticsWithConsent(
   final strings = controller.strings;
   final confirmed = await showDialog<bool>(
     context: context,
-    builder: (context) => KuaiwangDialog(
+    builder: (context) => UsqueDialog(
       icon: LucideIcons.fileArchive,
       title: strings.get('export_diagnostics'),
       width: 500,
@@ -91,8 +91,8 @@ class DiagnosticExportPanel extends StatelessWidget {
             SelectableText(
               path,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                fontFamily: KuaiwangFonts.mono,
-                fontFamilyFallback: KuaiwangFonts.monoFallback,
+                fontFamily: UsqueFonts.mono,
+                fontFamilyFallback: UsqueFonts.monoFallback,
               ),
             ),
             const SizedBox(height: 12),
@@ -129,7 +129,7 @@ class _PrivacyRow extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Icon(icon, size: 18, color: KuaiwangTokens.of(context).success),
+        Icon(icon, size: 18, color: UsqueTokens.of(context).success),
         const SizedBox(width: 10),
         Expanded(child: Text(text)),
       ],

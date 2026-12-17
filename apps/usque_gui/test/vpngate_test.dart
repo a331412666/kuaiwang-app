@@ -5,17 +5,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:kuaiwang/core/app_strings.dart';
-import 'package:kuaiwang/core/chain_strings.dart';
-import 'package:kuaiwang/models/app_models.dart';
-import 'package:kuaiwang/screens/chain_proxy_screen.dart';
-import 'package:kuaiwang/screens/home_screen.dart';
-import 'package:kuaiwang/services/control_codec.dart';
-import 'package:kuaiwang/services/engine_client.dart';
-import 'package:kuaiwang/state/app_controller.dart';
-import 'package:kuaiwang/widgets/connection_ring.dart';
-import 'package:kuaiwang/widgets/country_flag.dart';
-import 'package:kuaiwang/widgets/vpn_gate_summary.dart';
+import 'package:usque/core/app_strings.dart';
+import 'package:usque/core/chain_strings.dart';
+import 'package:usque/models/app_models.dart';
+import 'package:usque/screens/chain_proxy_screen.dart';
+import 'package:usque/screens/home_screen.dart';
+import 'package:usque/services/control_codec.dart';
+import 'package:usque/services/engine_client.dart';
+import 'package:usque/state/app_controller.dart';
+import 'package:usque/widgets/connection_ring.dart';
+import 'package:usque/widgets/country_flag.dart';
+import 'package:usque/widgets/vpn_gate_summary.dart';
 
 import 'app_test.dart' show FakeEngineClient;
 import 'ui_workflow_test.dart' show workflowHost;
@@ -152,7 +152,7 @@ class GateEngine extends FakeEngineClient implements VpnGateClient {
   Future<NetworkSettingsState> saveNetworkSettings(
     String operationId,
     String accountId,
-    KuaiwangProfile values,
+    UsqueProfile values,
     List<String> changedFields,
   ) async {
     saves++;
@@ -525,12 +525,12 @@ void main() {
   test(
     'old profiles keep Gate disabled and new settings round-trip without configuration bytes',
     () {
-      final original = KuaiwangProfile.defaultProfile();
+      final original = UsqueProfile.defaultProfile();
       final enabled = original.copyWith(
         vpnGate: const VpnGateSettings(enabled: true).copyWith(server: server),
       );
-      expect(KuaiwangProfile.fromMap(original.toMap()).vpnGate.enabled, isFalse);
-      expect(KuaiwangProfile.fromMap(enabled.toMap()).vpnGate, enabled.vpnGate);
+      expect(UsqueProfile.fromMap(original.toMap()).vpnGate.enabled, isFalse);
+      expect(UsqueProfile.fromMap(enabled.toMap()).vpnGate, enabled.vpnGate);
       expect(networkSettingsChangedFields(original, enabled), ['vpn_gate']);
       const codec = ControlCodec();
       final response = codec.frame(

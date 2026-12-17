@@ -7,11 +7,11 @@ is no separate VPN Gate settings page. Refresh, filters and favorites remain
 available in that editor.
 
 VPN Gate lets you choose a volunteer server as the final Internet exit on
-Windows, Linux, macOS, Android and Android TV. Kuaiwang reaches that server through the WARP tunnel.
+Windows, Linux, macOS, Android and Android TV. Usque reaches that server through the WARP tunnel.
 
 On macOS, release DMGs support VPN Gate in both local proxy mode and (starting
 in v0.4.0, after installing the bundled background service) system-wide TUN
-mode. Use **Refresh list** directly: Kuaiwang reuses connected WARP or opens a
+mode. Use **Refresh list** directly: Usque reuses connected WARP or opens a
 temporary WARP connection with the active account. The temporary connection has
 no proxy listeners and keeps your saved chain settings. List and profile
 requests, including their DNS, stay inside WARP; failure never falls back to the
@@ -132,7 +132,7 @@ the probe cancels pending requests and retries for the old session.
 
 ## Directory and saved configuration
 
-The mirror's [cumulative pool contract](https://github.com/a331412666/vpngate-list-mirror/blob/main/docs/pool.md)
+The mirror's [cumulative pool contract](https://github.com/GeorgeXie2333/vpngate-list-mirror/blob/main/docs/pool.md)
 is validated in `usque-core::vpngate`. Discovery requests Raw
 `main/pool/latest.json`, then races the five complete, validated CDN responses
 at `cdn`, `fastly`, `gcore`, `testingcf` and `quantil.jsdelivr.net`, using

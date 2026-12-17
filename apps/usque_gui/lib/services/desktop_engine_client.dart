@@ -127,7 +127,7 @@ class DesktopEngineClient
 
   @override
   Future<InitialIdentityState> initializeIdentity(
-    KuaiwangProfile profile, {
+    UsqueProfile profile, {
     required String operationId,
     required IdentityProvisioningMethod method,
     bool resumeOnly = false,
@@ -199,7 +199,7 @@ class DesktopEngineClient
 
   @override
   Future<InitialIdentityState> initializeIdentityFromConfiguration(
-    KuaiwangProfile profile, {
+    UsqueProfile profile, {
     required String operationId,
     required IdentityConfigurationFile file,
     String? teamName,
@@ -221,7 +221,7 @@ class DesktopEngineClient
 
   @override
   Future<ProfileCatalog> createProfileFromConfiguration(
-    KuaiwangProfile profile, {
+    UsqueProfile profile, {
     required IdentityConfigurationFile file,
     String? teamName,
   }) => _serialized(() async {
@@ -241,7 +241,7 @@ class DesktopEngineClient
 
   @override
   Future<void> provisionIdentityFromConfiguration(
-    KuaiwangProfile profile, {
+    UsqueProfile profile, {
     required IdentityConfigurationFile file,
     String? teamName,
   }) => _serialized(() async {
@@ -520,7 +520,7 @@ class DesktopEngineClient
   Future<NetworkSettingsState> saveNetworkSettings(
     String operationId,
     String accountId,
-    KuaiwangProfile values,
+    UsqueProfile values,
     List<String> changedFields,
   ) async {
     final payload = ControlPayloadWriter()
@@ -614,7 +614,7 @@ class DesktopEngineClient
 
   @override
   Future<ProfileCatalog> importLegacyProfiles(
-    List<KuaiwangProfile> profiles,
+    List<UsqueProfile> profiles,
     String activeProfileId,
   ) {
     return _serialized(() async {
@@ -629,7 +629,7 @@ class DesktopEngineClient
   }
 
   @override
-  Future<void> upsertProfile(KuaiwangProfile profile) =>
+  Future<void> upsertProfile(UsqueProfile profile) =>
       _serialized(() => _upsertProfile(profile));
 
   @override
@@ -669,7 +669,7 @@ class DesktopEngineClient
 
   @override
   Future<void> provisionIdentity(
-    KuaiwangProfile profile, {
+    UsqueProfile profile, {
     required IdentityProvisioningMethod method,
     String? licenseKey,
     String? teamName,
@@ -701,7 +701,7 @@ class DesktopEngineClient
 
   @override
   Future<ProfileCatalog> createProfileWithIdentity(
-    KuaiwangProfile profile, {
+    UsqueProfile profile, {
     required IdentityProvisioningMethod method,
     String? licenseKey,
     String? teamName,
@@ -735,7 +735,7 @@ class DesktopEngineClient
   }
 
   @override
-  Future<void> reconfigureActiveProfile(KuaiwangProfile profile) {
+  Future<void> reconfigureActiveProfile(UsqueProfile profile) {
     return _serialized(() async {
       final payload = ControlPayloadWriter()
         ..message(1, _codec.encodeProfile(profile));
@@ -916,7 +916,7 @@ class DesktopEngineClient
 
   @override
   Future<EngineSnapshot> connect(
-    KuaiwangProfile profile, {
+    UsqueProfile profile, {
     bool background = false,
   }) {
     final intent = ++_connectionIntent;
@@ -1298,7 +1298,7 @@ class DesktopEngineClient
     });
   }
 
-  Future<void> _upsertProfile(KuaiwangProfile profile) async {
+  Future<void> _upsertProfile(UsqueProfile profile) async {
     final request = ControlPayloadWriter()
       ..message(1, _codec.encodeProfile(profile));
     await _request(15, request.takeBytes());

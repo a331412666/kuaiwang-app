@@ -17,7 +17,7 @@ remain open; this review does not certify v0.3.1 for publication.**
   merged source identity, package manifest or approved signing run. Revalidate
   the final commit after version coordination and merge.
 - Read-only GitHub queries on the review date reported
-  [v0.3.0](https://github.com/a331412666/kuaiwang-app/releases/tag/v0.3.0) as the
+  [v0.3.0](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.3.0) as the
   latest published release, published at 2026-10-07 19:01:26 Asia/Singapore,
   with 18 named assets. Listing those assets does not verify their bytes,
   signatures, SBOMs or attestations.
@@ -173,7 +173,7 @@ were:
 ```powershell
 & $releasePython target/doc-review-v0.3.1/check_doc_anchors.py
 & ./tool/convert_to_msi_version.ps1 -SemVer v0.3.1
-& $releasePython tool/release_contract.py render-release-notes --template .github/RELEASE_NOTES_TEMPLATE.md --tag v0.3.1 --repository a331412666/kuaiwang-app --windows-signer-sha256 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb --android-signer-sha256 cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc --output target/doc-review-v0.3.1/release-notes-fixture.md
+& $releasePython tool/release_contract.py render-release-notes --template .github/RELEASE_NOTES_TEMPLATE.md --tag v0.3.1 --repository GeorgeXie2333/usque-app --windows-signer-sha256 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb --android-signer-sha256 cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc --output target/doc-review-v0.3.1/release-notes-fixture.md
 ```
 
 版本检查最初受沙箱路径访问限制；重试后旧版本合同通过，v0.3.1 因真实版本不符被
@@ -182,15 +182,15 @@ were:
 Read-only GitHub commands used `gh api` with JSON projections:
 
 ```shell
-gh api repos/a331412666/kuaiwang-app/releases/latest
-gh api repos/a331412666/kuaiwang-app/commits/main
-gh api "repos/a331412666/kuaiwang-app/actions/runs?head_sha=740d611db305afe84eb04130fe82c984212530b4&per_page=100"
-gh api repos/a331412666/kuaiwang-app/git/ref/tags/v0.3.0
-gh api repos/a331412666/kuaiwang-app/git/tags/beacee24574c4237999efc9e9582f37d8a575851
-gh api repos/a331412666/kuaiwang-app/rulesets
-gh api repos/a331412666/kuaiwang-app/rulesets/20729045
-gh api repos/a331412666/kuaiwang-app/environments/release-signing
-gh api repos/a331412666/kuaiwang-app/environments/release-publish
+gh api repos/GeorgeXie2333/usque-app/releases/latest
+gh api repos/GeorgeXie2333/usque-app/commits/main
+gh api "repos/GeorgeXie2333/usque-app/actions/runs?head_sha=740d611db305afe84eb04130fe82c984212530b4&per_page=100"
+gh api repos/GeorgeXie2333/usque-app/git/ref/tags/v0.3.0
+gh api repos/GeorgeXie2333/usque-app/git/tags/beacee24574c4237999efc9e9582f37d8a575851
+gh api repos/GeorgeXie2333/usque-app/rulesets
+gh api repos/GeorgeXie2333/usque-app/rulesets/20729045
+gh api repos/GeorgeXie2333/usque-app/environments/release-signing
+gh api repos/GeorgeXie2333/usque-app/environments/release-publish
 ```
 
 Key external references were opened separately: Cloudflare's

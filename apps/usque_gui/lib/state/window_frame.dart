@@ -21,7 +21,7 @@ class WindowFrame extends ChangeNotifier {
   static final WindowFrame instance = WindowFrame._();
 
   static const MethodChannel _channel = MethodChannel(
-    'com.kuaiwang/window_frame',
+    'io.github.georgexie2333.usque/window_frame',
   );
 
   bool _enabled = false;
@@ -132,7 +132,7 @@ class WindowFrame extends ChangeNotifier {
     try {
       return await _channel.invokeMethod<T>(method, arguments);
     } on PlatformException catch (error) {
-      debugPrint('Kuaiwang window frame: ${error.code} ${error.message}');
+      debugPrint('Usque window frame: ${error.code} ${error.message}');
       return null;
     } on MissingPluginException {
       return null;

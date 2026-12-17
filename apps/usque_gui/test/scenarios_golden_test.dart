@@ -7,8 +7,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kuaiwang/models/app_models.dart';
-import 'package:kuaiwang/widgets/home/home_phone.dart';
+import 'package:usque/models/app_models.dart';
+import 'package:usque/widgets/home/home_phone.dart';
 
 import 'scenarios_test.dart'
     show SceneEngine, confirmRichScenes, richSceneEngine, seedGoldenAccounts;

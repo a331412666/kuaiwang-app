@@ -91,7 +91,7 @@ impl Backend for NativeBackend {
         if let Some(auth) = authorization.as_ref() {
             auth.require_network_right(interactive)?;
         }
-        let name = CFString::new("Kuaiwang system proxy");
+        let name = CFString::new("Usque system proxy");
         // SAFETY: the CFString and optional authorization reference remain live
         // while the owned preferences session is created. A fresh Engine's
         // background recovery has no authorization reference or prompt.
@@ -439,7 +439,7 @@ mod host_observation {
     #[test]
     #[ignore = "requires readable macOS network services; read-only host observation"]
     fn reads_current_services_and_constructs_a_loopback_proxy_plan_without_writing() {
-        let name = CFString::new("Kuaiwang read-only acceptance");
+        let name = CFString::new("Usque read-only acceptance");
         // SAFETY: this Create-rule object stays live while inspecting services.
         let prefs = Owned::new(unsafe {
             SCPreferencesCreate(ptr::null(), name.as_concrete_TypeRef(), ptr::null())

@@ -2,7 +2,7 @@
 
 The repository retains the dependency repair, standalone regression tests, and
 a Windows engine source-build recipe for
-[#142](https://github.com/a331412666/kuaiwang-app/issues/142). Windows build and
+[#142](https://github.com/GeorgeXie2333/usque-app/issues/142). Windows build and
 release workflows verify that the application contains this pinned engine's
 exact DLL. Current releases (v0.3.5 and later using the same pinned engine) may reuse the specifically reviewed attested
 source-build artifacts; their original build inputs and producer identity are
@@ -69,7 +69,7 @@ Engine, Agent, VPN, or service and makes no network or system-policy changes.
 
 ## Investigation evidence
 
-The application investigation used Kuaiwang commit
+The application investigation used Usque commit
 `57d7624864d940c322e16c855476fa235d182346`. A dedicated Windows VM had one virtual
 CPU, 6 GiB RAM, VirtualBox 7.2.22, and 3D acceleration disabled. The later controls
 ran on OS build 26300.9711 after Windows updates; earlier stack captures used

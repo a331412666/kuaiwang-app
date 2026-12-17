@@ -1,11 +1,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kuaiwang/core/app_strings.dart';
-import 'package:kuaiwang/core/country_strings.dart';
-import 'package:kuaiwang/core/kuaiwang_theme.dart';
-import 'package:kuaiwang/models/app_models.dart';
-import 'package:kuaiwang/widgets/vpn_gate_filters.dart';
+import 'package:usque/core/app_strings.dart';
+import 'package:usque/core/country_strings.dart';
+import 'package:usque/core/usque_theme.dart';
+import 'package:usque/models/app_models.dart';
+import 'package:usque/widgets/vpn_gate_filters.dart';
 
 import 'vpn_gate_navigation_test.dart' show openGate;
 import 'vpngate_test.dart' show GateEngine, server;
@@ -21,7 +21,7 @@ void main() {
         String? selected;
         await tester.pumpWidget(
           MaterialApp(
-            theme: KuaiwangTheme.light(),
+            theme: UsqueTheme.light(),
             home: Scaffold(
               body: VpnGateFilters(
                 strings: strings,
@@ -69,7 +69,7 @@ void main() {
             ].contains(locale);
             await tester.pumpWidget(
               MaterialApp(
-                theme: scale == 1 ? KuaiwangTheme.light() : KuaiwangTheme.dark(),
+                theme: scale == 1 ? UsqueTheme.light() : UsqueTheme.dark(),
                 home: Scaffold(
                   body: MediaQuery(
                     data: MediaQueryData(

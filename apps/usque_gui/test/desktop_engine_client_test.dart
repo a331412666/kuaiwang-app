@@ -4,14 +4,14 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kuaiwang/models/app_models.dart';
-import 'package:kuaiwang/services/control_codec.dart';
-import 'package:kuaiwang/services/desktop_engine_client.dart';
-import 'package:kuaiwang/services/desktop_engine_transport.dart';
-import 'package:kuaiwang/services/engine_client.dart';
+import 'package:usque/models/app_models.dart';
+import 'package:usque/services/control_codec.dart';
+import 'package:usque/services/desktop_engine_client.dart';
+import 'package:usque/services/desktop_engine_transport.dart';
+import 'package:usque/services/engine_client.dart';
 
 /// Compact profile used only for fixed encode goldens (short wire fields).
-const KuaiwangProfile _goldenProfile = KuaiwangProfile(
+const UsqueProfile _goldenProfile = UsqueProfile(
   id: 'p',
   name: 'X',
   endpointSelection: EndpointSelection.custom,
@@ -271,7 +271,7 @@ void main() {
     );
     addTearDown(client.dispose);
     expect((await client.getCapabilities())!.continuousConnection, isTrue);
-    await client.connect(KuaiwangProfile.defaultProfile());
+    await client.connect(UsqueProfile.defaultProfile());
     await client.retry();
     expect(frames[1].sublist(frames[1].length - 2), [16, 1]);
     expect(frames[2].sublist(frames[2].length - 2), [8, 1]);
@@ -309,7 +309,7 @@ void main() {
       );
       addTearDown(client.dispose);
       await client.getCapabilities();
-      final snapshot = await client.connect(KuaiwangProfile.defaultProfile());
+      final snapshot = await client.connect(UsqueProfile.defaultProfile());
       expect(snapshot.phase, ConnectionPhase.preparing);
       expect(exchanges, 3);
       expect(frames.last.sublist(frames.last.length - 2), [0x52, 0]);
@@ -317,13 +317,13 @@ void main() {
   );
 
   test('LAN bypass defaults on but preserves saved settings', () {
-    const profile = KuaiwangProfile(
-      id: KuaiwangProfile.defaultProfileId,
+    const profile = UsqueProfile(
+      id: UsqueProfile.defaultProfileId,
       name: 'Default',
     );
     expect(profile.allowLan, isTrue);
     final saved = profile.copyWith(allowLan: false).toMap();
-    expect(KuaiwangProfile.fromMap(saved).allowLan, isFalse);
+    expect(UsqueProfile.fromMap(saved).allowLan, isFalse);
   });
   test(
     'settings submission bypasses a pending connection and connect never upserts',
@@ -352,13 +352,13 @@ void main() {
         ),
       );
       addTearDown(client.dispose);
-      final connection = client.connect(KuaiwangProfile.defaultProfile());
+      final connection = client.connect(UsqueProfile.defaultProfile());
       await Future<void>.delayed(Duration.zero);
       expect(frames.single[7], 0x62); // Connect, not UpsertProfile.
       final saved = await client.saveNetworkSettings(
         'op',
-        KuaiwangProfile.defaultProfileId,
-        KuaiwangProfile.defaultProfile(),
+        UsqueProfile.defaultProfileId,
+        UsqueProfile.defaultProfile(),
         ['mtu'],
       );
       expect(saved.persisted, isTrue);
@@ -487,7 +487,7 @@ void main() {
     );
 
     test('geo_direct_countries field 16 round-trips', () {
-      const profile = KuaiwangProfile(
+      const profile = UsqueProfile(
         id: 'p',
         name: 'X',
         geoDirectCountries: <String>['CN'],
@@ -507,7 +507,7 @@ void main() {
       expect(catalog.profiles.single.geoDirectCountries, <String>['CN']);
     });
     test('bypass_domains field 23 round-trips', () {
-      const profile = KuaiwangProfile(
+      const profile = UsqueProfile(
         id: 'p',
         name: 'X',
         bypassDomains: <String>['example.com'],
@@ -692,7 +692,7 @@ void main() {
       if (!Platform.isWindows) return;
 
       const events = EventChannel(
-        'com.kuaiwang/engine_events',
+        'io.github.georgexie2333.usque/engine_events',
       );
       var listens = 0;
       final messenger =

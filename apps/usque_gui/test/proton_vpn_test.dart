@@ -5,14 +5,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show StandardMethodCodec;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kuaiwang/core/proton_strings.dart';
-import 'package:kuaiwang/models/app_models.dart';
-import 'package:kuaiwang/screens/chain_proxy_screen.dart';
-import 'package:kuaiwang/services/control_codec.dart';
-import 'package:kuaiwang/services/engine_client.dart';
-import 'package:kuaiwang/widgets/common.dart';
-import 'package:kuaiwang/widgets/country_flag.dart';
-import 'package:kuaiwang/widgets/proton_vpn_panel.dart';
+import 'package:usque/core/proton_strings.dart';
+import 'package:usque/models/app_models.dart';
+import 'package:usque/screens/chain_proxy_screen.dart';
+import 'package:usque/services/control_codec.dart';
+import 'package:usque/services/engine_client.dart';
+import 'package:usque/widgets/common.dart';
+import 'package:usque/widgets/country_flag.dart';
+import 'package:usque/widgets/proton_vpn_panel.dart';
 
 import 'chain_proxy_test.dart' show ChainEngine, hostChain;
 import 'ui_workflow_test.dart' show workflowHost;
@@ -906,7 +906,7 @@ void main() {
         expect(ChainExitSettings.fromMap(chain.toMap()), chain);
         expect(chain.copyWith(profileId: 'other').protonServerId, isNull);
         expect(chain.copyWith(clearSelection: true).protonServerId, isNull);
-        final profile = KuaiwangProfile.defaultProfile().copyWith(
+        final profile = UsqueProfile.defaultProfile().copyWith(
           chainExit: chain,
         );
         final catalog = ControlPayloadWriter()

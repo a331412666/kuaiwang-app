@@ -24,7 +24,7 @@ class ChainScopePresentation {
 
   static ChainScopePresentation of(
     EngineSnapshot snapshot,
-    KuaiwangProfile? appliedProfile, {
+    UsqueProfile? appliedProfile, {
     required bool isAndroid,
   }) {
     if (snapshot.phase == ConnectionPhase.disconnected ||

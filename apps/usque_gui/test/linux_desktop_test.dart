@@ -6,21 +6,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:kuaiwang/core/app_strings.dart';
-import 'package:kuaiwang/core/l10n/linux_desktop.dart';
-import 'package:kuaiwang/core/user_facing_errors.dart';
-import 'package:kuaiwang/core/kuaiwang_theme.dart';
-import 'package:kuaiwang/models/app_models.dart';
-import 'package:kuaiwang/services/control_codec.dart';
-import 'package:kuaiwang/services/desktop_engine_client.dart';
-import 'package:kuaiwang/services/desktop_engine_transport.dart';
-import 'package:kuaiwang/services/engine_client.dart';
-import 'package:kuaiwang/services/platform_shell_bridge.dart';
-import 'package:kuaiwang/services/update_downloader.dart';
-import 'package:kuaiwang/state/app_controller.dart';
-import 'package:kuaiwang/widgets/home_desktop_controls.dart';
-import 'package:kuaiwang/widgets/linux_service_section.dart';
-import 'package:kuaiwang/widgets/local_proxy_outputs.dart';
+import 'package:usque/core/app_strings.dart';
+import 'package:usque/core/l10n/linux_desktop.dart';
+import 'package:usque/core/user_facing_errors.dart';
+import 'package:usque/core/usque_theme.dart';
+import 'package:usque/models/app_models.dart';
+import 'package:usque/services/control_codec.dart';
+import 'package:usque/services/desktop_engine_client.dart';
+import 'package:usque/services/desktop_engine_transport.dart';
+import 'package:usque/services/engine_client.dart';
+import 'package:usque/services/platform_shell_bridge.dart';
+import 'package:usque/services/update_downloader.dart';
+import 'package:usque/state/app_controller.dart';
+import 'package:usque/widgets/home_desktop_controls.dart';
+import 'package:usque/widgets/linux_service_section.dart';
+import 'package:usque/widgets/local_proxy_outputs.dart';
 
 import 'app_test.dart' show FakeEngineClient, RecordingUpdateDownloader;
 import 'ui_workflow_test.dart' show WorkflowEngine, pumpWorkflow, workflowHost;
@@ -123,7 +123,7 @@ void main() {
     'Linux sensitive clipboard uses explicit native ownership and wipes the IPC frame',
     () async {
       if (!Platform.isLinux) return;
-      const channel = MethodChannel('com.kuaiwang/engine');
+      const channel = MethodChannel('io.github.georgexie2333.usque/engine');
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       final secret =
@@ -347,7 +347,7 @@ void main() {
       );
 
       Widget harness(Key key) => MaterialApp(
-        theme: KuaiwangTheme.light(),
+        theme: UsqueTheme.light(),
         home: Scaffold(
           body: SingleChildScrollView(
             key: key,
@@ -411,7 +411,7 @@ void main() {
   testWidgets(
     'a returning Linux tray host restores the saved close-to-tray preference',
     (tester) async {
-      const channel = MethodChannel('com.kuaiwang/engine');
+      const channel = MethodChannel('io.github.georgexie2333.usque/engine');
       final messenger = tester.binding.defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(channel, (call) async => null);
       addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
@@ -606,7 +606,7 @@ void main() {
         final package = UpdatePackage(
           name: 'usque-v0.3.3-beta.1-linux-amd64.$format',
           downloadUrl:
-              'https://github.com/a331412666/kuaiwang-app/releases/download/v0.3.3-beta.1/usque-v0.3.3-beta.1-linux-amd64.$format',
+              'https://github.com/GeorgeXie2333/usque-app/releases/download/v0.3.3-beta.1/usque-v0.3.3-beta.1-linux-amd64.$format',
           size: 10,
           sha256: 'a' * 64,
           platform: 'linux',

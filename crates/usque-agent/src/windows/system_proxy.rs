@@ -697,7 +697,7 @@ pub enum SystemProxyError {
     InvalidBypassHost(String),
     #[error("system-proxy bypass list exceeds the safety limit")]
     BypassListTooLong,
-    #[error("another Kuaiwang operation already owns this user's system proxy")]
+    #[error("another Usque operation already owns this user's system proxy")]
     AlreadyOwned,
     #[error("system-proxy settings changed before the write-ahead operation could apply")]
     SnapshotChanged,

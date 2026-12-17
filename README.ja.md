@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/branding/kuaiwang-readme-banner-dark.png">
-    <img src="assets/branding/kuaiwang-readme-banner.png" alt="快网 — Cloudflare® WARP® サービスと互換性のある非公式クライアント" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/branding/usque-readme-banner-dark.png">
+    <img src="assets/branding/usque-readme-banner.png" alt="Usque — Cloudflare® WARP® サービスと互換性のある非公式クライアント" width="100%">
   </picture>
 </p>
 
@@ -29,17 +29,17 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/a331412666/kuaiwang-app/releases/latest"><img alt="最新版をダウンロード" src="https://img.shields.io/github/v/release/a331412666/kuaiwang-app?style=for-the-badge&label=Download&color=C2500C"></a>
+  <a href="https://github.com/GeorgeXie2333/usque-app/releases/latest"><img alt="最新版をダウンロード" src="https://img.shields.io/github/v/release/GeorgeXie2333/usque-app?style=for-the-badge&label=Download&color=C2500C"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/a331412666/kuaiwang-app/releases"><img alt="累計ダウンロード数" src="https://img.shields.io/github/downloads/a331412666/kuaiwang-app/total?color=C2500C"></a>
+  <a href="https://github.com/GeorgeXie2333/usque-app/releases"><img alt="累計ダウンロード数" src="https://img.shields.io/github/downloads/GeorgeXie2333/usque-app/total?color=C2500C"></a>
   <img alt="対応プラットフォーム：Windows、macOS、Linux、Android" src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android-555555">
   <a href="LICENSE.md"><img alt="MIT ライセンス" src="https://img.shields.io/badge/license-MIT-C2500C.svg"></a>
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/203867?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-203867" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/203867" alt="a331412666%2Fkuaiwang-app | Trendshift" width="250" height="55"/></a>
+  <a href="https://trendshift.io/repositories/203867?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-203867" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/203867" alt="GeorgeXie2333%2Fusque-app | Trendshift" width="250" height="55"/></a>
 </p>
 
 <p align="center">
@@ -51,15 +51,15 @@
     <td align="center" valign="top">
       <p><strong>Windows</strong></p>
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/kuaiwang-windows-home-dark.png">
-        <img src="assets/screenshots/kuaiwang-windows-home.png" alt="Windows 版 快网 のホーム画面" width="720">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-windows-home-dark.png">
+        <img src="assets/screenshots/usque-windows-home.png" alt="Windows 版 Usque のホーム画面" width="720">
       </picture>
     </td>
     <td align="center" valign="top">
       <p><strong>Android</strong></p>
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-android-connect-dark.gif">
-        <img src="assets/screenshots/usque-android-connect.gif" alt="Android 版 快网 の接続の様子" width="280">
+        <img src="assets/screenshots/usque-android-connect.gif" alt="Android 版 Usque の接続の様子" width="280">
       </picture>
     </td>
   </tr>
@@ -86,32 +86,32 @@
   <tr>
     <td align="center" valign="top" width="25%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/kuaiwang-gallery-scenes-dark.png">
-        <img src="assets/screenshots/kuaiwang-gallery-scenes.png" alt="プロファイルのシーン一覧" width="200">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-gallery-scenes-dark.png">
+        <img src="assets/screenshots/usque-gallery-scenes.png" alt="プロファイルのシーン一覧" width="200">
       </picture>
       <br><strong>シーン</strong>
       <br><sub>保存したネットワーク設定を切り替え</sub>
     </td>
     <td align="center" valign="top" width="25%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/kuaiwang-gallery-chain-dark.png">
-        <img src="assets/screenshots/kuaiwang-gallery-chain.png" alt="WireGuard 出口を使うチェーンプロキシ" width="200">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-gallery-chain-dark.png">
+        <img src="assets/screenshots/usque-gallery-chain.png" alt="WireGuard 出口を使うチェーンプロキシ" width="200">
       </picture>
       <br><strong>チェーンプロキシ</strong>
       <br><sub>OpenVPN・WireGuard・プロキシの出口</sub>
     </td>
     <td align="center" valign="top" width="25%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/kuaiwang-gallery-routing-dark.png">
-        <img src="assets/screenshots/kuaiwang-gallery-routing.png" alt="ルーティングルールを含むバイパス設定" width="200">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-gallery-routing-dark.png">
+        <img src="assets/screenshots/usque-gallery-routing.png" alt="ルーティングルールを含むバイパス設定" width="200">
       </picture>
       <br><strong>バイパス設定</strong>
       <br><sub>ルールで直結・ブロック・プロキシ</sub>
     </td>
     <td align="center" valign="top" width="25%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/kuaiwang-gallery-quality-dark.png">
-        <img src="assets/screenshots/kuaiwang-gallery-quality.png" alt="ネットワーク品質ページ" width="200">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-gallery-quality-dark.png">
+        <img src="assets/screenshots/usque-gallery-quality.png" alt="ネットワーク品質ページ" width="200">
       </picture>
       <br><strong>ネットワーク品質</strong>
       <br><sub>遅延、パケットロス、スループット</sub>
@@ -121,12 +121,12 @@
 
 ## しくみ
 
-アプリは、オンにした VPN またはプロキシを通じて 快网 に接続します。快网 は通信を MASQUE で WARP へ運び、そのままインターネットへ、または任意のチェーン出口を経由して送り出します。明示的な直結規則に一致した通信は、代わりに現在のネットワークを通ります。
+アプリは、オンにした VPN またはプロキシを通じて Usque に接続します。Usque は通信を MASQUE で WARP へ運び、そのままインターネットへ、または任意のチェーン出口を経由して送り出します。明示的な直結規則に一致した通信は、代わりに現在のネットワークを通ります。
 
 ```mermaid
 flowchart LR
   apps["アプリとシステムの通信"]
-  usque(["Kuaiwang"])
+  usque(["Usque"])
   warp["WARP"]
   chain["任意のチェーン出口<br/>OpenVPN · WireGuard<br/>Proton VPN · VPN Gate<br/>HTTP · SOCKS5"]
   local["現在のネットワーク"]
@@ -156,7 +156,7 @@ flowchart LR
 Windows x64 には **x86-64-v2** 対応 CPU が必要で、ARM64 Windows にはネイティブ ARM64 パッケージを使用します。Android の ABI が不明な場合は、3 種類の ABI をすべて含む、サイズの大きいユニバーサル APK を使用できます。各リリースにはアプリ内更新専用の Windows MSI も 2 個含まれます。Windows を手動でインストールする場合は EXE を使用してください。
 
 > [!IMPORTANT]
-> **正式なパッケージは [GitHub Releases](https://github.com/a331412666/kuaiwang-app/releases) からのみダウンロードしてください。** Pull Request の成果物、ローカルビルド、タグのないバイナリは正式リリースではありません。
+> **正式なパッケージは [GitHub Releases](https://github.com/GeorgeXie2333/usque-app/releases) からのみダウンロードしてください。** Pull Request の成果物、ローカルビルド、タグのないバイナリは正式リリースではありません。
 >
 > **インストール前に検証してください。** パッケージの SHA-256 を `SHA256SUMS` と GitHub に表示されるファイルのダイジェストに照合し、リリースノートに記載された署名者のフィンガープリントも確認してください。Linux では Ed25519 署名付きマニフェストも検証してください。いずれかが一致しない場合は、インストールを中止してください。
 >
@@ -169,8 +169,8 @@ Windows x64 には **x86-64-v2** 対応 CPU が必要で、ARM64 Windows には�
 
 ## クイックスタート
 
-1. [検証済みの正式パッケージ](docs/INSTALLATION.md#verify-before-installing)をインストールし、快网 を開きます。
-2. 初回起動の権限と利用規約の手順を完了し、個人向け WARP® アカウントを登録します。必要に応じて WARP ライセンスキーを入力するか、usque や他の 快网 アプリで作成した `config.json` をインポートします。セットアップが中断された場合は、再登録やインポートの前に保存済みの結果を確認してください。
+1. [検証済みの正式パッケージ](docs/INSTALLATION.md#verify-before-installing)をインストールし、Usque を開きます。
+2. 初回起動の権限と利用規約の手順を完了し、個人向け WARP® アカウントを登録します。必要に応じて WARP ライセンスキーを入力するか、usque や他の Usque アプリで作成した `config.json` をインポートします。セットアップが中断された場合は、再登録やインポートの前に保存済みの結果を確認してください。
 3. **プロキシ** を開きます。必要に応じて **このデバイスの通信** で **仮想ネットワークアダプター**（Android では **VPN**。macOS では初回設定または **設定** でバックグラウンドサービスを導入）をオンにし、**SOCKS5 プロキシ** / **HTTP プロキシ** は各セクション先頭のスイッチでオンにしてから、**ホーム** で接続します。
 
 Android のセットアップでは任意の通知許可のみを求めます。VPN 出力で接続するときに VPN の許可を求め、別の VPN が切断される場合があります。プロキシのみの接続では求めません。これらのスイッチは即座に反映されます。待ち受けアドレスやポートを編集した場合は、**変更を適用** が必要です。
@@ -180,7 +180,7 @@ Android のセットアップでは任意の通知許可のみを求めます。
 | VPN/TUN | Windows、macOS（バックグラウンドサービス導入時）、Linux、Android でバイパス規則と Android のアプリ別設定に従い、システムの通信をトンネル経由にします。 |
 | SOCKS5 | 対応するアプリにローカル TCP/UDP プロキシを提供します。DNS は既定でリモート解決を使用します。 |
 | HTTP プロキシ | 対応するアプリにローカル HTTP プロキシを提供します。CONNECT による HTTPS 接続も利用できます。 |
-| システムプロキシ（Windows/Linux、macOS はバックグラウンドサービス導入時） | Windows、GNOME/KDE/Cinnamon/DDE、または macOS（バックグラウンドサービス導入時）のプロキシ設定を 快网 の HTTP プロキシに向けます。HTTP の接続方式を有効にする必要があります。 |
+| システムプロキシ（Windows/Linux、macOS はバックグラウンドサービス導入時） | Windows、GNOME/KDE/Cinnamon/DDE、または macOS（バックグラウンドサービス導入時）のプロキシ設定を Usque の HTTP プロキシに向けます。HTTP の接続方式を有効にする必要があります。 |
 
 VPN/TUN（Windows、Linux、Android、およびバックグラウンドサービス導入後の macOS）、SOCKS5、HTTP は既定で有効、システムプロキシは無効です。有効な接続方式は 1 つの WARP 接続を共有し、同時に使用できます。すべて無効にしても WARP 接続は維持されますが、アプリの通信には使われません。認証情報はアカウントごとに保存し、一度に接続できるアカウントは 1 つです。ネットワーク設定はすべてのアカウントで共有します。
 
@@ -219,7 +219,7 @@ VPN/TUN（Windows、Linux、Android、およびバックグラウンドサービ
 
 - **デスクトップ（Windows、Linux、macOS）：** Windows ではタスクトレイ（状態バッジ、仮想ネットワークアダプターとシステムプロキシのスイッチ）、バックグラウンド時のシステム通知（5 秒以上続く再接続、接続エラー、中断後の復旧）、単一インスタンス、起動時の自動実行、ウィンドウを閉じてトレイへ最小化する機能、ウィンドウ位置の記憶に対応します。**Ctrl+1～4** でページ切替、**Ctrl+S** で変更適用、**F5** で VPN Gate または診断を更新します（[トレイとキーボード操作](docs/INSTALLATION.md#tray-and-keyboard-controls)）。Linux は GNOME/KDE/Cinnamon/DDE 連携と systemd バックグラウンドサービスに対応し、macOS はウィンドウ位置・サイズを保持してネイティブメニューバーと連携します。
 - **Android：** クイック設定タイル、ランチャーのショートカット、再起動後の復帰、TV のリモコン操作。
-- **Android のアプリごとのプロキシ** は、アカウントに関係なくアプリ全体に適用されます。**すべてのアプリが VPN を使用**、**選択したアプリのみプロキシ**（新しくインストールしたアプリは手動で選択が必要）、**選択したアプリを除外**（選択したアプリは 快网 の DNS、広告ブロック、ルーティングルールを通らずに直接接続し、新しいアプリを含む他のアプリはすべて VPN を使用）から選べます。各モードは個別のアプリリストを保持します。Android の **VPN 以外の接続のブロック** も有効にしている場合、VPN を使わないアプリはトンネルを迂回するのではなく通信をブロックされます。
+- **Android のアプリごとのプロキシ** は、アカウントに関係なくアプリ全体に適用されます。**すべてのアプリが VPN を使用**、**選択したアプリのみプロキシ**（新しくインストールしたアプリは手動で選択が必要）、**選択したアプリを除外**（選択したアプリは Usque の DNS、広告ブロック、ルーティングルールを通らずに直接接続し、新しいアプリを含む他のアプリはすべて VPN を使用）から選べます。各モードは個別のアプリリストを保持します。Android の **VPN 以外の接続のブロック** も有効にしている場合、VPN を使わないアプリはトンネルを迂回するのではなく通信をブロックされます。
 - **全プラットフォーム：** 21 言語とライト・ダークテーマに対応しています。
 
 ## プライバシーとセキュリティ
@@ -238,7 +238,7 @@ VPN/TUN（Windows、Linux、Android、およびバックグラウンドサービ
 
 - **直結規則は既定で現在のネットワークの DNS を使用します。** 国別規則とカスタムドメインによる直結では、既定で **現在のネットワークの DNS** を使用します。規則に一致したドメインの問い合わせは、VPN の外側にある現在のネットワークの DNS サーバーへ送られます。代わりに **DoH** では完全な HTTPS URL、**DoT** ではサーバー名とポートを指定できます。新しい下書きには Cloudflare が入力され、保存済みのカスタム設定は維持されます。そのリゾルバーが問い合わせを受け取り、接続失敗時に平文 DNS へ切り替えることはありません。[設定手順と例](docs/encrypted-direct-dns.md)を参照してください。
 - **その他のリモート VPN 問い合わせ** には WARP トンネルまたは選択した最終チェーン出口を使用します。HTTP/SOCKS5 のチェーン DNS は、既定でそのプロキシ経由の TLS 検証付き Cloudflare® DoH を使用します。カスタム DNS や既定値以外の継承 DNS は TCP DNS を維持します。この 2 種類の出口では、アプリが選んだリゾルバーへの UDP/53 問い合わせを、同じリゾルバーへの TCP 問い合わせに変換します。物理ネットワークの DNS にはフォールバックしません。[チェーン DNS の選択肢](docs/CHAIN_PROXY.md#http-and-socks5-exits--http-与-socks5-出口)を参照してください。
-- **アプリが独自の暗号化 DNS を使用すると**、快网 にはドメイン名が見えないため、直結ルーティングには IP 規則を使用します。
+- **アプリが独自の暗号化 DNS を使用すると**、Usque にはドメイン名が見えないため、直結ルーティングには IP 規則を使用します。
 - 切断中の規則ダウンロードも、Android の Lockdown と Windows に残る Kill Switch の制約に従います。
 
 ### 実験的な機能と未対応の範囲
@@ -248,7 +248,7 @@ iOS、アプリストアでの配布、公開 CLI は今回のリリース範囲
 
 ### macOS
 
-正式な macOS パッケージ（macOS 13 以降向けの Apple Silicon `arm64` および Intel `x86_64` 用 DMG）は、プロジェクトの自己署名証明書を用いて [GitHub Releases](https://github.com/a331412666/kuaiwang-app/releases) で公開されています（Apple の公証は未取得です）。
+正式な macOS パッケージ（macOS 13 以降向けの Apple Silicon `arm64` および Intel `x86_64` 用 DMG）は、プロジェクトの自己署名証明書を用いて [GitHub Releases](https://github.com/GeorgeXie2333/usque-app/releases) で公開されています（Apple の公証は未取得です）。
 
 - **システム全体の TUN/VPN とシステムプロキシ（v0.4.0 以降）：** 初回設定または **設定** で macOS バックグラウンドサービスを導入すると、システム全体の TUN/VPN（PF 保護と DNS/経路の復旧を含む）とシステムプロキシを利用できます。バックグラウンドサービス未導入でも、ローカル HTTP / SOCKS5 プロキシをそのまま利用できます。
 - **1 回のキーチェーン承認：** アカウントと共有シークレットは 1 つのキーチェーン保管庫鍵で暗号化されるため、更新後の承認は項目ごとではなく 1 回で済みます。
@@ -293,13 +293,13 @@ Zero Trust は初期状態で登録時のアドレスを使用します。高度
 
 ## 文書と開発
 
-セットアップや実用的な手順は [Wiki](https://github.com/a331412666/kuaiwang-app/wiki/Home) から始めてください。[文書一覧](docs/README.md)にはすべての参考資料があります。技術文書の多くは英語です。
+セットアップや実用的な手順は [Wiki](https://github.com/GeorgeXie2333/usque-app/wiki/Home) から始めてください。[文書一覧](docs/README.md)にはすべての参考資料があります。技術文書の多くは英語です。
 
 | 知りたいこと | 参照先 |
 | --- | --- |
 | インストール、更新、削除、復旧 | [インストール](docs/INSTALLATION.md) |
 | ネイティブ Proton のゲスト／アカウント設定 | [Proton VPN ガイドと現在の制限](docs/PROTON_VPN.md) |
-| WARP 経由で Proton VPN に接続 | [WireGuard over MASQUE チュートリアル](https://github.com/a331412666/kuaiwang-app/wiki/Proton-VPN-over-MASQUE) |
+| WARP 経由で Proton VPN に接続 | [WireGuard over MASQUE チュートリアル](https://github.com/GeorgeXie2333/usque-app/wiki/Proton-VPN-over-MASQUE) |
 | ローカル品質検査の意味 | [Network Doctor](docs/network-doctor.md) |
 | 変更を安全にビルド・テスト | [貢献ガイド](CONTRIBUTING.md) |
 | 実装と検証の状況 | [実装状況](docs/IMPLEMENTATION.md) |
@@ -318,15 +318,15 @@ Zero Trust は初期状態で登録時のアドレスを使用します。高度
 ## Star History
 
 <p align="center">
-  <a href="https://star-history.com/#a331412666/kuaiwang-app&Date">
+  <a href="https://star-history.com/#GeorgeXie2333/usque-app&Date">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=a331412666/kuaiwang-app&type=Date&theme=dark">
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=a331412666/kuaiwang-app&type=Date">
-      <img alt="Star History チャート" src="https://api.star-history.com/svg?repos=a331412666/kuaiwang-app&type=Date">
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=GeorgeXie2333/usque-app&type=Date&theme=dark">
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=GeorgeXie2333/usque-app&type=Date">
+      <img alt="Star History チャート" src="https://api.star-history.com/svg?repos=GeorgeXie2333/usque-app&type=Date">
     </picture>
   </a>
 </p>
 
 ---
 
-<sub>快网 は独立したプロジェクトです。Cloudflare, Inc. との提携関係はなく、同社からの支援や推奨も受けていません。個人向け WARP サービスの利用には、引き続き Cloudflare の利用規約とプライバシーポリシーが適用されます。Cloudflare、WARP および Cloudflare One は、米国およびその他の法域における Cloudflare, Inc. の商標または登録商標です。</sub>
+<sub>Usque は独立したプロジェクトです。Cloudflare, Inc. との提携関係はなく、同社からの支援や推奨も受けていません。個人向け WARP サービスの利用には、引き続き Cloudflare の利用規約とプライバシーポリシーが適用されます。Cloudflare、WARP および Cloudflare One は、米国およびその他の法域における Cloudflare, Inc. の商標または登録商標です。</sub>

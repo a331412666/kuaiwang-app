@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kuaiwang/models/app_models.dart';
-import 'package:kuaiwang/state/app_controller.dart';
-import 'package:kuaiwang/state/network_quality_controller.dart';
-import 'package:kuaiwang/widgets/common.dart';
-import 'package:kuaiwang/widgets/connection_ring.dart';
-import 'package:kuaiwang/widgets/live_duration.dart';
-import 'package:kuaiwang/widgets/traffic_chart.dart';
+import 'package:usque/models/app_models.dart';
+import 'package:usque/state/app_controller.dart';
+import 'package:usque/state/network_quality_controller.dart';
+import 'package:usque/widgets/common.dart';
+import 'package:usque/widgets/connection_ring.dart';
+import 'package:usque/widgets/live_duration.dart';
+import 'package:usque/widgets/traffic_chart.dart';
 
 import 'quality_test_support.dart';
 import 'ui_workflow_test.dart' show workflowHost;

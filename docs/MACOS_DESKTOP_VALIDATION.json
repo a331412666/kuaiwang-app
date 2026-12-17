@@ -18,7 +18,7 @@
     "tree_matches": "1d44597ddb6dee7fca6700c0442e0d3856eea31b"
   },
   "development_branch": "codex/macos-parity-dev",
-  "pull_request": "https://github.com/JustinL330/kuaiwang-app/pull/3",
+  "pull_request": "https://github.com/JustinL330/usque-app/pull/3",
   "pull_request_base": "dev",
   "isolated_checks": {
     "rust_workspace": {

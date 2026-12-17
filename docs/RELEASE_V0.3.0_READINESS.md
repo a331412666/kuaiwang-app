@@ -161,9 +161,9 @@ passed all 29 tests.
 Read-only GitHub commands used for the source/release observations:
 
 ```shell
-gh run list --repo a331412666/kuaiwang-app --commit ae12d6750049df8da30cdfa20990debb891db62d --limit 20 --json databaseId,workflowName,headSha,status,conclusion,url
-gh api repos/a331412666/kuaiwang-app/branches/main --jq .commit.sha
-gh release view --repo a331412666/kuaiwang-app --json tagName,isDraft,isPrerelease,publishedAt,url
+gh run list --repo GeorgeXie2333/usque-app --commit ae12d6750049df8da30cdfa20990debb891db62d --limit 20 --json databaseId,workflowName,headSha,status,conclusion,url
+gh api repos/GeorgeXie2333/usque-app/branches/main --jq .commit.sha
+gh release view --repo GeorgeXie2333/usque-app --json tagName,isDraft,isPrerelease,publishedAt,url
 ```
 
 The two environment APIs and repository ruleset API were also read for

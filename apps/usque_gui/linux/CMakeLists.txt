@@ -9,11 +9,11 @@ file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/flutter/ephemeral/generated_config.cma
 if(FLUTTER_TARGET_CONFIG MATCHES "FLUTTER_TARGET=([^\"]*/)?lib/main_preview[.]dart")
   set(USQUE_PREVIEW ON)
   set(BINARY_NAME "usque_ui_preview")
-  set(APPLICATION_ID "com.kuaiwang.preview")
+  set(APPLICATION_ID "io.github.georgexie2333.usque.preview")
 else()
   set(USQUE_PREVIEW OFF)
   set(BINARY_NAME "usque")
-  set(APPLICATION_ID "com.kuaiwang")
+  set(APPLICATION_ID "io.github.georgexie2333.usque")
 endif()
 
 # Explicitly opt in to modern CMake behaviors to avoid warnings with recent

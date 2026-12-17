@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../core/app_strings.dart';
-import 'kuaiwang_dialog.dart';
+import 'usque_dialog.dart';
 
 /// Opens supplementary information without adding it to the page body.
 class ContextHelpButton extends StatelessWidget {
@@ -24,7 +24,7 @@ class ContextHelpButton extends StatelessWidget {
     icon: const Icon(LucideIcons.info, size: 20),
     onPressed: () => showDialog<void>(
       context: context,
-      builder: (context) => KuaiwangDialog(
+      builder: (context) => UsqueDialog(
         icon: LucideIcons.info,
         title: title,
         content: Text(message),

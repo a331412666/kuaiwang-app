@@ -10,8 +10,8 @@ from pathlib import Path
 
 import generate_windows_setup_tokens as generator
 
-THEME = generator.ROOT / "apps/usque_gui/lib/core/kuaiwang_theme.dart"
-MOTION = generator.ROOT / "apps/usque_gui/lib/core/kuaiwang_motion.dart"
+THEME = generator.ROOT / "apps/usque_gui/lib/core/usque_theme.dart"
+MOTION = generator.ROOT / "apps/usque_gui/lib/core/usque_motion.dart"
 
 
 def block(source: str, opening: str) -> str:
@@ -34,13 +34,13 @@ class FlutterTheme:
         literal = re.fullmatch(r"Color\(0xFF([0-9A-Fa-f]{6})\)", expression)
         if literal:
             return "#" + literal.group(1).upper()
-        named = re.fullmatch(r"KuaiwangColors\.(\w+)", expression)
+        named = re.fullmatch(r"UsqueColors\.(\w+)", expression)
         if named:
             match = re.search(rf"static const Color {named.group(1)} = ([^;]+);", self.source)
             if match is None:
                 raise KeyError(expression)
             value = match.group(1)
-            return self.color(value if value.startswith("Color(") else f"KuaiwangColors.{value}")
+            return self.color(value if value.startswith("Color(") else f"UsqueColors.{value}")
         raise ValueError(f"Unsupported Dart color expression: {expression}")
 
     def field(self, opening: str, name: str) -> str:
@@ -53,16 +53,16 @@ class FlutterTheme:
         owner, name = reference.split(".")
         dark = theme == "dark"
         opening = {
-            "KuaiwangTokens": "_dark = KuaiwangTokens(" if dark else "_light = KuaiwangTokens(",
+            "UsqueTokens": "_dark = UsqueTokens(" if dark else "_light = UsqueTokens(",
             "ColorScheme": "_darkScheme = ColorScheme(" if dark else "_lightScheme = ColorScheme(",
         }[owner]
         return self.color(self.field(opening, name))
 
     def metric(self, reference: str) -> float:
         owner, name = reference.split(".")
-        if owner == "KuaiwangRadii":
+        if owner == "UsqueRadii":
             match = re.search(rf"static const double {name} = ([\d.]+);", self.source)
-        elif owner == "KuaiwangMotion":
+        elif owner == "UsqueMotion":
             match = re.search(
                 rf"static const Duration {name} = Duration\(milliseconds: (\d+)\);", self.motion
             )
@@ -105,9 +105,9 @@ class SetupTokenTests(unittest.TestCase):
                 self.assertEqual(entry["value"], flutter.metric(entry["flutter"]), name)
         for name, entry in self.source["ratios"].items():
             owner, field = entry["flutter"].split(".")
-            self.assertEqual(owner, "KuaiwangTokens")
+            self.assertEqual(owner, "UsqueTokens")
             for theme in generator.THEMES:
-                opening = "_dark = KuaiwangTokens(" if theme == "dark" else "_light = KuaiwangTokens("
+                opening = "_dark = UsqueTokens(" if theme == "dark" else "_light = UsqueTokens("
                 self.assertEqual(
                     entry[theme], float(flutter.field(opening, field)), f"{name}/{theme}"
                 )

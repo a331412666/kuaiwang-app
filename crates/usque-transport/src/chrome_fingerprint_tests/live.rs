@@ -26,7 +26,7 @@ pub(super) async fn identity_from_vault(config: &AppConfig) -> MasqueTlsIdentity
         vault
             .get(id, record)
             .await
-            .expect("Kuaiwang vault read")
+            .expect("Usque vault read")
             .expect("enrolled identity record required")
     }
     let private = read(&vault, id, SecretRecord::MasquePrivateKey).await;

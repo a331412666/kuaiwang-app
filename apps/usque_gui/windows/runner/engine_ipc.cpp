@@ -15,7 +15,7 @@ constexpr uint32_t kMaximumReadyTimeoutMs = 60 * 1000;
 constexpr auto kMissingPipeRetryDelay = std::chrono::milliseconds(50);
 constexpr auto kPipeWaitSlice = std::chrono::milliseconds(250);
 constexpr std::string_view kPipePrefix =
-    R"(\\.\pipe\com.kuaiwang.engine.v1-ui-)";
+    R"(\\.\pipe\io.github.georgexie2333.usque.engine.v1-ui-)";
 
 class OwnedHandle {
  public:
@@ -183,7 +183,7 @@ void EngineEventCancellation::Deliver(EngineIpcResult result,
 std::string WaitForEnginePipe(const std::string& pipe_name,
                               uint32_t timeout_ms) {
   if (!IsControlPipeName(pipe_name)) {
-    return "Named Pipe name is outside the Kuaiwang namespace";
+    return "Named Pipe name is outside the Usque namespace";
   }
   if (timeout_ms == 0 || timeout_ms > kMaximumReadyTimeoutMs) {
     return "Named Pipe readiness timeout is invalid";
@@ -199,7 +199,7 @@ std::string WaitForEnginePipe(const std::string& pipe_name,
   while (true) {
     const auto now = std::chrono::steady_clock::now();
     if (now >= deadline) {
-      return "Kuaiwang Engine Named Pipe did not become ready before timeout "
+      return "Usque Engine Named Pipe did not become ready before timeout "
              "(last Win32 error " +
              std::to_string(last_error) + ")";
     }
@@ -236,7 +236,7 @@ EngineIpcResult ExchangeEngineFrame(const std::string& pipe_name,
                                     const std::vector<uint8_t>& request) {
   EngineIpcResult result;
   if (!IsControlPipeName(pipe_name)) {
-    result.error = "Named Pipe name is outside the Kuaiwang namespace";
+    result.error = "Named Pipe name is outside the Usque namespace";
     return result;
   }
   if (request.size() < 4 || request.size() > kMaximumFrameBytes + 4 ||
@@ -305,7 +305,7 @@ void StreamEngineEvents(const std::string& pipe_name,
       pipe_name.compare(0, kPipePrefix.size(), kPipePrefix) != 0 ||
       pipe_name.compare(pipe_name.size() - 7, 7, ".events") != 0) {
     deliver(EngineIpcResult{
-        {}, "Named Pipe event name is outside the Kuaiwang namespace"});
+        {}, "Named Pipe event name is outside the Usque namespace"});
     return;
   }
   const std::wstring pipe_name_wide = Utf16FromUtf8(pipe_name);

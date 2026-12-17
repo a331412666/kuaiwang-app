@@ -20,7 +20,7 @@ NAMES = {
 OUTPUTS = {
     "rust": ROOT / "crates/usque-core/src/diagnostics_contract_generated.rs",
     "kotlin": ROOT
-    / "apps/usque_gui/android/app/src/main/kotlin/com/kuaiwang/DiagnosticsContract.kt",
+    / "apps/usque_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/DiagnosticsContract.kt",
     "dart": ROOT / "apps/usque_gui/lib/core/diagnostics_contract_generated.dart",
 }
 
@@ -102,7 +102,7 @@ def render(contract):
         rust += ["    },"]
     rust += ["];", ""]
     kotlin = [
-        "package com.kuaiwang",
+        "package io.github.georgexie2333.usque",
         "",
         f"// {notice}",
         "internal object DiagnosticsContract {",

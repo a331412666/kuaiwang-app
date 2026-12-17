@@ -14,7 +14,7 @@ use zeroize::Zeroizing;
 use crate::{SecretRecord, SecretVault, VaultError};
 
 const MAX_CREDENTIAL_BLOB_BYTES: usize = 5 * 512;
-const TARGET_PREFIX: &str = "com.kuaiwang/identity";
+const TARGET_PREFIX: &str = "io.github.georgexie2333.usque/identity";
 
 #[derive(Debug, Clone, Copy, Default)]
 pub struct WindowsCredentialVault;
@@ -73,7 +73,7 @@ impl WindowsCredentialVault {
                 Ok(_) => {
                     if first_error.is_none() {
                         first_error = Some(VaultError::Platform(
-                            "Credential Manager returned a target outside the Kuaiwang namespace"
+                            "Credential Manager returned a target outside the Usque namespace"
                                 .to_owned(),
                         ));
                     }
@@ -293,17 +293,17 @@ mod tests {
         let profile = Uuid::parse_str("8c30b771-9ebd-457a-b67b-bbc74a1ddba6").unwrap();
         assert_eq!(
             target_name(profile, SecretRecord::EndpointPin),
-            "com.kuaiwang/identity/8c30b771-9ebd-457a-b67b-bbc74a1ddba6/endpoint-pin"
+            "io.github.georgexie2333.usque/identity/8c30b771-9ebd-457a-b67b-bbc74a1ddba6/endpoint-pin"
         );
         assert_eq!(
             enumeration_filter(),
-            "com.kuaiwang/identity/*"
+            "io.github.georgexie2333.usque/identity/*"
         );
         assert!(is_namespaced_target(
-            "com.kuaiwang/identity/profile/warp-secret"
+            "io.github.georgexie2333.usque/identity/profile/warp-secret"
         ));
         assert!(!is_namespaced_target(
-            "com.kuaiwang/identity-other/profile/warp-secret"
+            "io.github.georgexie2333.usque/identity-other/profile/warp-secret"
         ));
     }
 

@@ -55,7 +55,7 @@ Core 的请求头合同如下：
 | --- | --- |
 | `Accept` | `application/vnd.protonmail.v1+json` |
 | `Content-Type` | 有 JSON 正文时 `application/json` |
-| `x-pm-appversion` | 客户端 ID 与自身版本；PoC 使用独立的 快网 ID，不复制官方 App ID/版本 |
+| `x-pm-appversion` | 客户端 ID 与自身版本；PoC 使用独立的 Usque ID，不复制官方 App ID/版本 |
 | `User-Agent` | 真实第三方客户端名称及版本，不声称运行 Android 官方 App |
 | `x-pm-locale` | 本地应用语言 |
 | `x-pm-uid` | 当前本次实验创建的会话 UID，仅保留内存 |
@@ -372,7 +372,7 @@ loopback 端口、用户名、密码、nonce。`verification_failed` 绑定 job/
 WARP 优先借用现有健康 underlay，否则使用已选账户身份临时启动 headless 数据面。
 API 不 protect／绑定物理网卡，不改系统 VPN、代理、路由或 DNS。保留的网络保护仍约束
 临时连接。验证码代理仅 CONNECT 三个固定 Proton 验证域名的 443 端口，DNS 使用同一
-WARP；HTTP + CONNECT 随机 `<nonce>.kuaiwang-proton-proxy.invalid` 预检先于含令牌页面，完成标记包含随机代理
+WARP；HTTP + CONNECT 随机 `<nonce>.usque-proton-proxy.invalid` 预检先于含令牌页面，完成标记包含随机代理
 密码的 SHA-256，不能仅凭公开 nonce 伪造通过。无 MITM 或证书绕过。
 Android 网络安全配置默认禁止明文，仅为该保留域及子域开放预检；Proton 请求仍须 HTTPS。
 桌面资源级失败检测覆盖脚本、图片、fetch/XHR；Windows 也订阅跨域 iframe 和 worker 的

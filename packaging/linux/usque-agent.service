@@ -1,5 +1,5 @@
 [Unit]
-Description=快网 privileged network agent
+Description=Usque privileged network agent
 After=dbus.service network-pre.target
 Before=network.target
 

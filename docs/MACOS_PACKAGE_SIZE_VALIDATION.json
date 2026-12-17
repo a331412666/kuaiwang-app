@@ -31,7 +31,7 @@
     "image_format_inspection": "ULMO confirmed by hdiutil imageinfo for both architectures"
   },
   "publication": {
-    "url": "https://github.com/JustinL330/kuaiwang-app/releases/tag/macos-dev-v0.3.3-compact-12636756",
+    "url": "https://github.com/JustinL330/usque-app/releases/tag/macos-dev-v0.3.3-compact-12636756",
     "prerelease": true,
     "tag_target_commit": "12636756a527267e029f34173c9e3e035ddaacfc",
     "published_at": "2026-10-29T17:22:55Z",
@@ -116,7 +116,7 @@
         "Contents/Helpers/UsqueProtonVerification.app/Contents/Frameworks/UsqueProtonVerification Helper.app/Contents/MacOS/UsqueProtonVerification Helper",
         "Contents/Helpers/UsqueProtonVerification.app/Contents/MacOS/UsqueProtonVerification",
         "Contents/Helpers/usque-maintenance",
-        "Contents/MacOS/Kuaiwang",
+        "Contents/MacOS/Usque",
         "Contents/MacOS/usque-engine"
       ],
       "network_linking": {
@@ -300,7 +300,7 @@
         "Contents/Helpers/UsqueProtonVerification.app/Contents/Frameworks/UsqueProtonVerification Helper.app/Contents/MacOS/UsqueProtonVerification Helper",
         "Contents/Helpers/UsqueProtonVerification.app/Contents/MacOS/UsqueProtonVerification",
         "Contents/Helpers/usque-maintenance",
-        "Contents/MacOS/Kuaiwang",
+        "Contents/MacOS/Usque",
         "Contents/MacOS/usque-engine"
       ],
       "network_linking": {

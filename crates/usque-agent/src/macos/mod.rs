@@ -20,12 +20,12 @@ pub mod transaction;
 pub mod utun;
 
 pub const INSTALL_DIRECTORY: &str = "/Library/PrivilegedHelperTools/com.usque.agent";
-pub const STATE_DIRECTORY: &str = "/Library/Application Support/Kuaiwang/Agent";
+pub const STATE_DIRECTORY: &str = "/Library/Application Support/Usque/Agent";
 pub const SOCKET_PATH: &str = "/Library/PrivilegedHelperTools/com.usque.agent/control.sock";
 pub const ENGINE_PATH: &str = "/Library/PrivilegedHelperTools/com.usque.agent/usque-engine";
-pub const JOURNAL_PATH: &str = "/Library/Application Support/Kuaiwang/Agent/network.json";
+pub const JOURNAL_PATH: &str = "/Library/Application Support/Usque/Agent/network.json";
 pub const INSTALL_RECORD_PATH: &str = "/Library/PrivilegedHelperTools/com.usque.agent/install.json";
-pub const RESOURCE_PATH: &str = "/Library/Application Support/Kuaiwang/Agent/resources.json";
+pub const RESOURCE_PATH: &str = "/Library/Application Support/Usque/Agent/resources.json";
 pub const MACOS_PROTOCOL_VERSION: u32 = 1;
 // Approved for v0.4.0+ after external acceptance on both arm64 and x86_64.
 // No environment variable, GUI preference or install manifest can override it.

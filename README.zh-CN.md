@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/branding/kuaiwang-readme-banner-dark.png">
-    <img src="assets/branding/kuaiwang-readme-banner.png" alt="快网 — 兼容 Cloudflare® WARP® 服务的非官方客户端" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/branding/usque-readme-banner-dark.png">
+    <img src="assets/branding/usque-readme-banner.png" alt="Usque — 兼容 Cloudflare® WARP® 服务的非官方客户端" width="100%">
   </picture>
 </p>
 
@@ -29,17 +29,17 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/a331412666/kuaiwang-app/releases/latest"><img alt="下载最新版本" src="https://img.shields.io/github/v/release/a331412666/kuaiwang-app?style=for-the-badge&label=Download&color=C2500C"></a>
+  <a href="https://github.com/GeorgeXie2333/usque-app/releases/latest"><img alt="下载最新版本" src="https://img.shields.io/github/v/release/GeorgeXie2333/usque-app?style=for-the-badge&label=Download&color=C2500C"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/a331412666/kuaiwang-app/releases"><img alt="总下载量" src="https://img.shields.io/github/downloads/a331412666/kuaiwang-app/total?color=C2500C"></a>
+  <a href="https://github.com/GeorgeXie2333/usque-app/releases"><img alt="总下载量" src="https://img.shields.io/github/downloads/GeorgeXie2333/usque-app/total?color=C2500C"></a>
   <img alt="平台：Windows、macOS、Linux、Android" src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android-555555">
   <a href="LICENSE.md"><img alt="MIT 许可证" src="https://img.shields.io/badge/license-MIT-C2500C.svg"></a>
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/203867?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-203867" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/203867" alt="a331412666%2Fkuaiwang-app | Trendshift" width="250" height="55"/></a>
+  <a href="https://trendshift.io/repositories/203867?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-203867" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/203867" alt="GeorgeXie2333%2Fusque-app | Trendshift" width="250" height="55"/></a>
 </p>
 
 <p align="center">
@@ -51,15 +51,15 @@
     <td align="center" valign="top">
       <p><strong>Windows</strong></p>
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/kuaiwang-windows-home-dark.png">
-        <img src="assets/screenshots/kuaiwang-windows-home.png" alt="快网 Windows 首页" width="720">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-windows-home-dark.png">
+        <img src="assets/screenshots/usque-windows-home.png" alt="Usque Windows 首页" width="720">
       </picture>
     </td>
     <td align="center" valign="top">
       <p><strong>Android</strong></p>
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-android-connect-dark.gif">
-        <img src="assets/screenshots/usque-android-connect.gif" alt="快网 Android 连接过程" width="280">
+        <img src="assets/screenshots/usque-android-connect.gif" alt="Usque Android 连接过程" width="280">
       </picture>
     </td>
   </tr>
@@ -86,32 +86,32 @@
   <tr>
     <td align="center" valign="top" width="25%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/kuaiwang-gallery-scenes-dark.png">
-        <img src="assets/screenshots/kuaiwang-gallery-scenes.png" alt="配置页的场景列表" width="200">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-gallery-scenes-dark.png">
+        <img src="assets/screenshots/usque-gallery-scenes.png" alt="配置页的场景列表" width="200">
       </picture>
       <br><strong>场景</strong>
       <br><sub>切换已保存的网络配置</sub>
     </td>
     <td align="center" valign="top" width="25%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/kuaiwang-gallery-chain-dark.png">
-        <img src="assets/screenshots/kuaiwang-gallery-chain.png" alt="使用 WireGuard 出口的链式代理" width="200">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-gallery-chain-dark.png">
+        <img src="assets/screenshots/usque-gallery-chain.png" alt="使用 WireGuard 出口的链式代理" width="200">
       </picture>
       <br><strong>链式代理</strong>
       <br><sub>OpenVPN、WireGuard 与代理出口</sub>
     </td>
     <td align="center" valign="top" width="25%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/kuaiwang-gallery-routing-dark.png">
-        <img src="assets/screenshots/kuaiwang-gallery-routing.png" alt="带分流规则的分流设置" width="200">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-gallery-routing-dark.png">
+        <img src="assets/screenshots/usque-gallery-routing.png" alt="带分流规则的分流设置" width="200">
       </picture>
       <br><strong>分流设置</strong>
       <br><sub>按规则直连、拦截或代理</sub>
     </td>
     <td align="center" valign="top" width="25%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/kuaiwang-gallery-quality-dark.png">
-        <img src="assets/screenshots/kuaiwang-gallery-quality.png" alt="网络质量页面" width="200">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-gallery-quality-dark.png">
+        <img src="assets/screenshots/usque-gallery-quality.png" alt="网络质量页面" width="200">
       </picture>
       <br><strong>网络质量</strong>
       <br><sub>延迟、丢包与吞吐量</sub>
@@ -121,12 +121,12 @@
 
 ## 工作原理
 
-应用通过你开启的 VPN 或代理接入 快网。快网 经 MASQUE 将流量送到 WARP，再直接访问网络，或经可选的链式出口离开。显式直连规则会让匹配的流量改走当前网络。
+应用通过你开启的 VPN 或代理接入 Usque。Usque 经 MASQUE 将流量送到 WARP，再直接访问网络，或经可选的链式出口离开。显式直连规则会让匹配的流量改走当前网络。
 
 ```mermaid
 flowchart LR
   apps["应用与系统流量"]
-  usque(["Kuaiwang"])
+  usque(["Usque"])
   warp["WARP"]
   chain["可选链式出口<br/>OpenVPN · WireGuard<br/>Proton VPN · VPN Gate<br/>HTTP · SOCKS5"]
   local["当前网络"]
@@ -156,7 +156,7 @@ flowchart LR
 Windows x64 需要支持 **x86-64-v2** 的 CPU；ARM64 Windows 使用原生 ARM64 安装包。不清楚 Android 设备架构时，可使用体积更大、包含全部三种 ABI 的通用 APK。每个版本另有两个仅供应用内更新使用的 Windows MSI 文件；手动安装 Windows 版请使用 EXE。
 
 > [!IMPORTANT]
-> **请仅从 [GitHub Releases](https://github.com/a331412666/kuaiwang-app/releases) 下载正式安装包。** Pull Request 构建、本地构建及未打标签的二进制均非正式发布。
+> **请仅从 [GitHub Releases](https://github.com/GeorgeXie2333/usque-app/releases) 下载正式安装包。** Pull Request 构建、本地构建及未打标签的二进制均非正式发布。
 >
 > **安装前先核验。** 将软件包 SHA-256 与 `SHA256SUMS` 及 GitHub 显示的文件校验值比对，再核验发布说明中的签名者指纹；Linux 还需验证 Ed25519 签名清单。任何一项不一致都应停止安装。
 >
@@ -169,8 +169,8 @@ Windows x64 需要支持 **x86-64-v2** 的 CPU；ARM64 Windows 使用原生 ARM6
 
 ## 快速上手
 
-1. 按[安装指南](docs/INSTALLATION.md#verify-before-installing)核验正式安装包，安装后打开 快网。
-2. 完成首次启动的权限与条款步骤，然后注册个人版 WARP® 账号（也可以填写 WARP 许可证密钥），或导入 usque 及其他 快网 应用生成的 `config.json`。若设置中断，先检查已保存结果再重新注册或导入。
+1. 按[安装指南](docs/INSTALLATION.md#verify-before-installing)核验正式安装包，安装后打开 Usque。
+2. 完成首次启动的权限与条款步骤，然后注册个人版 WARP® 账号（也可以填写 WARP 许可证密钥），或导入 usque 及其他 Usque 应用生成的 `config.json`。若设置中断，先检查已保存结果再重新注册或导入。
 3. 打开 **代理**。按需在 **本机流量** 中开启 **虚拟网卡**（Android 为 **VPN**；macOS 需先在引导页或设置中安装后台服务），并在各自分组顶部开启 **SOCKS5 代理** 或 **HTTP 代理**，然后在 **首页** 连接。
 
 Android 引导只申请可选通知权限，连接需要 VPN 输出时才申请系统授权，授权可能断开其他 VPN；仅本地代理连接不申请。这些开关立即生效，监听地址和端口的修改需要点击 **应用修改**。
@@ -180,7 +180,7 @@ Android 引导只申请可选通知权限，连接需要 VPN 输出时才申请�
 | VPN/TUN | 在 Windows、macOS（安装后台服务后）、Linux 和 Android 上让系统流量经过隧道，并遵循直连规则和 Android 分应用设置。 |
 | SOCKS5 | 为支持它的应用提供本地 TCP/UDP 代理，默认通过远程 DNS 查询域名。 |
 | HTTP 代理 | 为支持它的应用提供本地 HTTP 代理，也支持通过 CONNECT 访问 HTTPS。 |
-| 系统代理（Windows/Linux；macOS 需安装后台服务） | 将 Windows、GNOME/KDE/Cinnamon/DDE 或 macOS（已安装后台服务时）的代理设置指向 快网；需同时启用 HTTP 代理。 |
+| 系统代理（Windows/Linux；macOS 需安装后台服务） | 将 Windows、GNOME/KDE/Cinnamon/DDE 或 macOS（已安装后台服务时）的代理设置指向 Usque；需同时启用 HTTP 代理。 |
 
 Windows、Linux、Android（以及安装后台服务后的 macOS）默认开启 VPN/TUN、SOCKS5 和 HTTP，系统代理默认关闭。开启的出口共用一条 WARP 连接，可以同时使用。全部关闭后，WARP 连接仍会保持，但不再承载任何应用流量。每个账号单独保存凭据，一次只能使用一个账号连接；网络设置由所有账号共享。
 
@@ -219,7 +219,7 @@ Windows、Linux、Android（以及安装后台服务后的 macOS）默认开启 
 
 - **桌面端（Windows、Linux、macOS）：** Windows 托盘提供状态角标以及虚拟网卡与系统代理开关；窗口在后台时，如果重连超过 5 秒、连接出错或中断后恢复，都会弹出系统通知；同时支持单实例、开机启动、关闭窗口最小化到托盘、记住窗口位置及快捷键（**Ctrl+1～4** 切换页面，**Ctrl+S** 应用修改，**F5** 刷新 VPN Gate 或诊断，详见[托盘与快捷键操作](docs/INSTALLATION.md#tray-and-keyboard-controls)）。Linux 支持 GNOME/KDE/Cinnamon/DDE 桌面集成与 systemd 后台服务；macOS 会保留窗口位置与尺寸并集成系统菜单栏。
 - **Android：** 快捷设置磁贴、启动器快捷方式、开机恢复和电视遥控器导航。
-- **Android 分应用代理** 对所有账号生效。可选择 **所有应用都使用 VPN**、**仅代理选中的应用**（新安装的应用需要手动勾选）或 **绕过选中的应用**（选中的应用直接联网，不经过 快网 的 DNS、广告拦截和分流规则；其他应用包括新安装的应用都使用 VPN）。两种模式各自保存应用列表。如果同时启用了系统的“屏蔽未使用 VPN 的所有连接”，不使用 VPN 的应用将无法联网。
+- **Android 分应用代理** 对所有账号生效。可选择 **所有应用都使用 VPN**、**仅代理选中的应用**（新安装的应用需要手动勾选）或 **绕过选中的应用**（选中的应用直接联网，不经过 Usque 的 DNS、广告拦截和分流规则；其他应用包括新安装的应用都使用 VPN）。两种模式各自保存应用列表。如果同时启用了系统的“屏蔽未使用 VPN 的所有连接”，不使用 VPN 的应用将无法联网。
 - **全平台：** 提供 21 种语言，以及浅色、深色主题。
 
 ## 隐私与安全
@@ -232,13 +232,13 @@ Windows、Linux、Android（以及安装后台服务后的 macOS）默认开启 
 ### 限制
 
 - Android 应用内的断网保护无法在 VPN 进程结束后继续工作。VPN Gate 无法继续连接时，也会断开 VPN。如果需要在 VPN 结束后继续阻止应用联网，请同时开启系统的“始终开启的 VPN”和“屏蔽未使用 VPN 的所有连接”。操作方法见 [Android 安装说明](docs/INSTALLATION.md#android-and-android-tv)。
-- 快网 不会通过多条路径叠加带宽。部分指标无法测量，例如 HTTP/2 的丢包率和 PMTU。本地诊断无法检测流量泄漏。
+- Usque 不会通过多条路径叠加带宽。部分指标无法测量，例如 HTTP/2 的丢包率和 PMTU。本地诊断无法检测流量泄漏。
 
 ### DNS 隐私
 
 - **直连规则默认使用当前网络的 DNS。** 按国家及自定义域名直连默认使用 **当前网络的 DNS**：匹配规则的域名查询会发送给当前网络使用的 DNS 服务器，位于 VPN 隧道之外。也可以选择 **DoH** 并填写完整 HTTPS 地址，或选择 **DoT** 并填写服务器域名和端口。新草稿预填 Cloudflare，已保存的自定义配置保持不变。查询会发送给该服务器；连接失败时不会改用明文 DNS。详见[配置步骤与示例](docs/encrypted-direct-dns.md)。
 - **其他远程 VPN 查询**经由 WARP 隧道或所选的最终链式出口解析。使用 HTTP/SOCKS5 链式出口时，DNS 默认通过该代理访问经过 TLS 校验的 Cloudflare® DoH；自定义或继承的非默认 DNS 则改走 TCP，应用发起的 UDP/53 查询也会转为发往该解析器的 TCP 请求，不会回退到物理网络 DNS。详见[链式出口 DNS 说明](docs/CHAIN_PROXY.md#http-and-socks5-exits--http-与-socks5-出口)。
-- **应用自行使用加密 DNS 时**，快网 看不到域名，此时按 IP 判断是否直连。
+- **应用自行使用加密 DNS 时**，Usque 看不到域名，此时按 IP 判断是否直连。
 - 断开连接后下载规则，也仍受 Android 系统阻断设置和尚未解除的 Windows 断网保护约束。
 
 ### 实验性功能与支持范围
@@ -249,7 +249,7 @@ Windows、Linux、Android（以及安装后台服务后的 macOS）默认开启 
 
 ### macOS
 
-正式 macOS 安装包（适用于 macOS 13 及以上版本的 Apple Silicon `arm64` 和 Intel `x86_64` DMG）在 [GitHub Releases](https://github.com/a331412666/kuaiwang-app/releases) 发布，使用项目固定自签名证书（未经 Apple 公证）。
+正式 macOS 安装包（适用于 macOS 13 及以上版本的 Apple Silicon `arm64` 和 Intel `x86_64` DMG）在 [GitHub Releases](https://github.com/GeorgeXie2333/usque-app/releases) 发布，使用项目固定自签名证书（未经 Apple 公证）。
 
 - **系统级 TUN/VPN 与系统代理（自 v0.4.0 起）：** 在首次引导或 **设置** 中安装 macOS 后台服务后，即可启用系统级 TUN/VPN（含 PF 保护与 DNS/路由恢复）和系统代理；未安装后台服务时仍可直接使用本地 HTTP 和 SOCKS5 代理。
 - **单一钥匙串授权：** 账号与共享凭据通过单一钥匙串保险库密钥密封保存，应用更新后只需授权一次，无需逐项弹窗。
@@ -294,13 +294,13 @@ Zero Trust 端点初始使用注册地址。在高级网络设置中选择 **编
 
 ## 文档与开发
 
-从 [Wiki 使用指南](https://github.com/a331412666/kuaiwang-app/wiki/Home-zh-CN)开始，查找设置步骤与实用教程；完整参考见[文档索引](docs/README.md)，技术文档目前以英文为主。
+从 [Wiki 使用指南](https://github.com/GeorgeXie2333/usque-app/wiki/Home-zh-CN)开始，查找设置步骤与实用教程；完整参考见[文档索引](docs/README.md)，技术文档目前以英文为主。
 
 | 需要了解 | 阅读文档 |
 | --- | --- |
 | 安装、更新、卸载与恢复 | [安装指南](docs/INSTALLATION.md) |
 | 原生 Proton 游客／账号准备 | [Proton VPN 使用指南与当前限制](docs/PROTON_VPN.md) |
-| 通过 WARP 隧道连接 Proton VPN | [WireGuard over MASQUE 教程](https://github.com/a331412666/kuaiwang-app/wiki/Proton-VPN-over-MASQUE-zh-CN) |
+| 通过 WARP 隧道连接 Proton VPN | [WireGuard over MASQUE 教程](https://github.com/GeorgeXie2333/usque-app/wiki/Proton-VPN-over-MASQUE-zh-CN) |
 | 本地网络质量检查 | [Network Doctor](docs/network-doctor.md) |
 | 安全地构建和测试改动 | [贡献指南](CONTRIBUTING.md) |
 | 实现与验证状态 | [实现进度](docs/IMPLEMENTATION.md) |
@@ -319,15 +319,15 @@ Zero Trust 端点初始使用注册地址。在高级网络设置中选择 **编
 ## Star History
 
 <p align="center">
-  <a href="https://star-history.com/#a331412666/kuaiwang-app&Date">
+  <a href="https://star-history.com/#GeorgeXie2333/usque-app&Date">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=a331412666/kuaiwang-app&type=Date&theme=dark">
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=a331412666/kuaiwang-app&type=Date">
-      <img alt="Star History 图表" src="https://api.star-history.com/svg?repos=a331412666/kuaiwang-app&type=Date">
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=GeorgeXie2333/usque-app&type=Date&theme=dark">
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=GeorgeXie2333/usque-app&type=Date">
+      <img alt="Star History 图表" src="https://api.star-history.com/svg?repos=GeorgeXie2333/usque-app&type=Date">
     </picture>
   </a>
 </p>
 
 ---
 
-<sub>快网 为独立项目，与 Cloudflare, Inc. 无隶属、赞助或背书关系。使用个人版 WARP 服务仍须遵守 Cloudflare 的适用条款与隐私政策。Cloudflare、WARP 和 Cloudflare One 是 Cloudflare, Inc. 在美国及其他司法管辖区的商标和/或注册商标。</sub>
+<sub>Usque 为独立项目，与 Cloudflare, Inc. 无隶属、赞助或背书关系。使用个人版 WARP 服务仍须遵守 Cloudflare 的适用条款与隐私政策。Cloudflare、WARP 和 Cloudflare One 是 Cloudflare, Inc. 在美国及其他司法管辖区的商标和/或注册商标。</sub>

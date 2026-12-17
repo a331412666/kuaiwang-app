@@ -17,19 +17,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:kuaiwang/core/country_flags.dart';
-import 'package:kuaiwang/core/kuaiwang_theme.dart';
-import 'package:kuaiwang/models/app_models.dart';
-import 'package:kuaiwang/screens/chain_proxy_screen.dart';
-import 'package:kuaiwang/screens/geo_direct_settings_screen.dart';
-import 'package:kuaiwang/screens/network_quality_screen.dart';
-import 'package:kuaiwang/screens/shell_screen.dart';
-import 'package:kuaiwang/services/engine_client.dart';
-import 'package:kuaiwang/state/app_controller.dart';
-import 'package:kuaiwang/state/network_quality_controller.dart';
-import 'package:kuaiwang/state/window_frame.dart';
-import 'package:kuaiwang/widgets/kuaiwang_logo.dart';
-import 'package:kuaiwang/widgets/window_titlebar.dart';
+import 'package:usque/core/country_flags.dart';
+import 'package:usque/core/usque_theme.dart';
+import 'package:usque/models/app_models.dart';
+import 'package:usque/screens/chain_proxy_screen.dart';
+import 'package:usque/screens/geo_direct_settings_screen.dart';
+import 'package:usque/screens/network_quality_screen.dart';
+import 'package:usque/screens/shell_screen.dart';
+import 'package:usque/services/engine_client.dart';
+import 'package:usque/state/app_controller.dart';
+import 'package:usque/state/network_quality_controller.dart';
+import 'package:usque/state/window_frame.dart';
+import 'package:usque/widgets/usque_logo.dart';
+import 'package:usque/widgets/window_titlebar.dart';
 
 import 'quality_test_support.dart' show qualityFixture;
 import 'scenarios_test.dart' show SceneEngine, richSceneEngine;
@@ -270,7 +270,7 @@ _ReadmeEngine _engine() {
       'state': {'modified': false, 'apply_status': 'not_required'},
       'session_id': 'session-a',
       'observation_session_id': 'session-a',
-      'applied_account_id': KuaiwangProfile.defaultProfile().id,
+      'applied_account_id': UsqueProfile.defaultProfile().id,
       'applied_scenario_id': 'scene-a',
       'applied_scene_confirmed': true,
     };
@@ -316,7 +316,7 @@ Future<void> _precache(
     await Future.wait([
       precacheImage(
         AssetImage(
-          KuaiwangLogo.assetFor(dark ? Brightness.dark : Brightness.light),
+          UsqueLogo.assetFor(dark ? Brightness.dark : Brightness.light),
         ),
         context,
       ),
@@ -440,7 +440,7 @@ class _Backdrop extends CustomPainter {
         radius,
         Paint()
           ..color = dark
-              ? KuaiwangColors.ember.withValues(alpha: 0.11 * strength)
+              ? UsqueColors.ember.withValues(alpha: 0.11 * strength)
               : Color.lerp(Colors.white, const Color(0xFFFFE3CC), strength)!,
       );
     }
@@ -459,7 +459,7 @@ class _Chip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = KuaiwangTokens.of(context);
+    final tokens = UsqueTokens.of(context);
     return Container(
       padding: EdgeInsets.symmetric(
         horizontal: fontSize * 0.8,
@@ -467,14 +467,14 @@ class _Chip extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: tokens.brandSoft,
-        borderRadius: BorderRadius.circular(KuaiwangRadii.pill),
+        borderRadius: BorderRadius.circular(UsqueRadii.pill),
         border: Border.all(color: tokens.brand.withValues(alpha: 0.28)),
       ),
       child: Text(
         label,
         style: TextStyle(
-          fontFamily: KuaiwangFonts.body,
-          fontFamilyFallback: KuaiwangFonts.fallback,
+          fontFamily: UsqueFonts.body,
+          fontFamilyFallback: UsqueFonts.fallback,
           fontWeight: FontWeight.w700,
           fontSize: fontSize,
           height: 1.2,
@@ -493,7 +493,7 @@ class _Banner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = KuaiwangTokens.of(context);
+    final tokens = UsqueTokens.of(context);
     final muted = Theme.of(context).colorScheme.onSurfaceVariant;
     return ColoredBox(
       color: dark ? const Color(0xFF0D1117) : Colors.white,
@@ -510,7 +510,7 @@ class _Banner extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               // 128 logical pixels at 2x is the bundled logo's native size.
-              const KuaiwangLogo(size: 128),
+              const UsqueLogo(size: 128),
               const SizedBox(width: 48),
               Column(
                 mainAxisSize: MainAxisSize.min,
@@ -519,7 +519,7 @@ class _Banner extends StatelessWidget {
                   Text(
                     'Usque',
                     style: TextStyle(
-                      fontFamily: KuaiwangFonts.display,
+                      fontFamily: UsqueFonts.display,
                       fontWeight: FontWeight.w700,
                       fontSize: 84,
                       height: 1,
@@ -541,7 +541,7 @@ class _Banner extends StatelessWidget {
                   Text(
                     _platforms,
                     style: TextStyle(
-                      fontFamily: KuaiwangFonts.body,
+                      fontFamily: UsqueFonts.body,
                       fontWeight: FontWeight.w600,
                       fontSize: 17,
                       letterSpacing: 0.2,
@@ -567,10 +567,10 @@ class _SocialPreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = KuaiwangTokens.of(context);
+    final tokens = UsqueTokens.of(context);
     final scheme = Theme.of(context).colorScheme;
     TextStyle body(double size, FontWeight weight, Color color) => TextStyle(
-      fontFamily: KuaiwangFonts.body,
+      fontFamily: UsqueFonts.body,
       fontWeight: weight,
       fontSize: size,
       height: 1.3,
@@ -617,12 +617,12 @@ class _SocialPreview extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      const KuaiwangLogo(size: 96),
+                      const UsqueLogo(size: 96),
                       const SizedBox(width: 24),
                       Text(
                         'Usque',
                         style: TextStyle(
-                          fontFamily: KuaiwangFonts.display,
+                          fontFamily: UsqueFonts.display,
                           fontWeight: FontWeight.w700,
                           fontSize: 78,
                           height: 1,
@@ -686,7 +686,7 @@ Future<Uint8List> _renderArt(
       key: boundary,
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
-        theme: dark ? KuaiwangTheme.dark() : KuaiwangTheme.light(),
+        theme: dark ? UsqueTheme.dark() : UsqueTheme.light(),
         home: Material(type: MaterialType.transparency, child: child),
       ),
     ),
@@ -778,7 +778,7 @@ void main() {
       final suffix = dark ? '-dark' : '';
       testWidgets('banner$suffix', (tester) async {
         _write(
-          'assets/branding/kuaiwang-readme-banner$suffix.png',
+          'assets/branding/usque-readme-banner$suffix.png',
           await _renderArt(
             tester,
             size: const Size(800, 250),
@@ -791,7 +791,7 @@ void main() {
 
       testWidgets('desktop and phone Home$suffix', (tester) async {
         _write(
-          'assets/screenshots/kuaiwang-windows-home$suffix.png',
+          'assets/screenshots/usque-windows-home$suffix.png',
           await _renderScreen(
             tester,
             screen: _Screen.home,
@@ -803,7 +803,7 @@ void main() {
           ),
         );
         _write(
-          'assets/screenshots/kuaiwang-android-home$suffix.png',
+          'assets/screenshots/usque-android-home$suffix.png',
           await _renderScreen(
             tester,
             screen: _Screen.home,
@@ -866,7 +866,7 @@ void main() {
       final desktopImage = MemoryImage(desktop);
       final phoneImage = MemoryImage(phone);
       _write(
-        'assets/branding/kuaiwang-social-preview.png',
+        'assets/branding/usque-social-preview.png',
         await _renderArt(
           tester,
           size: const Size(1280, 640),

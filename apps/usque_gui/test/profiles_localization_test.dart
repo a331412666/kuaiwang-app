@@ -2,15 +2,15 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kuaiwang/core/app_strings.dart';
-import 'package:kuaiwang/core/chain_strings.dart';
-import 'package:kuaiwang/core/l10n/catalogs.dart';
-import 'package:kuaiwang/core/l10n/scenarios.dart';
-import 'package:kuaiwang/models/app_models.dart';
-import 'package:kuaiwang/models/network_settings.dart';
-import 'package:kuaiwang/screens/profiles_hub_screen.dart';
-import 'package:kuaiwang/widgets/save_changes_bar.dart';
-import 'package:kuaiwang/widgets/kuaiwang_dialog.dart';
+import 'package:usque/core/app_strings.dart';
+import 'package:usque/core/chain_strings.dart';
+import 'package:usque/core/l10n/catalogs.dart';
+import 'package:usque/core/l10n/scenarios.dart';
+import 'package:usque/models/app_models.dart';
+import 'package:usque/models/network_settings.dart';
+import 'package:usque/screens/profiles_hub_screen.dart';
+import 'package:usque/widgets/save_changes_bar.dart';
+import 'package:usque/widgets/usque_dialog.dart';
 
 import 'scenarios_test.dart' show SceneEngine;
 import 'ui_workflow_test.dart' show pumpWorkflow, workflowHost;
@@ -39,7 +39,7 @@ void main() {
   });
 
   test('default account localization preserves stored and custom names', () {
-    final account = KuaiwangProfile.defaultProfile();
+    final account = UsqueProfile.defaultProfile();
     final before = account.toMap();
     final chinese = AppStrings(LocalePreference.simplifiedChinese);
     final japanese = AppStrings(LocalePreference.japanese);
@@ -86,7 +86,7 @@ void main() {
     testWidgets('account rows use account word forms in ${locale.name}', (
       tester,
     ) async {
-      final base = KuaiwangProfile.defaultProfile();
+      final base = UsqueProfile.defaultProfile();
       final work = base.copyWith(id: 'work', name: 'Work');
       final engine = SceneEngine()
         ..storedProfiles = [base, work]
@@ -156,7 +156,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(
           find.descendant(
-            of: find.byType(KuaiwangDialog),
+            of: find.byType(UsqueDialog),
             matching: find.text(app.strings.get('scenario_discard_title')),
           ),
           findsOneWidget,

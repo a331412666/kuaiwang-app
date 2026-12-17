@@ -44,7 +44,7 @@ class ControlCodec {
     return output;
   }
 
-  Uint8List encodeProfile(KuaiwangProfile profile) {
+  Uint8List encodeProfile(UsqueProfile profile) {
     final endpoint = ControlPayloadWriter()
       ..string(1, profile.endpointIpv4)
       ..string(2, profile.endpointIpv6)
@@ -759,7 +759,7 @@ Uint8List debugEncodeGetStatusFrame(String requestId) {
 }
 
 @visibleForTesting
-Uint8List debugEncodeProfilePayload(KuaiwangProfile profile) {
+Uint8List debugEncodeProfilePayload(UsqueProfile profile) {
   return const ControlCodec().encodeProfile(profile);
 }
 
@@ -816,11 +816,11 @@ ProfileCatalog debugDecodeProfileCatalogFrame(
 }
 
 ProfileCatalog _decodeProfileCatalog(_ProtoReader reader) {
-  final profiles = <KuaiwangProfile>[];
+  final profiles = <UsqueProfile>[];
   final identityStates = <String, ProfileIdentityState>{};
   final identityStatuses = <String, ProfileIdentityStatus>{};
   String? activeProfileId;
-  KuaiwangProfile? sharedNetwork;
+  UsqueProfile? sharedNetwork;
   while (!reader.isDone) {
     final field = reader.field();
     switch (field.number) {
@@ -901,7 +901,7 @@ ProfileCatalog _decodeProfileCatalog(_ProtoReader reader) {
     );
   }
   return ProfileCatalog(
-    profiles: List<KuaiwangProfile>.unmodifiable(profiles),
+    profiles: List<UsqueProfile>.unmodifiable(profiles),
     sharedNetwork: sharedNetwork,
     activeProfileId: activeProfileId,
     identityStates: Map<String, ProfileIdentityState>.unmodifiable(
@@ -913,10 +913,10 @@ ProfileCatalog _decodeProfileCatalog(_ProtoReader reader) {
   );
 }
 
-KuaiwangProfile _decodeProfile(_ProtoReader reader) {
+UsqueProfile _decodeProfile(_ProtoReader reader) {
   var vpnGate = const VpnGateSettings();
   ChainExitSettings? chainExit;
-  final defaults = KuaiwangProfile.defaultProfile();
+  final defaults = UsqueProfile.defaultProfile();
   var id = defaults.id;
   var name = defaults.name;
   var mode = defaults.mode;
@@ -925,7 +925,7 @@ KuaiwangProfile _decodeProfile(_ProtoReader reader) {
   var disableQuic = false;
   var congestionControl = defaults.congestionControl;
   var tlsFingerprint = defaults.tlsFingerprint;
-  var masqueConnections = KuaiwangProfile.defaultMasqueConnections;
+  var masqueConnections = UsqueProfile.defaultMasqueConnections;
   var ipPolicy = defaults.ipPolicy;
   var endpointIpv4 = defaults.endpointIpv4;
   var endpointIpv6 = defaults.endpointIpv6;
@@ -1073,7 +1073,7 @@ KuaiwangProfile _decodeProfile(_ProtoReader reader) {
       case 27:
         masqueConnections = reader.varint(field);
         if (masqueConnections < 1 ||
-            masqueConnections > KuaiwangProfile.maxMasqueConnections) {
+            masqueConnections > UsqueProfile.maxMasqueConnections) {
           throw const FormatException('Invalid MASQUE connection count');
         }
       case 19:
@@ -1102,7 +1102,7 @@ KuaiwangProfile _decodeProfile(_ProtoReader reader) {
       http: mode == OperatingMode.httpProxy,
     );
   }
-  return KuaiwangProfile(
+  return UsqueProfile(
     id: id,
     name: name,
     mode: mode,

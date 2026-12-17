@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kuaiwang/core/kuaiwang_theme.dart';
-import 'package:kuaiwang/widgets/traffic_chart.dart';
+import 'package:usque/core/usque_theme.dart';
+import 'package:usque/widgets/traffic_chart.dart';
 
 void main() {
   test('the scale rounds a peak up to 1, 2 or 5 times a power of ten', () {
@@ -37,7 +37,7 @@ void main() {
     testWidgets('paints $name history without errors', (tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          theme: KuaiwangTheme.light(),
+          theme: UsqueTheme.light(),
           home: Scaffold(
             body: SizedBox(
               width: 320,

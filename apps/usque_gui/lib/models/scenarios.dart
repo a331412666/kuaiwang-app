@@ -56,7 +56,7 @@ class ScenarioSettings {
     return scenarioMap(jsonDecode(jsonEncode(value)));
   }
 
-  factory ScenarioSettings.fromProfile(KuaiwangProfile profile) =>
+  factory ScenarioSettings.fromProfile(UsqueProfile profile) =>
       ScenarioSettings({
         'endpoint': {
           'selection': profile.endpointSelection.name,
@@ -80,7 +80,7 @@ class ScenarioSettings {
   final Map<String, Object?> values;
   Map<String, Object?> toMap() => scenarioMap(jsonDecode(jsonEncode(values)));
 
-  KuaiwangProfile toProfile(KuaiwangProfile base) {
+  UsqueProfile toProfile(UsqueProfile base) {
     final endpoint = scenarioMap(values['endpoint']);
     return base.copyWith(
       endpointSelection: EndpointSelection.values.byName(

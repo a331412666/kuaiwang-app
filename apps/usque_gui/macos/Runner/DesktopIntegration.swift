@@ -28,7 +28,7 @@ final class DesktopIntegration: NSObject, NSWindowDelegate, UNUserNotificationCe
     self.window = window
     self.defaults = defaults
     channel = FlutterMethodChannel(
-      name: "com.kuaiwang/engine", binaryMessenger: messenger)
+      name: "io.github.georgexie2333.usque/engine", binaryMessenger: messenger)
     super.init()
     tray.status = text(tray.status)
     tray.open = text(tray.open)

@@ -9,9 +9,9 @@ use std::path::{Path, PathBuf};
 use thiserror::Error;
 use usque_platform::{VaultError, WindowsCredentialVault};
 
-const ENGINE_DATA_DIRECTORY: &str = "Kuaiwang";
+const ENGINE_DATA_DIRECTORY: &str = "Usque";
 const PREFERENCES_COMPANY_DIRECTORY: &str = "io.github.georgexie2333";
-const PREFERENCES_PRODUCT_DIRECTORY: &str = "Kuaiwang";
+const PREFERENCES_PRODUCT_DIRECTORY: &str = "Usque";
 
 /// Deletes all current-user Usque state after validating that the MSI supplied
 /// paths exactly match this user's standard application-data directories.
@@ -161,7 +161,7 @@ fn remove_empty_directory(path: &Path) -> Result<(), UserDataPurgeError> {
 
 #[derive(Debug, Error)]
 pub enum UserDataPurgeError {
-    #[error("{0} is unavailable while deleting current-user Kuaiwang data")]
+    #[error("{0} is unavailable while deleting current-user Usque data")]
     MissingEnvironment(&'static str),
     #[error("refusing to delete an unexpected {kind} path: {actual}")]
     UnsafePath { kind: &'static str, actual: PathBuf },
@@ -178,15 +178,15 @@ mod tests {
     #[test]
     fn accepts_only_the_two_exact_current_user_locations() {
         let paths = validate_user_data_paths(
-            Path::new(r"C:\Users\Alice\AppData\Local\Kuaiwang\config.json"),
-            Path::new(r"C:\Users\Alice\AppData\Roaming\io.github.georgexie2333\Kuaiwang"),
+            Path::new(r"C:\Users\Alice\AppData\Local\Usque\config.json"),
+            Path::new(r"C:\Users\Alice\AppData\Roaming\io.github.georgexie2333\Usque"),
             Path::new(r"C:\Users\Alice\AppData\Local"),
             Path::new(r"C:\Users\Alice\AppData\Roaming"),
         )
         .expect("standard paths");
         assert_eq!(
             paths.engine_data_directory,
-            Path::new(r"C:\Users\Alice\AppData\Local\Kuaiwang")
+            Path::new(r"C:\Users\Alice\AppData\Local\Usque")
         );
         assert_eq!(
             paths.preferences_company_directory,
@@ -207,8 +207,8 @@ mod tests {
     #[test]
     fn rejects_parent_traversal_and_unrelated_directories() {
         let error = validate_user_data_paths(
-            Path::new(r"C:\Users\Alice\AppData\Local\Kuaiwang\..\Other\config.json"),
-            Path::new(r"C:\Users\Alice\AppData\Roaming\io.github.georgexie2333\Kuaiwang"),
+            Path::new(r"C:\Users\Alice\AppData\Local\Usque\..\Other\config.json"),
+            Path::new(r"C:\Users\Alice\AppData\Roaming\io.github.georgexie2333\Usque"),
             Path::new(r"C:\Users\Alice\AppData\Local"),
             Path::new(r"C:\Users\Alice\AppData\Roaming"),
         )

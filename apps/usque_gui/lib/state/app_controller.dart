@@ -869,8 +869,8 @@ class AppController extends ChangeNotifier {
 
   bool get supportsLiveAds =>
       _engine is AdsRulesClient && (engineCapabilities?.liveAdsRules ?? false);
-  List<KuaiwangProfile> profiles = <KuaiwangProfile>[KuaiwangProfile.defaultProfile()];
-  String activeProfileId = KuaiwangProfile.defaultProfileId;
+  List<UsqueProfile> profiles = <UsqueProfile>[UsqueProfile.defaultProfile()];
+  String activeProfileId = UsqueProfile.defaultProfileId;
   Map<String, ProfileIdentityState> profileIdentityStates =
       <String, ProfileIdentityState>{};
   Map<String, ProfileIdentityStatus> profileIdentityStatuses =
@@ -901,7 +901,7 @@ class AppController extends ChangeNotifier {
     _ => false,
   };
 
-  KuaiwangProfile sharedNetwork = KuaiwangProfile.defaultProfile();
+  UsqueProfile sharedNetwork = UsqueProfile.defaultProfile();
   NetworkSettingsState? _acceptedSettings;
   bool _profilesLoaded = false;
   Future<void>? _profileLoadWork;
@@ -917,10 +917,10 @@ class AppController extends ChangeNotifier {
   final Set<String> _managedAccountIds = {};
   final List<void Function()> _pendingAccountViews = [];
 
-  KuaiwangProfile get activeProfile {
+  UsqueProfile get activeProfile {
     final account = profiles.firstWhere(
       (profile) => profile.id == activeProfileId,
-      orElse: KuaiwangProfile.defaultProfile,
+      orElse: UsqueProfile.defaultProfile,
     );
     return _hydrateAccount(account);
   }
@@ -940,7 +940,7 @@ class AppController extends ChangeNotifier {
     };
   }
 
-  KuaiwangProfile _hydrateAccount(KuaiwangProfile account) {
+  UsqueProfile _hydrateAccount(UsqueProfile account) {
     final zeroTrust =
         identityStatus(account.id).provider == IdentityProvider.zeroTrust;
     final subCatalog = endpointSubscriptions.catalog;
@@ -984,7 +984,7 @@ class AppController extends ChangeNotifier {
   /// Warn for a saved override or a still-running custom session. A draft
   /// or a saved reset cannot describe what the active session is using.
   bool get hasCustomZeroTrustEndpointRisk {
-    bool custom(KuaiwangProfile profile, {bool fallback = false}) {
+    bool custom(UsqueProfile profile, {bool fallback = false}) {
       final identity = identityStatus(profile.id);
       if (identity.provider != IdentityProvider.zeroTrust) return false;
       if (profile.endpointSubscriptionId != null) return true;
@@ -1020,7 +1020,7 @@ class AppController extends ChangeNotifier {
 
   void _captureSharedNetwork() {
     if (profiles.isEmpty) {
-      sharedNetwork = KuaiwangProfile.defaultProfile();
+      sharedNetwork = UsqueProfile.defaultProfile();
       return;
     }
     final source = profiles.firstWhere(
@@ -1032,8 +1032,8 @@ class AppController extends ChangeNotifier {
         identityStatus(source.id).provider == IdentityProvider.zeroTrust;
     sharedNetwork = zeroTrust
         ? source.copyWith(
-            endpointIpv4: KuaiwangProfile.defaultEndpointIpv4,
-            endpointIpv6: KuaiwangProfile.defaultEndpointIpv6,
+            endpointIpv4: UsqueProfile.defaultEndpointIpv4,
+            endpointIpv6: UsqueProfile.defaultEndpointIpv6,
             // Zero Trust bindings are account-owned, never shared settings.
             clearEndpointSubscriptionId: true,
           )
@@ -1343,7 +1343,7 @@ class AppController extends ChangeNotifier {
     final generation = _bootstrapGeneration;
     final preferences = _preferences;
     final raw = preferences?.getString(_profilesKey);
-    var legacyProfiles = <KuaiwangProfile>[KuaiwangProfile.defaultProfile()];
+    var legacyProfiles = <UsqueProfile>[UsqueProfile.defaultProfile()];
     var legacyActiveProfileId = legacyProfiles.first.id;
     if (preferences != null && raw != null) {
       try {
@@ -1361,7 +1361,7 @@ class AppController extends ChangeNotifier {
               if (value is! Map) {
                 throw const FormatException('Invalid profile entry');
               }
-              return KuaiwangProfile.fromMap(Map<String, Object?>.from(value));
+              return UsqueProfile.fromMap(Map<String, Object?>.from(value));
             })
             .toList(growable: false);
         if (decodedProfiles.isEmpty || decodedProfiles.length > 128) {
@@ -1930,7 +1930,7 @@ class AppController extends ChangeNotifier {
     });
   }
 
-  void _requireDataPlaneCapability(KuaiwangProfile profile) {
+  void _requireDataPlaneCapability(UsqueProfile profile) {
     if (profile.tlsFingerprint != TlsFingerprint.defaultProfile &&
         !(engineCapabilities?.tlsFingerprints.contains(
               profile.tlsFingerprint,
@@ -2449,7 +2449,7 @@ class AppController extends ChangeNotifier {
     if (_clearing) return;
     final generation = _dataGeneration;
     final catalog = await _engine.importLegacyProfiles(
-      const <KuaiwangProfile>[],
+      const <UsqueProfile>[],
       '',
     );
     if (_disposed || generation != _dataGeneration || _clearing) return;
@@ -3032,12 +3032,12 @@ class AppController extends ChangeNotifier {
           localePreference = LocalePreference.system;
           section = AppSection.home;
           snapshot = const EngineSnapshot();
-          sharedNetwork = KuaiwangProfile.defaultProfile();
+          sharedNetwork = UsqueProfile.defaultProfile();
           _acceptedSettings = null;
           _managedAccountIds.clear();
           _pendingAccountViews.clear();
-          profiles = <KuaiwangProfile>[KuaiwangProfile.defaultProfile()];
-          activeProfileId = KuaiwangProfile.defaultProfileId;
+          profiles = <UsqueProfile>[UsqueProfile.defaultProfile()];
+          activeProfileId = UsqueProfile.defaultProfileId;
           profileIdentityStates = <String, ProfileIdentityState>{};
           profileIdentityStatuses = <String, ProfileIdentityStatus>{};
           networkSettings.reset();
@@ -3501,7 +3501,7 @@ class AppController extends ChangeNotifier {
     }
     final id = _newUuidV4();
     final added = sharedNetwork.copyWith(id: id, name: normalized);
-    profiles = <KuaiwangProfile>[...profiles, added];
+    profiles = <UsqueProfile>[...profiles, added];
     profileIdentityStates = <String, ProfileIdentityState>{
       ...profileIdentityStates,
       added.id: ProfileIdentityState.missing,
@@ -3526,7 +3526,7 @@ class AppController extends ChangeNotifier {
   ProfileIdentityState identityState(String profileId) =>
       profileIdentityStates[profileId] ?? ProfileIdentityState.missing;
 
-  /// macOS asks once per Kuaiwang build before the Engine may open saved
+  /// macOS asks once per Usque build before the Engine may open saved
   /// accounts. One approval opens every account, so the request can come from
   /// an explained action instead of from the middle of a connection attempt.
   bool get keychainAccessPending =>
@@ -3627,7 +3627,7 @@ class AppController extends ChangeNotifier {
   }
 
   Future<bool> provisionProfileIdentity(
-    KuaiwangProfile profile, {
+    UsqueProfile profile, {
     required IdentityProvisioningMethod method,
     String? licenseKey,
     String? teamName,
@@ -3759,7 +3759,7 @@ class AppController extends ChangeNotifier {
         }
       });
 
-  void updateProfile(KuaiwangProfile updated) {
+  void updateProfile(UsqueProfile updated) {
     updateNetwork(updated);
   }
 
@@ -3788,12 +3788,12 @@ class AppController extends ChangeNotifier {
     );
   }
 
-  void updateNetwork(KuaiwangProfile updated, {List<String>? changedFields}) {
+  void updateNetwork(UsqueProfile updated, {List<String>? changedFields}) {
     unawaited(saveNetwork(updated, changedFields: changedFields));
   }
 
   Future<bool> saveNetwork(
-    KuaiwangProfile updated, {
+    UsqueProfile updated, {
     List<String>? changedFields,
   }) async {
     if (!profileWritesAllowed || updated.id != activeProfileId) return false;

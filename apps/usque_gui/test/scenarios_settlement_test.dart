@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kuaiwang/models/app_models.dart';
-import 'package:kuaiwang/models/scenarios.dart';
-import 'package:kuaiwang/services/engine_client.dart';
-import 'package:kuaiwang/state/scenarios_controller.dart';
+import 'package:usque/models/app_models.dart';
+import 'package:usque/models/scenarios.dart';
+import 'package:usque/services/engine_client.dart';
+import 'package:usque/state/scenarios_controller.dart';
 
 /// An owner catalogue as returned after a lost activation reply.
 Map<String, Object?> _catalog({
@@ -25,7 +25,7 @@ Map<String, Object?> _catalog({
         'revision': 'revision-a',
         'bound_account_id': null,
         'settings': ScenarioSettings.fromProfile(
-          KuaiwangProfile.defaultProfile(),
+          UsqueProfile.defaultProfile(),
         ).toMap(),
       },
     ],

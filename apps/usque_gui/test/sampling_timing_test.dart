@@ -3,10 +3,10 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:kuaiwang/models/app_models.dart';
-import 'package:kuaiwang/state/app_controller.dart';
-import 'package:kuaiwang/state/network_quality_controller.dart';
-import 'package:kuaiwang/widgets/traffic_chart.dart';
+import 'package:usque/models/app_models.dart';
+import 'package:usque/state/app_controller.dart';
+import 'package:usque/state/network_quality_controller.dart';
+import 'package:usque/widgets/traffic_chart.dart';
 
 import 'app_test.dart' show EventEngineClient;
 import 'quality_test_support.dart';

@@ -2,14 +2,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kuaiwang/core/app_strings.dart';
-import 'package:kuaiwang/core/l10n/catalogs.dart';
-import 'package:kuaiwang/core/kuaiwang_theme.dart';
-import 'package:kuaiwang/models/app_models.dart';
-import 'package:kuaiwang/models/network_settings.dart';
-import 'package:kuaiwang/screens/advanced_settings_screen.dart';
-import 'package:kuaiwang/services/control_codec.dart';
-import 'package:kuaiwang/widgets/zero_trust_endpoint_warning.dart';
+import 'package:usque/core/app_strings.dart';
+import 'package:usque/core/l10n/catalogs.dart';
+import 'package:usque/core/usque_theme.dart';
+import 'package:usque/models/app_models.dart';
+import 'package:usque/models/network_settings.dart';
+import 'package:usque/screens/advanced_settings_screen.dart';
+import 'package:usque/services/control_codec.dart';
+import 'package:usque/widgets/zero_trust_endpoint_warning.dart';
 
 import 'endpoint_selection_test.dart'
     show EndpointEngine, screen, apply, choose;
@@ -32,7 +32,7 @@ class ZtEndpointEngine extends EndpointEngine {
   Future<NetworkSettingsState> saveNetworkSettings(
     String operationId,
     String accountId,
-    KuaiwangProfile values,
+    UsqueProfile values,
     List<String> changedFields,
   ) async {
     final sharedSelection = storedProfiles.first.endpointSelection;
@@ -77,8 +77,8 @@ class ZtEndpointEngine extends EndpointEngine {
 ZtEndpointEngine ztEngine({bool custom = false, bool registered = true}) =>
     ZtEndpointEngine()
       ..storedProfiles = [
-        KuaiwangProfile.defaultProfile(),
-        KuaiwangProfile.defaultProfile().copyWith(
+        UsqueProfile.defaultProfile(),
+        UsqueProfile.defaultProfile().copyWith(
           id: ztId,
           name: 'Work',
           endpointSelection: EndpointSelection.custom,
@@ -149,7 +149,7 @@ void main() {
       editAgain();
       expect(find.byType(ZeroTrustEndpointWarning), findsOneWidget);
       final dialog = tester.widget<Dialog>(find.byType(Dialog));
-      expect(dialog.backgroundColor, KuaiwangColors.danger);
+      expect(dialog.backgroundColor, UsqueColors.danger);
       for (final key in [
         'zero_trust_endpoint_risk_title',
         'zero_trust_endpoint_risk_body',
@@ -164,7 +164,7 @@ void main() {
         );
       }
       expect(
-        1.05 / (KuaiwangColors.danger.computeLuminance() + 0.05),
+        1.05 / (UsqueColors.danger.computeLuminance() + 0.05),
         greaterThanOrEqualTo(4.5),
       );
       expect(tester.getSize(find.byType(Dialog)), const Size(1280, 1000));
@@ -227,7 +227,7 @@ void main() {
         'endpoint.port',
       });
       expect(app.activeProfile.endpointIpv4, '192.0.2.45');
-      expect(app.sharedNetwork.endpointIpv4, KuaiwangProfile.defaultEndpointIpv4);
+      expect(app.sharedNetwork.endpointIpv4, UsqueProfile.defaultEndpointIpv4);
       expect(app.sharedNetwork.endpointSelection, EndpointSelection.automatic);
       await tester.tap(field('IPv6'));
       await tester.pumpAndSettle();
@@ -274,7 +274,7 @@ void main() {
     (tester) async {
       final app = await screen(tester, ztEngine());
       await openWarning(tester);
-      app.setActiveProfile(KuaiwangProfile.defaultProfileId);
+      app.setActiveProfile(UsqueProfile.defaultProfileId);
       app.setActiveProfile(ztId);
       await tester.pumpAndSettle();
       await acceptWarning(tester);
@@ -291,7 +291,7 @@ void main() {
       );
       await openWarning(tester);
       await acceptWarning(tester);
-      app.setActiveProfile(KuaiwangProfile.defaultProfileId);
+      app.setActiveProfile(UsqueProfile.defaultProfileId);
       app.setActiveProfile(ztId);
       await tester.pumpAndSettle();
       expect(
@@ -385,7 +385,7 @@ void main() {
         }).zeroTrustEndpointEditing,
         isFalse,
       );
-      final profile = KuaiwangProfile.defaultProfile();
+      final profile = UsqueProfile.defaultProfile();
       for (final includeAddresses in [false, true]) {
         final status = ControlPayloadWriter()
           ..string(1, profile.id)
@@ -440,7 +440,7 @@ void main() {
           try {
             await tester.pumpWidget(
               MaterialApp(
-                theme: landscape ? KuaiwangTheme.dark() : KuaiwangTheme.light(),
+                theme: landscape ? UsqueTheme.dark() : UsqueTheme.light(),
                 builder: (context, child) => MediaQuery(
                   data: MediaQuery.of(context).copyWith(
                     textScaler: const TextScaler.linear(2),

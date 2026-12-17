@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kuaiwang/models/app_models.dart';
-import 'package:kuaiwang/models/network_settings.dart';
-import 'package:kuaiwang/screens/profiles_hub_screen.dart';
-import 'package:kuaiwang/state/scenarios_controller.dart';
-import 'package:kuaiwang/widgets/profiles_status.dart';
+import 'package:usque/models/app_models.dart';
+import 'package:usque/models/network_settings.dart';
+import 'package:usque/screens/profiles_hub_screen.dart';
+import 'package:usque/state/scenarios_controller.dart';
+import 'package:usque/widgets/profiles_status.dart';
 
 import 'android_passive_observation_test.dart'
     show storedCatalog, storedSettings;
@@ -19,7 +19,7 @@ Map<String, Object?> confirmedCatalog({
   String? account,
 }) => {
   ...fixture(
-    account: account ?? KuaiwangProfile.defaultProfileId,
+    account: account ?? UsqueProfile.defaultProfileId,
     selected: 'scene-a',
     applied: true,
     status: 'applied',
@@ -27,7 +27,7 @@ Map<String, Object?> confirmedCatalog({
   'source_epoch': epoch,
   'session_id': session,
   'observation_session_id': session,
-  'applied_account_id': account ?? KuaiwangProfile.defaultProfileId,
+  'applied_account_id': account ?? UsqueProfile.defaultProfileId,
   'applied_scenario_id': 'scene-a',
   'applied_scene_confirmed': true,
 };
@@ -50,13 +50,13 @@ Map<String, Object?> disconnectedCatalog({
 NetworkSettingsState runtime({
   String epoch = 'engine-a',
   String? session = 'session-a',
-  KuaiwangProfile? profile,
+  UsqueProfile? profile,
 }) => NetworkSettingsState(
   sourceEpoch: epoch,
   sequence: 1,
   sessionId: session,
-  storedProfile: profile ?? KuaiwangProfile.defaultProfile(),
-  appliedProfile: profile ?? KuaiwangProfile.defaultProfile(),
+  storedProfile: profile ?? UsqueProfile.defaultProfile(),
+  appliedProfile: profile ?? UsqueProfile.defaultProfile(),
   status: NetworkSettingsApplyStatus.applied,
   persisted: true,
 );
@@ -479,7 +479,7 @@ void main() {
   testWidgets(
     'new native account and session retire the previous running summary immediately',
     (tester) async {
-      final a = KuaiwangProfile.defaultProfile().copyWith(name: 'Account A');
+      final a = UsqueProfile.defaultProfile().copyWith(name: 'Account A');
       final b = a.copyWith(id: 'account-b', name: 'Account B');
       final engine = _QueryFailureEngine()
         ..storedProfiles = [a, b]
@@ -565,12 +565,12 @@ void main() {
       final session = change == 'session' ? 'session-b' : 'session-a';
       final account = change == 'account'
           ? 'account-b'
-          : KuaiwangProfile.defaultProfileId;
+          : UsqueProfile.defaultProfileId;
       controller.observeRuntime(
         runtime(
           epoch: epoch,
           session: session,
-          profile: KuaiwangProfile.defaultProfile().copyWith(id: account),
+          profile: UsqueProfile.defaultProfile().copyWith(id: account),
         ),
       );
       expect(controller.runtimeConfirmed, false);

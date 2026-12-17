@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../core/kuaiwang_motion.dart';
-import '../../core/kuaiwang_theme.dart';
+import '../../core/usque_motion.dart';
+import '../../core/usque_theme.dart';
 import '../../models/app_models.dart';
 import '../../models/network_quality_models.dart';
 import '../../state/app_controller.dart';
@@ -72,7 +72,7 @@ class HomeTrafficCard extends StatelessWidget {
   Widget _build(BuildContext context) {
     final strings = controller.strings;
     final theme = Theme.of(context);
-    final tokens = KuaiwangTokens.of(context);
+    final tokens = UsqueTokens.of(context);
     final snapshot = controller.snapshot;
     final quality = controller.quality;
     final connected = snapshot.isConnected;
@@ -137,7 +137,7 @@ class HomeTrafficCard extends StatelessWidget {
                 child: Center(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: KuaiwangSpace.m,
+                      horizontal: UsqueSpace.m,
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -149,7 +149,7 @@ class HomeTrafficCard extends StatelessWidget {
                             color: muted,
                           ),
                         ),
-                        const SizedBox(width: KuaiwangSpace.xs),
+                        const SizedBox(width: UsqueSpace.xs),
                         Flexible(child: caption),
                       ],
                     ),
@@ -166,8 +166,8 @@ class HomeTrafficCard extends StatelessWidget {
       ),
     );
     final rates = Wrap(
-      spacing: KuaiwangSpace.xl,
-      runSpacing: KuaiwangSpace.s,
+      spacing: UsqueSpace.xl,
+      runSpacing: UsqueSpace.s,
       children: [rate(true), rate(false)],
     );
     final largeText = MediaQuery.textScalerOf(context).scale(14) > 21;
@@ -183,7 +183,7 @@ class HomeTrafficCard extends StatelessWidget {
               textBaseline: TextBaseline.alphabetic,
               children: [
                 title,
-                const SizedBox(width: KuaiwangSpace.s),
+                const SizedBox(width: UsqueSpace.s),
                 Expanded(
                   child: Align(
                     alignment: AlignmentDirectional.centerEnd,
@@ -195,11 +195,11 @@ class HomeTrafficCard extends StatelessWidget {
           else ...[
             title,
             if (hasSamples) ...[
-              const SizedBox(height: KuaiwangSpace.xxs),
+              const SizedBox(height: UsqueSpace.xxs),
               caption,
             ],
           ],
-          const SizedBox(height: KuaiwangSpace.s),
+          const SizedBox(height: UsqueSpace.s),
           rates,
         ],
       );
@@ -214,25 +214,25 @@ class HomeTrafficCard extends StatelessWidget {
               children: [
                 title,
                 if (hasSamples) ...[
-                  const SizedBox(height: KuaiwangSpace.xxs),
+                  const SizedBox(height: UsqueSpace.xxs),
                   caption,
                 ],
               ],
             ),
           ),
-          const SizedBox(width: KuaiwangSpace.l),
+          const SizedBox(width: UsqueSpace.l),
           rates,
         ],
       );
     }
     return Panel(
       key: const ValueKey('home-traffic'),
-      padding: const EdgeInsets.all(KuaiwangSpace.m + 4),
+      padding: const EdgeInsets.all(UsqueSpace.m + 4),
       // The chart is last: a stretched card hands it every spare pixel.
       child: FillColumn(
         children: [
           header,
-          const SizedBox(height: KuaiwangSpace.s),
+          const SizedBox(height: UsqueSpace.s),
           plot,
         ],
       ),
@@ -265,7 +265,7 @@ class _RateReadout extends StatelessWidget {
     final theme = Theme.of(context);
     final muted = theme.colorScheme.onSurfaceVariant;
     final rate = bytesPerSecond;
-    final style = KuaiwangTheme.readout(
+    final style = UsqueTheme.readout(
       context,
       size: size,
       color: rate == null ? muted : null,
@@ -291,8 +291,8 @@ class _RateReadout extends StatelessWidget {
         else
           TweenAnimationBuilder<double>(
             tween: Tween<double>(end: rate.toDouble()),
-            duration: KuaiwangMotion.of(context, KuaiwangMotion.gentle),
-            curve: KuaiwangMotion.standard,
+            duration: UsqueMotion.of(context, UsqueMotion.gentle),
+            curve: UsqueMotion.standard,
             builder: (context, value, _) =>
                 Text(formatRate(value.round()), key: valueKey, style: style),
           ),

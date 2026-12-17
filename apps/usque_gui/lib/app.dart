@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'core/app_strings.dart';
-import 'core/kuaiwang_theme.dart';
+import 'core/usque_theme.dart';
 import 'models/app_models.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/shell_screen.dart';
@@ -31,8 +31,8 @@ typedef _BootstrapView = ({
   bool uiVisible,
 });
 
-class KuaiwangBootstrap extends StatefulWidget {
-  const KuaiwangBootstrap({
+class UsqueBootstrap extends StatefulWidget {
+  const UsqueBootstrap({
     super.key,
     this.engine,
     this.updateDownloader,
@@ -44,10 +44,10 @@ class KuaiwangBootstrap extends StatefulWidget {
   final TransitionBuilder? builder;
 
   @override
-  State<KuaiwangBootstrap> createState() => _UsqueBootstrapState();
+  State<UsqueBootstrap> createState() => _UsqueBootstrapState();
 }
 
-class _UsqueBootstrapState extends State<KuaiwangBootstrap>
+class _UsqueBootstrapState extends State<UsqueBootstrap>
     with WidgetsBindingObserver {
   late final AppController controller;
   late final PlatformShellBridge shellBridge;
@@ -149,8 +149,8 @@ class _UsqueBootstrapState extends State<KuaiwangBootstrap>
           return MaterialApp(
             title: '快网',
             debugShowCheckedModeBanner: false,
-            theme: KuaiwangTheme.light(),
-            darkTheme: KuaiwangTheme.dark(),
+            theme: UsqueTheme.light(),
+            darkTheme: UsqueTheme.dark(),
             themeMode: themeMode,
             locale: locale,
             localeListResolutionCallback: (locales, _) => AppStrings(

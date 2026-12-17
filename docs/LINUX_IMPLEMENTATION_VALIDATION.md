@@ -205,7 +205,7 @@ The final command results for this fix pass are:
 | Repository root | `ruff format --check tool` | Passed |
 | Repository root | `python -m unittest discover -s tool -p "test_*.py" -v` | Passed: 137 tests |
 | Repository root | `python -m unittest discover -s tool -p "test_linux_package.py" -v` | Passed: 19 tests |
-| Repository root | `desktop-file-validate packaging/linux/com.kuaiwang.desktop` | Passed |
+| Repository root | `desktop-file-validate packaging/linux/io.github.georgexie2333.usque.desktop` | Passed |
 | `apps/usque_gui` | `flutter pub get --enforce-lockfile` | Passed |
 | `apps/usque_gui` | `dart format --output=none --set-exit-if-changed lib test` | Passed |
 | `apps/usque_gui` | `flutter analyze --no-pub` | Passed |
@@ -372,7 +372,7 @@ commit with `bash tool/dev.sh doctor`.
 | Repository root | `python -m unittest discover -s tool -p "test_*.py" -v` | Passed: 139 tests, no skips |
 | Repository root | `python -m unittest discover -s tool -p "test_linux_package.py" -v` | Passed: 19 tests, no skips |
 | Repository root | `python -m unittest discover -s tool -p "test_release_contract.py" -v` | Passed: 33 tests after the template correction |
-| Repository root | `desktop-file-validate packaging/linux/com.kuaiwang.desktop` | Passed |
+| Repository root | `desktop-file-validate packaging/linux/io.github.georgexie2333.usque.desktop` | Passed |
 | Repository root | `buf lint` | Passed |
 | Repository root | `buf format --exit-code --diff` | Passed |
 | Repository root | `go install github.com/rhysd/actionlint/cmd/actionlint@914e7df21a07ef503a81201c76d2b11c789d3fca` | Passed |
@@ -395,7 +395,7 @@ golden passes do not substitute for those environments.
 
 ## First hosted CI run and portability fixes — 2026-10-18
 
-[CI run 39089750805](https://github.com/a331412666/kuaiwang-app/actions/runs/39089750805)
+[CI run 39089750805](https://github.com/GeorgeXie2333/usque-app/actions/runs/39089750805)
 tested commit `0d06a8ca34ebcb2474f7e451d7e7e754944a8b71`. Rust, Windows exact
 goldens, Flutter/Linux goldens, Android unit/lint, both MSI authoring jobs,
 tooling, workflow lint, dependency audit, release contracts and the archived
@@ -503,7 +503,7 @@ the full native arm64 CI job. The isolated lifecycle and network checks remain
 
 ## Distribution license references — 2026-10-18
 
-[CI run 39092293053](https://github.com/a331412666/kuaiwang-app/actions/runs/39092293053)
+[CI run 39092293053](https://github.com/GeorgeXie2333/usque-app/actions/runs/39092293053)
 tested `b7e84bc387d307fe812e41564525e8ea6e6da028`. Both native Ubuntu 22.04
 architectures passed Rust checks/tests/release builds, Flutter checks and 1086
 widget tests (1 Windows-only skip), preview and production compiles, and the

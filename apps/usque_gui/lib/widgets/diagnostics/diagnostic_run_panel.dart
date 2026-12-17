@@ -8,7 +8,7 @@ import '../../models/diagnostics_models.dart';
 import '../../state/app_controller.dart';
 import '../common.dart';
 import '../listenable_selector.dart';
-import '../kuaiwang_dialog.dart';
+import '../usque_dialog.dart';
 
 /// Asks before a Deep run, which may send probes or reconnect.
 Future<bool> confirmDeepDiagnostics(
@@ -17,7 +17,7 @@ Future<bool> confirmDeepDiagnostics(
 ) async {
   final confirmed = await showDialog<bool>(
     context: context,
-    builder: (context) => KuaiwangDialog(
+    builder: (context) => UsqueDialog(
       icon: LucideIcons.microscope,
       title: strings.get('nq_doctor_deep_title'),
       content: Text(strings.get('nq_doctor_deep_body')),

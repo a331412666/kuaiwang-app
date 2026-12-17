@@ -359,7 +359,7 @@ struct ProtonVerification::Session : std::enable_shared_from_this<Session> {
     type.lpfnWndProc=Proc; type.hInstance=GetModuleHandleW(nullptr); type.lpszClassName=L"UsqueProtonVerification";
     type.hCursor=LoadCursorW(nullptr,IDC_ARROW);
     if (!RegisterClassW(&type) && GetLastError()!=ERROR_CLASS_ALREADY_EXISTS) { Finish(true); return; }
-    window=CreateWindowExW(WS_EX_DLGMODALFRAME,type.lpszClassName,L"快网 \u00b7 Proton VPN",WS_OVERLAPPEDWINDOW|WS_VISIBLE,CW_USEDEFAULT,CW_USEDEFAULT,560,740,parent,nullptr,type.hInstance,this);
+    window=CreateWindowExW(WS_EX_DLGMODALFRAME,type.lpszClassName,L"Usque \u00b7 Proton VPN",WS_OVERLAPPEDWINDOW|WS_VISIBLE,CW_USEDEFAULT,CW_USEDEFAULT,560,740,parent,nullptr,type.hInstance,this);
     if (!window || !SetTimer(window,1,100,nullptr)) { Finish(true); return; }
     const std::weak_ptr<Session> weak=shared_from_this();
     // InPrivate controller options are mandatory. An old or missing installed

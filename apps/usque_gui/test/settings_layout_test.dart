@@ -4,17 +4,17 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:kuaiwang/models/app_models.dart';
-import 'package:kuaiwang/models/network_settings.dart';
-import 'package:kuaiwang/screens/about_screen.dart';
-import 'package:kuaiwang/screens/advanced_settings_screen.dart';
-import 'package:kuaiwang/screens/geo_direct_settings_screen.dart';
-import 'package:kuaiwang/screens/proxy_screen.dart';
-import 'package:kuaiwang/screens/settings_screen.dart';
-import 'package:kuaiwang/state/app_controller.dart';
-import 'package:kuaiwang/widgets/common.dart';
-import 'package:kuaiwang/widgets/local_proxy_outputs.dart';
-import 'package:kuaiwang/widgets/save_changes_bar.dart';
+import 'package:usque/models/app_models.dart';
+import 'package:usque/models/network_settings.dart';
+import 'package:usque/screens/about_screen.dart';
+import 'package:usque/screens/advanced_settings_screen.dart';
+import 'package:usque/screens/geo_direct_settings_screen.dart';
+import 'package:usque/screens/proxy_screen.dart';
+import 'package:usque/screens/settings_screen.dart';
+import 'package:usque/state/app_controller.dart';
+import 'package:usque/widgets/common.dart';
+import 'package:usque/widgets/local_proxy_outputs.dart';
+import 'package:usque/widgets/save_changes_bar.dart';
 
 import 'ui_workflow_test.dart'
     show WorkflowEngine, fieldWithLabel, pumpWorkflow, workflowHost;
@@ -82,7 +82,7 @@ void main() {
           find.byKey(const ValueKey('settings-kill-switch-row')),
         )
         .value;
-    Future<void> show(KuaiwangProfile profile) async {
+    Future<void> show(UsqueProfile profile) async {
       app.sharedNetwork = profile;
       await tester.pumpWidget(
         workflowHost(app, home: SettingsScreen(controller: app)),

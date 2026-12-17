@@ -4,11 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:kuaiwang/models/app_models.dart';
-import 'package:kuaiwang/screens/settings_screen.dart';
-import 'package:kuaiwang/services/desktop_engine_client.dart';
-import 'package:kuaiwang/services/engine_client.dart';
-import 'package:kuaiwang/state/app_controller.dart';
+import 'package:usque/models/app_models.dart';
+import 'package:usque/screens/settings_screen.dart';
+import 'package:usque/services/desktop_engine_client.dart';
+import 'package:usque/services/engine_client.dart';
+import 'package:usque/state/app_controller.dart';
 
 import 'ui_workflow_test.dart' show WorkflowEngine, pumpWorkflow, workflowHost;
 
@@ -82,7 +82,7 @@ void main() {
     'native preference default and channel payload are compatible',
     () async {
       expect(PlatformPreferences.fromMap({}).hideFromRecents, isFalse);
-      const channel = MethodChannel('com.kuaiwang/engine');
+      const channel = MethodChannel('io.github.georgexie2333.usque/engine');
       final calls = <MethodCall>[];
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;

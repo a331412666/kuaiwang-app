@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../core/chain_strings.dart';
-import '../core/kuaiwang_motion.dart';
+import '../core/usque_motion.dart';
 import '../models/app_models.dart';
 import '../state/app_controller.dart';
 import 'chain_source_icon.dart';
@@ -78,7 +78,7 @@ class ChainSourcePicker extends StatelessWidget {
       isScrollControlled: true,
       showDragHandle: true,
       requestFocus: true,
-      sheetAnimationStyle: KuaiwangMotion.reduced(context)
+      sheetAnimationStyle: UsqueMotion.reduced(context)
           ? AnimationStyle.noAnimation
           : null,
       builder: (context) => ListenableBuilder(

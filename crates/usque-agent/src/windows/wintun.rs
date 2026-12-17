@@ -168,7 +168,7 @@ impl WintunLibrary {
         requested_guid: Uuid,
     ) -> Result<WintunAdapter, WintunError> {
         let name = wide_name(name)?;
-        let tunnel_type = wide_name("Kuaiwang")?;
+        let tunnel_type = wide_name("Usque")?;
         let guid = GUID::from_u128(requested_guid.as_u128());
         // SAFETY: names and GUID are valid for the complete call; the returned
         // handle is uniquely owned by AdapterInner.
@@ -1219,7 +1219,7 @@ mod tests {
     #[test]
     fn removal_waits_for_both_pnp_and_ip_helper_without_reopening_wintun() {
         let receipt = MutationReceipt::WintunAdapter {
-            adapter_name: "Kuaiwang-0123456789ab".to_owned(),
+            adapter_name: "Usque-0123456789ab".to_owned(),
             adapter_guid: Uuid::new_v4(),
             interface_luid: 7,
         };
@@ -1227,7 +1227,7 @@ mod tests {
         // pending removal, not a permanent identity conflict or early success.
         let mut observations = [(true, true), (true, false), (false, false)].into_iter();
         wait_for_device_instance_removal(
-            "Kuaiwang-0123456789ab",
+            "Usque-0123456789ab",
             Duration::from_secs(1),
             Duration::ZERO,
             || {
@@ -1293,7 +1293,7 @@ mod tests {
     fn adapter_and_packet_bounds_are_checked_without_driver_calls() {
         assert!(wide_name("").is_err());
         assert!(wide_name(&"x".repeat(128)).is_err());
-        assert!(wide_name("Kuaiwang").is_ok());
+        assert!(wide_name("Usque").is_ok());
         assert_eq!(WINTUN_MIN_RING_CAPACITY, 128 * 1024);
         assert_eq!(WINTUN_MAX_RING_CAPACITY, 64 * 1024 * 1024);
     }
@@ -1323,7 +1323,7 @@ mod tests {
     fn adapter_removal_confirmation_accepts_eventual_exact_device_absence() {
         let mut observations = [true, true, false].into_iter();
         wait_for_device_instance_removal(
-            "Kuaiwang-0123456789ab",
+            "Usque-0123456789ab",
             Duration::from_secs(1),
             Duration::ZERO,
             || Ok(observations.next().expect("bounded observations")),
@@ -1336,13 +1336,13 @@ mod tests {
     fn adapter_removal_confirmation_fails_closed_while_device_remains() {
         assert!(matches!(
             wait_for_device_instance_removal(
-                "Kuaiwang-0123456789ab",
+                "Usque-0123456789ab",
                 Duration::ZERO,
                 Duration::ZERO,
                 || Ok(true),
             ),
             Err(WintunError::AdapterRemovalIncomplete(name))
-                if name == "Kuaiwang-0123456789ab"
+                if name == "Usque-0123456789ab"
         ));
     }
 
@@ -1350,7 +1350,7 @@ mod tests {
     fn adapter_removal_confirmation_preserves_probe_failures() {
         assert!(matches!(
             wait_for_device_instance_removal(
-                "Kuaiwang-0123456789ab",
+                "Usque-0123456789ab",
                 Duration::from_secs(1),
                 Duration::ZERO,
                 || Err(WintunError::InvalidRecoveryIdentity),
@@ -1359,7 +1359,7 @@ mod tests {
         ));
         for code in [5, 13, 170] {
             let result = wait_for_device_instance_removal(
-                "Kuaiwang-0123456789ab",
+                "Usque-0123456789ab",
                 Duration::ZERO,
                 Duration::ZERO,
                 || {

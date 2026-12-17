@@ -1,6 +1,6 @@
 # Security policy
 
-Kuaiwang handles network state and credentials. Report suspected vulnerabilities privately and give maintainers time to look at them.
+Usque handles network state and credentials. Report suspected vulnerabilities privately and give maintainers time to look at them.
 
 ## Supported versions
 
@@ -29,7 +29,7 @@ An unavailable feature, an ordinary connection failure, a UI bug, or expected pl
 
 ## How to report
 
-Do not open a public Issue. Use GitHub's **Report a vulnerability** button or the [private reporting form](https://github.com/a331412666/kuaiwang-app/security/advisories/new).
+Do not open a public Issue. Use GitHub's **Report a vulnerability** button or the [private reporting form](https://github.com/GeorgeXie2333/usque-app/security/advisories/new).
 
 Include:
 
