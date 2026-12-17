@@ -466,6 +466,10 @@ internal class UpdateInstallStatusReceiver : BroadcastReceiver() {
             @Suppress("DEPRECATION")
             val confirmation = intent.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)
             confirmation?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            // ColorOS/Oppo's installer has a "Live" install style whose InstallActivity
+            // finishes immediately unless an explicit sheet style is requested. The extra
+            // is ignored on other installers.
+            confirmation?.putExtra("force_sheet", true)
             val launched = confirmation != null && runCatching { context.startActivity(confirmation) }.isSuccess
             if (launched) return
             terminalMessage = "Android could not open the package installation confirmation."
