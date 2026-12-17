@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/models/network_settings.dart';
-import 'package:usque/screens/advanced_settings_screen.dart';
-import 'package:usque/services/control_codec.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/widgets/save_changes_bar.dart';
+import 'package:kuaiwang/models/app_models.dart';
+import 'package:kuaiwang/models/network_settings.dart';
+import 'package:kuaiwang/screens/advanced_settings_screen.dart';
+import 'package:kuaiwang/services/control_codec.dart';
+import 'package:kuaiwang/state/app_controller.dart';
+import 'package:kuaiwang/widgets/save_changes_bar.dart';
 
 import 'app_test.dart' show FakeEngineClient;
 import 'congestion_control_test.dart' show decodeProfile, response;
@@ -28,7 +28,7 @@ class QuicEngine extends FakeEngineClient {
   Future<NetworkSettingsState> saveNetworkSettings(
     String operationId,
     String accountId,
-    UsqueProfile values,
+    KuaiwangProfile values,
     List<String> changedFields,
   ) async {
     fields = changedFields;
@@ -56,11 +56,11 @@ void main() {
   test(
     'QUIC JSON, protobuf 21, reset, and field mask preserve GEO settings',
     () {
-      final previous = UsqueProfile.defaultProfile().copyWith(
+      final previous = KuaiwangProfile.defaultProfile().copyWith(
         geoDirectCountries: ['JP', 'CN'],
       );
       final next = previous.copyWith(disableQuic: true);
-      expect(UsqueProfile.fromMap(next.toMap()).disableQuic, isTrue);
+      expect(KuaiwangProfile.fromMap(next.toMap()).disableQuic, isTrue);
       expect(decodeProfile(codec.encodeProfile(next)).disableQuic, isTrue);
       expect(
         codec.encodeProfile(next).sublist(codec.encodeProfile(next).length - 3),
@@ -70,12 +70,12 @@ void main() {
       expect(next.resetAdvancedDefaults().disableQuic, isFalse);
       expect(next.geoDirectCountries, previous.geoDirectCountries);
       expect(
-        UsqueProfile.fromMap(next.toMap()..remove('disable_quic')).disableQuic,
+        KuaiwangProfile.fromMap(next.toMap()..remove('disable_quic')).disableQuic,
         isFalse,
       );
       expect(decodeProfile(codec.encodeProfile(previous)).disableQuic, isFalse);
       expect(
-        () => UsqueProfile.fromMap(next.toMap()..['disable_quic'] = 'true'),
+        () => KuaiwangProfile.fromMap(next.toMap()..['disable_quic'] = 'true'),
         throwsFormatException,
       );
     },
@@ -106,7 +106,7 @@ void main() {
     QuicEngine engine, {
     bool chinese = false,
     double scale = 1,
-    UsqueProfile? profile,
+    KuaiwangProfile? profile,
   }) async {
     tester.view.physicalSize = const Size(390, 1000);
     tester.view.devicePixelRatio = 1;
@@ -191,7 +191,7 @@ void main() {
           'proxy exit manages QUIC and restores $manualPreference: $source / $chinese',
           (tester) async {
             final engine = QuicEngine();
-            final profile = UsqueProfile.defaultProfile().copyWith(
+            final profile = KuaiwangProfile.defaultProfile().copyWith(
               disableQuic: manualPreference,
               chainExit: ChainExitSettings(
                 enabled: true,
@@ -306,7 +306,7 @@ void main() {
     final app = await screen(
       tester,
       QuicEngine(),
-      profile: UsqueProfile.defaultProfile().copyWith(
+      profile: KuaiwangProfile.defaultProfile().copyWith(
         chainExit: const ChainExitSettings(
           enabled: true,
           source: ChainSource.openvpnCustom,

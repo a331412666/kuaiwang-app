@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/services/update_downloader.dart';
+import 'package:kuaiwang/models/app_models.dart';
+import 'package:kuaiwang/services/engine_client.dart';
+import 'package:kuaiwang/services/update_downloader.dart';
 
 class _CacheEngine implements EngineClient {
   @override

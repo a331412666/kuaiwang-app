@@ -4,9 +4,9 @@ import 'dart:io' show Platform;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/screens/shell_screen.dart';
-import 'package:usque/state/app_controller.dart';
+import 'package:kuaiwang/models/app_models.dart';
+import 'package:kuaiwang/screens/shell_screen.dart';
+import 'package:kuaiwang/state/app_controller.dart';
 
 import 'endpoint_subscriptions_test.dart';
 import 'support/linux_golden_support.dart';
@@ -117,7 +117,7 @@ SubscriptionTestEngine _goldenEngine({required bool zeroTrustAccount}) {
     ]);
   engine.activeSubByTier['free'] = 'sub-free';
   engine.storedProfiles = [
-    UsqueProfile.defaultProfile().copyWith(
+    KuaiwangProfile.defaultProfile().copyWith(
       id: 'golden-acc',
       name: zeroTrustAccount ? 'Enterprise Org' : 'Personal Free',
       endpointSelection: EndpointSelection.custom,

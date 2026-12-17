@@ -299,7 +299,7 @@ async fn proxy_authentication_preflight_allowlist_and_generation_are_enforced() 
         .await
         .unwrap();
     let descriptor = proxy.descriptor();
-    let host = format!("{}.usque-proton-proxy.invalid", descriptor.nonce);
+    let host = format!("{}.kuaiwang-proton-proxy.invalid", descriptor.nonce);
     let auth = base64::engine::general_purpose::STANDARD
         .encode(format!("{}:{}", descriptor.username, descriptor.password));
     let connect = |target: &str| {

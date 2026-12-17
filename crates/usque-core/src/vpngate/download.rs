@@ -11,7 +11,7 @@ use tokio::sync::{Mutex, watch};
 use tokio_util::sync::CancellationToken;
 
 pub const RAW_URL: &str =
-    "https://raw.githubusercontent.com/GeorgeXie2333/vpngate-list-mirror/main/pool/latest.json";
+    "https://raw.githubusercontent.com/a331412666/vpngate-list-mirror/main/pool/latest.json";
 pub const CDN_HOSTS: [&str; 5] = [
     "cdn.jsdelivr.net",
     "fastly.jsdelivr.net",
@@ -19,7 +19,7 @@ pub const CDN_HOSTS: [&str; 5] = [
     "testingcf.jsdelivr.net",
     "quantil.jsdelivr.net",
 ];
-pub const CDN_PATH: &str = "/gh/GeorgeXie2333/vpngate-list-mirror@latest/pool/latest.json";
+pub const CDN_PATH: &str = "/gh/a331412666/vpngate-list-mirror@latest/pool/latest.json";
 pub const RESPONSE_TIMEOUT: Duration = Duration::from_secs(15);
 pub const CONNECT_TIMEOUT: Duration = Duration::from_secs(5);
 
@@ -157,21 +157,21 @@ pub fn approved_url(url: &str) -> bool {
 pub(super) fn legacy_cache_url(url: &str) -> bool {
     approved_url(url)
         || url
-            == "https://raw.githubusercontent.com/GeorgeXie2333/vpngate-list-mirror/refs/heads/main/data/servers.json"
+            == "https://raw.githubusercontent.com/a331412666/vpngate-list-mirror/refs/heads/main/data/servers.json"
         || CDN_HOSTS.iter().any(|host| {
             url == format!(
-                "https://{host}/gh/GeorgeXie2333/vpngate-list-mirror@latest/data/servers.json"
+                "https://{host}/gh/a331412666/vpngate-list-mirror@latest/data/servers.json"
             )
         })
 }
 
 fn pinned_path(url: &str) -> Option<&str> {
     let rest = url
-        .strip_prefix("https://raw.githubusercontent.com/GeorgeXie2333/vpngate-list-mirror/")
+        .strip_prefix("https://raw.githubusercontent.com/a331412666/vpngate-list-mirror/")
         .or_else(|| {
             CDN_HOSTS.iter().find_map(|host| {
                 url.strip_prefix(&format!(
-                    "https://{host}/gh/GeorgeXie2333/vpngate-list-mirror@"
+                    "https://{host}/gh/a331412666/vpngate-list-mirror@"
                 ))
             })
         })?;
@@ -389,10 +389,10 @@ mod tests {
             ("pool/servers.json", fixture.servers),
             ("pool/countries.json", fixture.countries),
         ] {
-            replies.insert(format!("https://raw.githubusercontent.com/GeorgeXie2333/vpngate-list-mirror/{COMMIT}/{path}"), reply(1, Ok(bytes.clone())));
+            replies.insert(format!("https://raw.githubusercontent.com/a331412666/vpngate-list-mirror/{COMMIT}/{path}"), reply(1, Ok(bytes.clone())));
             for host in CDN_HOSTS {
                 replies.insert(
-                    format!("https://{host}/gh/GeorgeXie2333/vpngate-list-mirror@{COMMIT}/{path}"),
+                    format!("https://{host}/gh/a331412666/vpngate-list-mirror@{COMMIT}/{path}"),
                     reply(1, Ok(bytes.clone())),
                 );
             }
@@ -587,7 +587,7 @@ mod tests {
             .map(|(path, bytes)| {
                 (
                     format!(
-                        "https://{}/gh/GeorgeXie2333/vpngate-list-mirror@{COMMIT}/{path}",
+                        "https://{}/gh/a331412666/vpngate-list-mirror@{COMMIT}/{path}",
                         CDN_HOSTS[0]
                     ),
                     reply(1, Ok(bytes.clone())),
@@ -638,10 +638,10 @@ mod tests {
         let downloader = DirectoryDownloader::new(CatalogueStore::new(directory.path()));
         let f = Fixture::new();
         let servers = format!(
-            "https://raw.githubusercontent.com/GeorgeXie2333/vpngate-list-mirror/{COMMIT}/pool/servers.json"
+            "https://raw.githubusercontent.com/a331412666/vpngate-list-mirror/{COMMIT}/pool/servers.json"
         );
         let countries = format!(
-            "https://raw.githubusercontent.com/GeorgeXie2333/vpngate-list-mirror/{COMMIT}/pool/countries.json"
+            "https://raw.githubusercontent.com/a331412666/vpngate-list-mirror/{COMMIT}/pool/countries.json"
         );
         let http = Arc::new(MockHttp {
             replies: [
@@ -770,7 +770,7 @@ mod tests {
         let server = store.list(&Default::default()).unwrap().servers.remove(0);
         let request =
             super::super::pool_tests::node_request(&server, super::super::NodeAction::Favorite);
-        let replies = fixture.configs.into_iter().map(|(path, bytes)| (format!("https://raw.githubusercontent.com/GeorgeXie2333/vpngate-list-mirror/{COMMIT}/{path}"), reply(100_000, Ok(bytes)))).collect();
+        let replies = fixture.configs.into_iter().map(|(path, bytes)| (format!("https://raw.githubusercontent.com/a331412666/vpngate-list-mirror/{COMMIT}/{path}"), reply(100_000, Ok(bytes)))).collect();
         let warp = Warp {
             http: Arc::new(MockHttp {
                 replies,

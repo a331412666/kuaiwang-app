@@ -54,7 +54,7 @@ mod layout;
 use draw::*;
 use layout::*;
 
-const CLASS: &str = "Usque.UninstallWizard";
+const CLASS: &str = "Kuaiwang.UninstallWizard";
 const TITLE: i32 = 101;
 const BODY: i32 = 102;
 const CHECK: i32 = 103;
@@ -76,8 +76,8 @@ const TIMER: usize = 1;
 /// Repaints only the custom-drawn progress bar while it animates.
 const ANIMATION: usize = 2;
 const WM_RESTART_ABORTED: u32 = WM_APP + 36;
-const PAINT_PROPERTY: &str = "Usque.UninstallPaint";
-const THEME_REQUEST_PROPERTY: &str = "Usque.UninstallThemeRequest";
+const PAINT_PROPERTY: &str = "Kuaiwang.UninstallPaint";
+const THEME_REQUEST_PROPERTY: &str = "Kuaiwang.UninstallThemeRequest";
 // Winuser.h SS_TYPEMASK/SS_RIGHT/SS_OWNERDRAW. windows-sys groups these immutable
 // control-style constants under the unrelated SystemServices feature.
 const STATIC_TYPE_MASK: u32 = 0x1f;
@@ -399,7 +399,7 @@ impl State {
                 if scenario == Preview::FilesInUse {
                     let (reply, _rx) = std::sync::mpsc::channel();
                     self.prompt = Some(Prompt {
-                        items: vec!["Usque".to_owned()],
+                        items: vec!["Kuaiwang".to_owned()],
                         accept: IDOK,
                         decline: IDCANCEL,
                         files_in_use: true,
@@ -667,7 +667,7 @@ impl State {
 
     fn details_text(&self) -> String {
         let mut text = format!(
-            "Usque {}\r\n{}",
+            "Kuaiwang {}\r\n{}",
             env!("CARGO_PKG_VERSION"),
             self.text(self.lifecycle.stage.key())
         );
@@ -1295,7 +1295,7 @@ fn render(hwnd: HWND, state: &mut State) {
         if state.preview.is_some() {
             state.text("uninstall_preview")
         } else {
-            "Usque"
+            "Kuaiwang"
         },
     );
     let mut body = state.text(state.body_key()).to_owned();
@@ -1834,7 +1834,7 @@ fn save_details(hwnd: HWND, state: &State) -> Option<i32> {
         GetSaveFileNameW, OFN_NOCHANGEDIR, OFN_OVERWRITEPROMPT, OFN_PATHMUSTEXIST, OPENFILENAMEW,
     };
     let mut path = [0u16; 32_768];
-    let name = wide("Usque-uninstall-details.txt");
+    let name = wide("Kuaiwang-uninstall-details.txt");
     path[..name.len()].copy_from_slice(&name);
     let filter = wide("Text files (*.txt)\0*.txt\0\0");
     let extension = wide("txt");

@@ -2,10 +2,10 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/models/network_quality_models.dart';
-import 'package:usque/services/control_codec.dart';
-import 'package:usque/state/network_quality_controller.dart';
+import 'package:kuaiwang/models/app_models.dart';
+import 'package:kuaiwang/models/network_quality_models.dart';
+import 'package:kuaiwang/services/control_codec.dart';
+import 'package:kuaiwang/state/network_quality_controller.dart';
 
 import 'quality_test_support.dart';
 

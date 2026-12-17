@@ -155,7 +155,7 @@ mod windows_main {
         },
     };
 
-    const SERVICE_NAME: &str = "UsqueAgent";
+    const SERVICE_NAME: &str = "KuaiwangAgent";
     // Leave time to publish STOPPED before SCM's 30-second preshutdown limit.
     const SHUTDOWN_RECOVERY_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(25);
 
@@ -307,7 +307,7 @@ mod windows_main {
                 .ok_or_else(|| io::Error::other("ProgramData is unavailable"))?;
             arguments.journal = Some(
                 PathBuf::from(program_data)
-                    .join("Usque")
+                    .join("Kuaiwang")
                     .join("agent")
                     .join("recovery-v1.json"),
             );
@@ -330,7 +330,7 @@ mod windows_main {
             .expect("normalized journal path");
         if arguments.emergency_remove_kill_switch {
             wfp::emergency_remove_all_protection()?;
-            info!("removed all stable Usque WFP Kill Switch resources");
+            info!("removed all stable Kuaiwang WFP Kill Switch resources");
             return Ok(());
         }
         if arguments.finalize_uninstall {
@@ -616,7 +616,7 @@ mod windows_main {
 
     unsafe extern "system" fn service_main(_count: u32, _arguments: *mut *mut u16) {
         if let Err(error) = run_service_main() {
-            error!(%error, "Usque Agent service failed");
+            error!(%error, "Kuaiwang Agent service failed");
             let _ = report_service_status(SERVICE_STOPPED, ERROR_GEN_FAILURE, 0, 0);
         }
     }

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/core/app_strings.dart';
-import 'package:usque/core/chain_strings.dart';
-import 'package:usque/core/vpn_gate_presentation.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/widgets/chain_current_connection.dart';
-import 'package:usque/widgets/vpn_gate_summary.dart';
+import 'package:kuaiwang/core/app_strings.dart';
+import 'package:kuaiwang/core/chain_strings.dart';
+import 'package:kuaiwang/core/vpn_gate_presentation.dart';
+import 'package:kuaiwang/models/app_models.dart';
+import 'package:kuaiwang/widgets/chain_current_connection.dart';
+import 'package:kuaiwang/widgets/vpn_gate_summary.dart';
 
 import 'ui_workflow_test.dart' show workflowHost;
 import 'vpngate_test.dart' show GateEngine, host, server, showGateControl;

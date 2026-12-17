@@ -52,7 +52,7 @@ try {
             "-define", "ProductCode=$productCode",
             "-define", "Variant=$Variant",
             "-define", "SignerSha256=$("0" * 64)",
-            "-define", "IconPath=$(Join-Path $repositoryRoot 'assets/branding/usque-app-icon.ico')",
+            "-define", "IconPath=$(Join-Path $repositoryRoot 'assets/branding/kuaiwang-app-icon.ico')",
             "-define", "LicensePath=$(Join-Path $repositoryRoot 'packaging/windows/LICENSE.rtf')",
             "-define", "UsqueLocalizationPath=$include",
             "-define", "UsqueQuietUninstallScript=$encodedScript",

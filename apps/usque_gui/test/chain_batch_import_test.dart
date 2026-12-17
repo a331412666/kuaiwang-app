@@ -3,9 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/screens/chain_proxy_screen.dart';
-import 'package:usque/services/engine_client.dart';
+import 'package:kuaiwang/models/app_models.dart';
+import 'package:kuaiwang/screens/chain_proxy_screen.dart';
+import 'package:kuaiwang/services/engine_client.dart';
 
 import 'chain_proxy_test.dart' show ChainEngine, hostChain;
 import 'ui_workflow_test.dart' show workflowHost;

@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/core/diagnostics_presentation.dart';
-import 'package:usque/models/diagnostics_models.dart';
-import 'package:usque/state/diagnostics_controller.dart';
-import 'package:usque/widgets/common.dart';
+import 'package:kuaiwang/core/diagnostics_presentation.dart';
+import 'package:kuaiwang/models/diagnostics_models.dart';
+import 'package:kuaiwang/state/diagnostics_controller.dart';
+import 'package:kuaiwang/widgets/common.dart';
 
 import 'diagnostics_controller_test.dart'
     show DiagnosticsEngineStub, runningSession;

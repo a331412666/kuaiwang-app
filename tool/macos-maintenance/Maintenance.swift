@@ -20,7 +20,7 @@ enum MacMaintenanceError: String, Error {
 /// command-line argument or editable bundle plist cannot enable installation.
 enum MacReleaseTrust {
   static let allowedTeamIDs: Set<String> = []
-  static let identifier = "io.github.georgexie2333.usque"
+  static let identifier = "com.kuaiwang"
   static func requireConfigured() throws {
     guard !allowedTeamIDs.isEmpty else { throw MacMaintenanceError.trustNotConfigured }
   }

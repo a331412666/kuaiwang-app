@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/core/app_strings.dart';
-import 'package:usque/core/usque_theme.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/models/encrypted_dns_endpoint.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/widgets/direct_dns_editor.dart';
+import 'package:kuaiwang/core/app_strings.dart';
+import 'package:kuaiwang/core/kuaiwang_theme.dart';
+import 'package:kuaiwang/models/app_models.dart';
+import 'package:kuaiwang/models/encrypted_dns_endpoint.dart';
+import 'package:kuaiwang/state/app_controller.dart';
+import 'package:kuaiwang/widgets/direct_dns_editor.dart';
 
 import 'quality_test_support.dart';
 
@@ -29,7 +29,7 @@ void main() {
         );
         await tester.pumpWidget(
           MaterialApp(
-            theme: UsqueTheme.dark(),
+            theme: KuaiwangTheme.dark(),
             home: Builder(
               builder: (context) => MediaQuery(
                 data: MediaQuery.of(
@@ -116,7 +116,7 @@ void main() {
       var value = const DirectDnsSettings();
       await tester.pumpWidget(
         MaterialApp(
-          theme: UsqueTheme.light(),
+          theme: KuaiwangTheme.light(),
           home: Scaffold(
             body: SingleChildScrollView(
               child: Form(
@@ -179,7 +179,7 @@ void main() {
       var value = original;
       await tester.pumpWidget(
         MaterialApp(
-          theme: UsqueTheme.dark(),
+          theme: KuaiwangTheme.dark(),
           home: Scaffold(
             body: SingleChildScrollView(
               child: Form(

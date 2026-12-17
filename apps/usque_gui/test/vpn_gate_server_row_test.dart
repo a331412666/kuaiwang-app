@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/core/app_strings.dart';
-import 'package:usque/core/usque_theme.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/screens/chain_proxy_screen.dart';
-import 'package:usque/widgets/vpn_gate_server_row.dart';
+import 'package:kuaiwang/core/app_strings.dart';
+import 'package:kuaiwang/core/kuaiwang_theme.dart';
+import 'package:kuaiwang/models/app_models.dart';
+import 'package:kuaiwang/screens/chain_proxy_screen.dart';
+import 'package:kuaiwang/widgets/vpn_gate_server_row.dart';
 
 import 'ui_workflow_test.dart' show workflowHost;
 import 'vpngate_test.dart' show GateEngine, host;
@@ -224,7 +224,7 @@ void main() {
             );
             await tester.pumpWidget(
               MaterialApp(
-                theme: scale == 1 ? UsqueTheme.light() : UsqueTheme.dark(),
+                theme: scale == 1 ? KuaiwangTheme.light() : KuaiwangTheme.dark(),
                 home: Scaffold(
                   body: MediaQuery(
                     data: MediaQueryData(

@@ -2,18 +2,18 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/models/diagnostics_models.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/services/update_downloader.dart';
-import 'package:usque/state/app_controller.dart';
+import 'package:kuaiwang/models/app_models.dart';
+import 'package:kuaiwang/models/diagnostics_models.dart';
+import 'package:kuaiwang/services/engine_client.dart';
+import 'package:kuaiwang/services/update_downloader.dart';
+import 'package:kuaiwang/state/app_controller.dart';
 
 import 'app_test.dart' show FakeEngineClient;
 
 const package = UpdatePackage(
   name: 'usque-v0.4.1-windows-x64-v2.msi',
   downloadUrl:
-      'https://github.com/GeorgeXie2333/usque-app/releases/download/v0.4.1/usque-v0.4.1-windows-x64-v2.msi',
+      'https://github.com/a331412666/kuaiwang-app/releases/download/v0.4.1/usque-v0.4.1-windows-x64-v2.msi',
   size: 1,
   sha256: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
   platform: 'windows',
@@ -119,7 +119,7 @@ void main() {
         ),
       );
       await Future.wait([settings, diagnostic]);
-      expect(app.sharedNetwork.mtu, UsqueProfile.defaultProfile().mtu);
+      expect(app.sharedNetwork.mtu, KuaiwangProfile.defaultProfile().mtu);
       expect(app.networkSettings.state, isNull);
       expect(app.diagnostics.session, isNull);
       expect(app.diagnostics.timeline.events, isEmpty);

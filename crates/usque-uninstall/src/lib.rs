@@ -30,7 +30,7 @@ const HELPER_FILE_NAME: &str = "usque-uninstall.exe";
 pub enum UninstallError {
     #[error("usque-uninstall can only show the confirmation dialog on Windows")]
     WindowsOnly,
-    #[error("the Usque product code is missing; pass --product-code or install the MSI")]
+    #[error("the Kuaiwang product code is missing; pass --product-code or install the MSI")]
     MissingProductCode,
     #[error("invalid product code {0:?}")]
     InvalidProductCode(String),
@@ -791,7 +791,7 @@ mod tests {
         let copy = temp.join("UsqueUninstall-4242").join("usque-uninstall.exe");
         assert!(is_temp_relaunch_path(&copy, temp));
         assert!(!is_temp_relaunch_path(
-            Path::new(r"C:\Program Files\Usque\usque-uninstall.exe"),
+            Path::new(r"C:\Program Files\Kuaiwang\usque-uninstall.exe"),
             temp
         ));
         assert!(!is_temp_relaunch_path(

@@ -156,7 +156,7 @@ authenticated physical endpoint discovery is still required for automatic mode.
 ### Control and recovery follow-up
 
 The prototype was squash-merged into `main` by
-[PR #1](https://github.com/JustinL330/usque-app/pull/1), commit
+[PR #1](https://github.com/JustinL330/kuaiwang-app/pull/1), commit
 `39f31f2d7e49526b7e29b756cdfef27930b16441`. The following implementation and
 isolated checks use code candidate `8c4191499dd8d76df111377f819ce2688a6e682a`.
 They supplement the historical record above.

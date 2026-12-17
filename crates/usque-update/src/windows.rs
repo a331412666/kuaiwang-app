@@ -113,8 +113,8 @@ pub fn run() -> Result<i32, UpdateError> {
     if result.is_err() {
         remove_package(&arguments.package);
         show_message(
-            "Usque update failed",
-            "The update could not be completed. The previous Usque version will be opened again.",
+            "Kuaiwang update failed",
+            "The update could not be completed. The previous Kuaiwang version will be opened again.",
             true,
         );
         if let Some(gui_path) = arguments.gui_path.as_deref() {
@@ -142,7 +142,7 @@ impl ExpectedPackage {
         })?;
         if !stable_update_is_newer(version, env!("CARGO_PKG_VERSION")) {
             return Err(UpdateError::InvalidArgument(
-                "the update version must be newer than the installed Usque version".to_owned(),
+                "the update version must be newer than the installed Kuaiwang version".to_owned(),
             ));
         }
         let product_version = msi_product_version(version_parts)?;
@@ -277,16 +277,16 @@ fn complete_install(
         }
         InstallOutcome::RebootRequired => {
             show_message(
-                "Usque update",
-                "The update was installed. Windows must restart before Usque can be opened again.",
+                "Kuaiwang update",
+                "The update was installed. Windows must restart before Kuaiwang can be opened again.",
                 false,
             );
             Ok(code as i32)
         }
         InstallOutcome::Cancelled => {
             show_message(
-                "Usque update cancelled",
-                "The update was cancelled. The previous Usque version will be opened again.",
+                "Kuaiwang update cancelled",
+                "The update was cancelled. The previous Kuaiwang version will be opened again.",
                 true,
             );
             restart_gui(helper, gui_path)?;
@@ -294,9 +294,9 @@ fn complete_install(
         }
         InstallOutcome::Failed(failure) => {
             show_message(
-                "Usque update failed",
+                "Kuaiwang update failed",
                 &format!(
-                    "Windows Installer returned exit code {failure}. The previous Usque version will be opened again."
+                    "Windows Installer returned exit code {failure}. The previous Kuaiwang version will be opened again."
                 ),
                 true,
             );
@@ -376,7 +376,7 @@ fn verify_package(
         || package.file_name() != Some(OsStr::new(&expected_file_name))
     {
         return Err(UpdateError::PackageIdentity(
-            "the MSI is outside Usque's private update cache".to_owned(),
+            "the MSI is outside Kuaiwang's private update cache".to_owned(),
         ));
     }
     if package.metadata()?.len() != expected.size {
@@ -540,7 +540,7 @@ fn restart_gui(helper: &Path, gui_path: &Path) -> Result<(), UpdateError> {
 
 fn update_cache_directory() -> Result<PathBuf, UpdateError> {
     let local = std::env::var_os("LOCALAPPDATA").ok_or(UpdateError::MissingLocalAppData)?;
-    Ok(PathBuf::from(local).join("Usque").join("updates"))
+    Ok(PathBuf::from(local).join("Kuaiwang").join("updates"))
 }
 
 fn package_arguments(arguments: &Arguments) -> Vec<String> {
@@ -724,7 +724,7 @@ pub enum UpdateError {
     InvalidMsiText,
     #[error("Windows returned a non-UTF-16 system path")]
     InvalidWindowsPath,
-    #[error("the Usque GUI did not exit before the update handoff timed out")]
+    #[error("the Kuaiwang GUI did not exit before the update handoff timed out")]
     ParentExitTimeout,
     #[error("Windows Installer {0} failed with code {1}")]
     WindowsInstaller(&'static str, u32),

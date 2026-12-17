@@ -1,6 +1,6 @@
 # Chrome ClientHello compatibility experiment
 
-Date: 2026-10-14. Scope: [issue #110](https://github.com/GeorgeXie2333/usque-app/issues/110),
+Date: 2026-10-14. Scope: [issue #110](https://github.com/a331412666/kuaiwang-app/issues/110),
 authenticated Cloudflare WARP MASQUE CONNECT-IP over H2 and H3.
 
 ## Candidate and fingerprint
@@ -75,7 +75,7 @@ in its output. Run only that executable with the exact ignored test name:
 
 ```powershell
 $env:USQUE_LIVE_CHROME_PROBE = '1'
-$env:USQUE_LIVE_CONFIG = Join-Path $env:LOCALAPPDATA 'Usque\config.json'
+$env:USQUE_LIVE_CONFIG = Join-Path $env:LOCALAPPDATA 'Kuaiwang\config.json'
 $env:USQUE_LIVE_ENDPOINT = '162.159.199.2:443'
 & '<compiled transport test executable>' 'chrome_fingerprint_tests::live::cloudflare_accepts_chrome_h2_and_h3_without_tun' --exact --ignored --nocapture --test-threads=1
 ```

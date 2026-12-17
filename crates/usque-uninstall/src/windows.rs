@@ -85,7 +85,7 @@ pub(crate) fn show_error_message(_error: &UninstallError) {
         crate::l10n::setup_text(locale, "uninstall_launch_failed"),
         crate::l10n::setup_text(locale, "error_source_hint")
     ));
-    let caption = wide("Usque");
+    let caption = wide("Kuaiwang");
     // SAFETY: both buffers are null-terminated wide strings that outlive the call.
     unsafe {
         MessageBoxW(

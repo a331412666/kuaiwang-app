@@ -157,7 +157,7 @@ $sourcePath = Join-Path $repositoryRoot "packaging\windows\Usque.wxs"
 $uiSourcePath = Join-Path $repositoryRoot "packaging\windows\UsqueUI.wxs"
 $locDirectory = Join-Path $repositoryRoot "packaging\windows\loc"
 $licensePath = Join-Path $repositoryRoot "packaging\windows\LICENSE.rtf"
-$iconPath = Join-Path $repositoryRoot "assets\branding\usque-app-icon.ico"
+$iconPath = Join-Path $repositoryRoot "assets\branding\kuaiwang-app-icon.ico"
 $uiExtension = "WixToolset.UI.wixext/5.0.2"
 $appRoot = Resolve-ExistingDirectory -Path $AppDirectory -Description "Application payload"
 

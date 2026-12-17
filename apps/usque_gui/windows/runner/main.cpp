@@ -74,7 +74,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
     return EXIT_FAILURE;
   }
   const std::wstring mutex_name =
-      L"Local\\io.github.georgexie2333.usque.ui." + sid;
+      L"Local\\com.kuaiwang.ui." + sid;
   HANDLE instance_mutex = ::CreateMutexW(nullptr, FALSE, mutex_name.c_str());
   if (instance_mutex == nullptr) {
     ::CoUninitialize();
@@ -85,7 +85,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
       ExtractZeroTrustCallbackArgument(command_line_arguments);
   if (mutex_status == ERROR_ALREADY_EXISTS) {
     HWND existing =
-        ::FindWindowW(L"FLUTTER_RUNNER_WIN32_WINDOW", L"Usque");
+        ::FindWindowW(L"FLUTTER_RUNNER_WIN32_WINDOW", L"快网");
     if (existing != nullptr) {
       // SW_RESTORE would also un-maximize a window hidden in the tray.
       ::ShowWindow(existing, ::IsIconic(existing) ? SW_RESTORE : SW_SHOW);
@@ -108,7 +108,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
       usque::ReadWindowPlacement(HKEY_CURRENT_USER, usque::kUsqueSettingsKey);
   FlutterWindow window(project, start_hidden,
                        placement.has_value() && placement->maximized);
-  if (!window.Create(L"Usque", placement)) {
+  if (!window.Create(L"快网", placement)) {
     ::CloseHandle(instance_mutex);
     return EXIT_FAILURE;
   }

@@ -731,8 +731,8 @@ class ProfileCatalog {
     this.sharedNetwork,
   });
 
-  final UsqueProfile? sharedNetwork;
-  final List<UsqueProfile> profiles;
+  final KuaiwangProfile? sharedNetwork;
+  final List<KuaiwangProfile> profiles;
   final String activeProfileId;
   final Map<String, ProfileIdentityState> identityStates;
   final Map<String, ProfileIdentityStatus> identityStatuses;
@@ -960,11 +960,11 @@ class ProxySettings {
   }
 }
 
-class UsqueProfile {
+class KuaiwangProfile {
   static const defaultMasqueConnections = 1;
   static const maxMasqueConnections = 8;
 
-  const UsqueProfile({
+  const KuaiwangProfile({
     required this.id,
     required this.name,
     this.mode = OperatingMode.vpn,
@@ -1051,9 +1051,9 @@ class UsqueProfile {
           ? ChainSource.vpnGate
           : ChainSource.openvpnCustom);
 
-  factory UsqueProfile.defaultProfile() {
+  factory KuaiwangProfile.defaultProfile() {
     final android = defaultTargetPlatform == TargetPlatform.android;
-    return UsqueProfile(
+    return KuaiwangProfile(
       id: defaultProfileId,
       name: 'Default',
       frontends: android
@@ -1075,7 +1075,7 @@ class UsqueProfile {
     return OperatingMode.socks5;
   }
 
-  UsqueProfile resetAdvancedDefaults() {
+  KuaiwangProfile resetAdvancedDefaults() {
     return copyWith(
       congestionControl: CongestionControlAlgorithm.cubic,
       masqueConnections: defaultMasqueConnections,
@@ -1102,7 +1102,7 @@ class UsqueProfile {
     );
   }
 
-  UsqueProfile copyWith({
+  KuaiwangProfile copyWith({
     String? id,
     String? name,
     OperatingMode? mode,
@@ -1145,7 +1145,7 @@ class UsqueProfile {
     final nextMode = frontends != null
         ? modeFromFrontends(nextFrontends)
         : (mode ?? this.mode);
-    return UsqueProfile(
+    return KuaiwangProfile(
       id: id ?? this.id,
       name: name ?? this.name,
       mode: nextMode,
@@ -1227,7 +1227,7 @@ class UsqueProfile {
     };
   }
 
-  factory UsqueProfile.fromMap(Map<String, Object?> map) {
+  factory KuaiwangProfile.fromMap(Map<String, Object?> map) {
     final id = _string(map, 'id').trim();
     final name = _string(map, 'name').trim();
     if (!RegExp(
@@ -1272,7 +1272,7 @@ class UsqueProfile {
             http: legacyMode == OperatingMode.httpProxy,
           );
 
-    return UsqueProfile(
+    return KuaiwangProfile(
       id: id,
       name: name,
       mode: modeFromFrontends(migratedFrontends),

@@ -3,13 +3,13 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:usque/core/connection_presentation.dart';
-import 'package:usque/core/usque_theme.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/widgets/animated_index_stack.dart';
-import 'package:usque/widgets/common.dart';
-import 'package:usque/widgets/connection_ring.dart';
-import 'package:usque/widgets/live_duration.dart';
+import 'package:kuaiwang/core/connection_presentation.dart';
+import 'package:kuaiwang/core/kuaiwang_theme.dart';
+import 'package:kuaiwang/models/app_models.dart';
+import 'package:kuaiwang/widgets/animated_index_stack.dart';
+import 'package:kuaiwang/widgets/common.dart';
+import 'package:kuaiwang/widgets/connection_ring.dart';
+import 'package:kuaiwang/widgets/live_duration.dart';
 
 /// Counts its own builds and holds a value, so a test can tell "still mounted"
 /// apart from "rebuilt from scratch".
@@ -81,7 +81,7 @@ double _contrastRatio(Color foreground, Color background) {
 
 Widget _host(Widget child) {
   return MaterialApp(
-    theme: UsqueTheme.light(),
+    theme: KuaiwangTheme.light(),
     home: Scaffold(body: child),
   );
 }
@@ -322,12 +322,12 @@ void main() {
         );
       }
 
-      await tester.pumpWidget(ring(UsqueTheme.light()));
+      await tester.pumpWidget(ring(KuaiwangTheme.light()));
       await tester.pump(const Duration(milliseconds: 400));
       final double before = _ringProgress(tester);
       expect(before, greaterThan(0.1));
 
-      await tester.pumpWidget(ring(UsqueTheme.dark()));
+      await tester.pumpWidget(ring(KuaiwangTheme.dark()));
       await tester.pump();
       final double after = _ringProgress(tester);
       expect(tester.hasRunningAnimations, isTrue);
@@ -337,7 +337,7 @@ void main() {
     testWidgets('skips the sweep under reduced motion', (tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          theme: UsqueTheme.light(),
+          theme: KuaiwangTheme.light(),
           home: const MediaQuery(
             data: MediaQueryData(disableAnimations: true),
             child: Scaffold(
@@ -502,7 +502,7 @@ void main() {
       testWidgets('matches a text field height at ${scale}x', (tester) async {
         await tester.pumpWidget(
           MaterialApp(
-            theme: UsqueTheme.light(),
+            theme: KuaiwangTheme.light(),
             builder: (context, child) => MediaQuery(
               data: MediaQuery.of(
                 context,
@@ -569,7 +569,7 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       await tester.pumpWidget(
         MaterialApp(
-          theme: UsqueTheme.light(),
+          theme: KuaiwangTheme.light(),
           builder: (context, child) => MediaQuery(
             data: MediaQuery.of(
               context,
@@ -705,8 +705,8 @@ void main() {
 
   group('StatusPill', () {
     final themes = <String, ThemeData>{
-      'light': UsqueTheme.light(),
-      'dark': UsqueTheme.dark(),
+      'light': KuaiwangTheme.light(),
+      'dark': KuaiwangTheme.dark(),
     };
     for (final themeEntry in themes.entries) {
       testWidgets('${themeEntry.key} labels meet WCAG AA contrast', (
@@ -772,13 +772,13 @@ void main() {
       testWidgets('upload trace stays apart from the accent: dark=$dark', (
         tester,
       ) async {
-        late UsqueTokens tokens;
+        late KuaiwangTokens tokens;
         await tester.pumpWidget(
           MaterialApp(
-            theme: dark ? UsqueTheme.dark() : UsqueTheme.light(),
+            theme: dark ? KuaiwangTheme.dark() : KuaiwangTheme.light(),
             home: Builder(
               builder: (context) {
-                tokens = UsqueTokens.of(context);
+                tokens = KuaiwangTokens.of(context);
                 return const SizedBox.shrink();
               },
             ),
@@ -816,8 +816,8 @@ void main() {
           matching: find.byType(SelectableText),
         ),
       );
-      expect(text.style?.fontFamily, UsqueFonts.body);
-      expect(text.style?.fontFeatures, UsqueTheme.tabularFigures);
+      expect(text.style?.fontFamily, KuaiwangFonts.body);
+      expect(text.style?.fontFeatures, KuaiwangTheme.tabularFigures);
     });
   });
 }

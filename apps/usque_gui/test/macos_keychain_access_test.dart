@@ -2,12 +2,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/core/app_strings.dart';
-import 'package:usque/core/usque_theme.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/widgets/profiles_status.dart';
+import 'package:kuaiwang/core/app_strings.dart';
+import 'package:kuaiwang/core/kuaiwang_theme.dart';
+import 'package:kuaiwang/models/app_models.dart';
+import 'package:kuaiwang/services/engine_client.dart';
+import 'package:kuaiwang/state/app_controller.dart';
+import 'package:kuaiwang/widgets/profiles_status.dart';
 
 import 'app_test.dart' show FakeEngineClient;
 
@@ -20,7 +20,7 @@ class _KeychainEngine extends FakeEngineClient implements MacosKeychainClient {
 
   @override
   Future<ProfileCatalog> importLegacyProfiles(
-    List<UsqueProfile> profiles,
+    List<KuaiwangProfile> profiles,
     String activeProfileId,
   ) async {
     final catalog = await super.importLegacyProfiles(profiles, activeProfileId);
@@ -56,20 +56,20 @@ class _KeychainEngine extends FakeEngineClient implements MacosKeychainClient {
 
   @override
   Future<EngineSnapshot> connect(
-    UsqueProfile profile, {
+    KuaiwangProfile profile, {
     bool background = false,
   }) => super.connect(profile);
 }
 
 Future<(AppController, _KeychainEngine)> _lockedController() async {
   SharedPreferences.setMockInitialValues({'onboarding_complete': true});
-  final second = UsqueProfile.defaultProfile().copyWith(
+  final second = KuaiwangProfile.defaultProfile().copyWith(
     id: '5d0f6a43-2a53-4e0e-9a43-6ad5f1a8b0c2',
     name: 'Second',
   );
   final engine = _KeychainEngine()
     ..legacyProfilesImported = true
-    ..storedProfiles = [UsqueProfile.defaultProfile(), second];
+    ..storedProfiles = [KuaiwangProfile.defaultProfile(), second];
   final controller = AppController(engine);
   await controller.initialize();
   return (controller, engine);
@@ -139,7 +139,7 @@ void main() {
     }
     await tester.pumpWidget(
       MaterialApp(
-        theme: UsqueTheme.light(),
+        theme: KuaiwangTheme.light(),
         home: Scaffold(
           body: ListenableBuilder(
             listenable: controller,

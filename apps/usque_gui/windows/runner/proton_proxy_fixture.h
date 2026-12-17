@@ -40,7 +40,7 @@ class ProtonProxyFixture {
       const auto header=lower.find("\r\nproxy-authorization: basic ");
       const bool auth=header!=std::string::npos && request.substr(header+29,134)=="YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWE6YmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYg==\r\n";
       std::string status="403 Forbidden",extra,body;
-      const auto host=nonce+".usque-proton-proxy.invalid";
+      const auto host=nonce+".kuaiwang-proton-proxy.invalid";
       if (resource_failure) { status="502 Synthetic Network Failure"; }
       else if (!auth) { status="407 Proxy Authentication Required";extra="Proxy-Authenticate: Basic realm=\""+(wrong_realm ? "wrong" : nonce)+"\"\r\n"; }
       else {

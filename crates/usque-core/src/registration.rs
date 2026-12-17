@@ -2104,13 +2104,13 @@ mod tests {
             false,
         )
         .unwrap();
-        let request = prepare_endpoint_pin_refresh(&identity, Some("Usque")).unwrap();
+        let request = prepare_endpoint_pin_refresh(&identity, Some("Kuaiwang")).unwrap();
         assert_eq!(request.path_and_query(), "/v0a4471/reg/device-123");
         assert_eq!(request.bearer_token(), "super-secret-token");
         let body: serde_json::Value = serde_json::from_slice(request.body()).unwrap();
         assert_eq!(body["key_type"], "secp256r1");
         assert_eq!(body["tunnel_type"], "masque");
-        assert_eq!(body["name"], "Usque");
+        assert_eq!(body["name"], "Kuaiwang");
         assert!(!format!("{request:?}").contains("super-secret-token"));
     }
 

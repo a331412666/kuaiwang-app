@@ -6,14 +6,14 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/core/app_strings.dart';
-import 'package:usque/core/usque_theme.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/services/tv_input_platform.dart';
-import 'package:usque/widgets/tv_input_scope.dart';
-import 'package:usque/widgets/tv_text_input.dart';
-import 'package:usque/widgets/unsaved_changes_guard.dart';
-import 'package:usque/widgets/usque_dialog.dart';
+import 'package:kuaiwang/core/app_strings.dart';
+import 'package:kuaiwang/core/kuaiwang_theme.dart';
+import 'package:kuaiwang/models/app_models.dart';
+import 'package:kuaiwang/services/tv_input_platform.dart';
+import 'package:kuaiwang/widgets/tv_input_scope.dart';
+import 'package:kuaiwang/widgets/tv_text_input.dart';
+import 'package:kuaiwang/widgets/unsaved_changes_guard.dart';
+import 'package:kuaiwang/widgets/kuaiwang_dialog.dart';
 
 class FakeTvPlatform extends TvInputPlatform {
   final begun = <String>[];
@@ -47,7 +47,7 @@ Future<void> host(
     TvInputHost(
       controller: input,
       child: MaterialApp(
-        theme: UsqueTheme.light(),
+        theme: KuaiwangTheme.light(),
         home: Scaffold(body: child),
       ),
     ),
@@ -210,12 +210,12 @@ void main() {
         await Navigator.of(context).maybePop();
         await tester.pumpAndSettle();
         expect(find.byType(TextField), findsOneWidget);
-        expect(find.byType(UsqueDialog), findsNothing);
+        expect(find.byType(KuaiwangDialog), findsNothing);
         expect(text.text, 'draft');
         expect(tester.testTextInput.isVisible, isFalse);
         await Navigator.of(context).maybePop();
         await tester.pumpAndSettle();
-        expect(find.byType(UsqueDialog), dirty ? findsOneWidget : findsNothing);
+        expect(find.byType(KuaiwangDialog), dirty ? findsOneWidget : findsNothing);
         expect(find.byType(TextField), dirty ? findsOneWidget : findsNothing);
         await tester.pumpWidget(const SizedBox.shrink());
       },
@@ -498,7 +498,7 @@ void main() {
                   GlobalWidgetsLocalizations.delegate,
                   GlobalCupertinoLocalizations.delegate,
                 ],
-                theme: dark ? UsqueTheme.dark() : UsqueTheme.light(),
+                theme: dark ? KuaiwangTheme.dark() : KuaiwangTheme.light(),
                 builder: (context, child) => MediaQuery(
                   data: MediaQuery.of(
                     context,

@@ -1,4 +1,4 @@
-# Usque implementation progress
+# Kuaiwang implementation progress
 
 This checklist covers the source for Windows, macOS, Linux and Android / Android TV.
 The current release target is `v0.4.0` (building on stable `v0.3.5` and
@@ -90,7 +90,7 @@ see [v0.3.4 preparation](RELEASE.md#preparing-v034).
 
 ## Released in v0.3.3
 
-[v0.3.3](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.3.3) was
+[v0.3.3](https://github.com/a331412666/kuaiwang-app/releases/tag/v0.3.3) was
 published on 2026-10-26 (UTC) from `1d44597d`; v0.3.3-beta.1 and beta.2 were
 its prereleases. It uses configuration schema 26, Agent protocol 3,
 Windows/Linux recovery journals 6/1 and recovery export 2. See the
@@ -128,7 +128,7 @@ settings have no active preset.
 Older engines/Agents reject the newer schemas. Keep the newer-Agent-first
 upgrade bridge and see [upgrade compatibility](INSTALLATION.md#configuration-compatibility-when-upgrading).
 
-[v0.3.2](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.3.2) was
+[v0.3.2](https://github.com/a331412666/kuaiwang-app/releases/tag/v0.3.2) was
 published on 2026-10-17 from `02685ee3`. [Release preparation](RELEASE.md#preparing-v032)
 and the [v0.3.2 readiness review](RELEASE_V0.3.2_READINESS.md) record that preparation.
 DIRECT/REJECT/PROXY, WARP encrypted DNS, chain exits and native Windows
@@ -245,7 +245,7 @@ the official Proton human-verification page. Desktop UI and engine remain unpriv
   directory, a default-off current-user data purge choice, exact
   Wintun/signature validation, Agent service installation, and fatal
   uninstall/upgrade recovery sequencing.
-- [x] Remove crash-surviving Usque Wintun devices by journaled name/GUID/LUID,
+- [x] Remove crash-surviving Kuaiwang Wintun devices by journaled name/GUID/LUID,
   distinguish true uninstall from major upgrade, and delete only proven-clean
   machine recovery state before MSI removes the Agent binary.
 - [x] Signed x64-v2 and ARM64 update MSIs plus localized installer bundles,

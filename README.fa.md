@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/branding/usque-readme-banner-dark.png">
-    <img src="assets/branding/usque-readme-banner.png" alt="Usque — کلاینت غیررسمی سازگار با خدمات Cloudflare® WARP®" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/branding/kuaiwang-readme-banner-dark.png">
+    <img src="assets/branding/kuaiwang-readme-banner.png" alt="Kuaiwang — کلاینت غیررسمی سازگار با خدمات Cloudflare® WARP®" width="100%">
   </picture>
 </p>
 
@@ -29,17 +29,17 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/GeorgeXie2333/usque-app/releases/latest"><img alt="دانلود آخرین نسخه" src="https://img.shields.io/github/v/release/GeorgeXie2333/usque-app?style=for-the-badge&label=Download&color=C2500C"></a>
+  <a href="https://github.com/a331412666/kuaiwang-app/releases/latest"><img alt="دانلود آخرین نسخه" src="https://img.shields.io/github/v/release/a331412666/kuaiwang-app?style=for-the-badge&label=Download&color=C2500C"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/GeorgeXie2333/usque-app/releases"><img alt="مجموع دانلودها" src="https://img.shields.io/github/downloads/GeorgeXie2333/usque-app/total?color=C2500C"></a>
+  <a href="https://github.com/a331412666/kuaiwang-app/releases"><img alt="مجموع دانلودها" src="https://img.shields.io/github/downloads/a331412666/kuaiwang-app/total?color=C2500C"></a>
   <img alt="سکوها: Windows، macOS، Linux، Android" src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android-555555">
   <a href="LICENSE.md"><img alt="مجوز MIT" src="https://img.shields.io/badge/license-MIT-C2500C.svg"></a>
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/203867?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-203867" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/203867" alt="GeorgeXie2333%2Fusque-app | Trendshift" width="250" height="55"/></a>
+  <a href="https://trendshift.io/repositories/203867?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-203867" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/203867" alt="a331412666%2Fkuaiwang-app | Trendshift" width="250" height="55"/></a>
 </p>
 
 <p align="center">
@@ -51,15 +51,15 @@
     <td align="center" valign="top">
       <p><strong>Windows</strong></p>
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-windows-home-dark.png">
-        <img src="assets/screenshots/usque-windows-home.png" alt="خانهٔ Usque در Windows" width="720">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/kuaiwang-windows-home-dark.png">
+        <img src="assets/screenshots/kuaiwang-windows-home.png" alt="خانهٔ Kuaiwang در Windows" width="720">
       </picture>
     </td>
     <td align="center" valign="top">
       <p><strong>Android</strong></p>
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-android-connect-dark.gif">
-        <img src="assets/screenshots/usque-android-connect.gif" alt="اتصال Usque در Android" width="280">
+        <img src="assets/screenshots/usque-android-connect.gif" alt="اتصال Kuaiwang در Android" width="280">
       </picture>
     </td>
   </tr>
@@ -86,32 +86,32 @@
   <tr>
     <td align="center" valign="top" width="25%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-gallery-scenes-dark.png">
-        <img src="assets/screenshots/usque-gallery-scenes.png" alt="سناریوها در نمایه‌ها" width="200">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/kuaiwang-gallery-scenes-dark.png">
+        <img src="assets/screenshots/kuaiwang-gallery-scenes.png" alt="سناریوها در نمایه‌ها" width="200">
       </picture>
       <br><strong>سناریوها</strong>
       <br><sub>جابه‌جایی بین تنظیمات ذخیره‌شده</sub>
     </td>
     <td align="center" valign="top" width="25%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-gallery-chain-dark.png">
-        <img src="assets/screenshots/usque-gallery-chain.png" alt="پروکسی زنجیره‌ای با خروجی WireGuard" width="200">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/kuaiwang-gallery-chain-dark.png">
+        <img src="assets/screenshots/kuaiwang-gallery-chain.png" alt="پروکسی زنجیره‌ای با خروجی WireGuard" width="200">
       </picture>
       <br><strong>پروکسی زنجیره‌ای</strong>
       <br><sub>خروجی‌های OpenVPN، WireGuard و پروکسی</sub>
     </td>
     <td align="center" valign="top" width="25%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-gallery-routing-dark.png">
-        <img src="assets/screenshots/usque-gallery-routing.png" alt="تنظیمات عبور مستقیم با قاعده‌های مسیریابی" width="200">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/kuaiwang-gallery-routing-dark.png">
+        <img src="assets/screenshots/kuaiwang-gallery-routing.png" alt="تنظیمات عبور مستقیم با قاعده‌های مسیریابی" width="200">
       </picture>
       <br><strong>تنظیمات عبور مستقیم</strong>
       <br><sub>مستقیم، مسدود یا پروکسی با قاعده</sub>
     </td>
     <td align="center" valign="top" width="25%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-gallery-quality-dark.png">
-        <img src="assets/screenshots/usque-gallery-quality.png" alt="صفحهٔ کیفیت شبکه" width="200">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/kuaiwang-gallery-quality-dark.png">
+        <img src="assets/screenshots/kuaiwang-gallery-quality.png" alt="صفحهٔ کیفیت شبکه" width="200">
       </picture>
       <br><strong>کیفیت شبکه</strong>
       <br><sub>تأخیر، ازدست‌رفتن بسته و توان عبور</sub>
@@ -121,12 +121,12 @@
 
 ## سازوکار
 
-برنامه‌ها از راه VPN یا پروکسی‌هایی که روشن کرده‌اید به Usque می‌رسند. Usque ترافیک آن‌ها را با MASQUE به WARP می‌برد و از آنجا مستقیم یا از راه یک خروجی زنجیره‌ای اختیاری بیرون می‌رود. قاعده‌های مستقیمِ صریح، ترافیک منطبق را به‌جای آن از شبکهٔ فعلی عبور می‌دهند.
+برنامه‌ها از راه VPN یا پروکسی‌هایی که روشن کرده‌اید به Kuaiwang می‌رسند. Kuaiwang ترافیک آن‌ها را با MASQUE به WARP می‌برد و از آنجا مستقیم یا از راه یک خروجی زنجیره‌ای اختیاری بیرون می‌رود. قاعده‌های مستقیمِ صریح، ترافیک منطبق را به‌جای آن از شبکهٔ فعلی عبور می‌دهند.
 
 ```mermaid
 flowchart LR
   apps["برنامه‌ها و ترافیک سیستم"]
-  usque(["Usque"])
+  usque(["Kuaiwang"])
   warp["WARP"]
   chain["خروجی زنجیره‌ای اختیاری<br/>OpenVPN · WireGuard<br/>Proton VPN · VPN Gate<br/>HTTP · SOCKS5"]
   local["شبکهٔ فعلی"]
@@ -156,7 +156,7 @@ flowchart LR
 Windows x64 به پردازنده‌ای با پشتیبانی از **x86-64-v2** نیاز دارد؛ برای Windows ARM64 از بستهٔ بومی ARM64 استفاده کنید. اگر ABI دستگاه Android معلوم نیست، APK یکپارچهٔ بزرگ‌تر را که هر سه ABI را دارد به کار ببرید. هر نسخه همچنین دو فایل Windows MSI ویژهٔ به‌روزرسانی درون‌برنامه دارد؛ برای نصب دستی Windows از EXE استفاده کنید.
 
 > [!IMPORTANT]
-> **بسته‌های رسمی را فقط از [GitHub Releases](https://github.com/GeorgeXie2333/usque-app/releases) بگیرید.** خروجی‌های ساخت Pull Request، ساخت‌های محلی و باینری‌های بدون برچسب رسمی نیستند.
+> **بسته‌های رسمی را فقط از [GitHub Releases](https://github.com/a331412666/kuaiwang-app/releases) بگیرید.** خروجی‌های ساخت Pull Request، ساخت‌های محلی و باینری‌های بدون برچسب رسمی نیستند.
 >
 > **پیش از نصب بررسی کنید.** SHA-256 بسته را با `SHA256SUMS` و چکیدهٔ فایل در GitHub مقایسه کنید، سپس اثرانگشت امضاکننده را که در یادداشت‌های انتشار آمده بررسی کنید. در Linux امضای Ed25519 فهرست بسته را هم بررسی کنید. اگر هر مقداری فرق داشت، متوقف شوید.
 >
@@ -169,8 +169,8 @@ Windows x64 به پردازنده‌ای با پشتیبانی از **x86-64-v2*
 
 ## شروع سریع
 
-1. یک [بستهٔ رسمی تأییدشده](docs/INSTALLATION.md#verify-before-installing) نصب کنید و Usque را باز کنید.
-2. گام‌های مجوزها و شرایط را در اولین اجرا کامل کنید، سپس یک حساب مصرف‌کنندهٔ WARP® ثبت کنید و در صورت تمایل کلید مجوز WARP را وارد کنید، یا فایل `config.json` ساخته‌شده با usque یا برنامهٔ دیگری از Usque را وارد کنید. اگر راه‌اندازی قطع شد، پیش از ثبت یا وارد کردن دوباره، نتیجهٔ ذخیره‌شده را بررسی کنید.
+1. یک [بستهٔ رسمی تأییدشده](docs/INSTALLATION.md#verify-before-installing) نصب کنید و Kuaiwang را باز کنید.
+2. گام‌های مجوزها و شرایط را در اولین اجرا کامل کنید، سپس یک حساب مصرف‌کنندهٔ WARP® ثبت کنید و در صورت تمایل کلید مجوز WARP را وارد کنید، یا فایل `config.json` ساخته‌شده با usque یا برنامهٔ دیگری از Kuaiwang را وارد کنید. اگر راه‌اندازی قطع شد، پیش از ثبت یا وارد کردن دوباره، نتیجهٔ ذخیره‌شده را بررسی کنید.
 3. **پروکسی** را باز کنید. در صورت نیاز **آداپتور شبکهٔ مجازی** (یا **VPN** در Android؛ در macOS ابتدا سرویس پس‌زمینه را در راه‌اندازی یا **تنظیمات** نصب کنید) را در بخش **ترافیک دستگاه** و **پروکسی SOCKS5** یا **پروکسی HTTP** را با کلید بالای بخش خودش روشن کنید و از **خانه** وصل شوید.
 
 راه‌اندازی Android فقط مجوز اختیاری اعلان را درخواست می‌کند. مجوز VPN هنگام اتصال با خروجی VPN درخواست می‌شود و ممکن است VPN دیگری را قطع کند؛ اتصال فقط با پروکسی محلی آن را درخواست نمی‌کند. این کلیدها فوراً اعمال می‌شوند؛ تغییر نشانی یا درگاه گوش‌دادن به **اعمال تغییرات** نیاز دارد.
@@ -180,7 +180,7 @@ Windows x64 به پردازنده‌ای با پشتیبانی از **x86-64-v2*
 | VPN/TUN | در Windows، macOS (با سرویس پس‌زمینه)، Linux و Android ترافیک سیستم را از تونل عبور دهید، همراه با قاعده‌های عبور و قاعده‌های Android برای هر برنامه. |
 | SOCKS5 | به برنامه‌های سازگار یک پروکسی محلی TCP/UDP بدهید؛ DNS دوردست پیش‌فرض است. |
 | پروکسی HTTP | به برنامه‌های سازگار یک پروکسی HTTP محلی بدهید، از جمله HTTPS از راه CONNECT. |
-| پروکسی سیستم (Windows/Linux؛ در macOS با سرویس پس‌زمینه) | تنظیمات پروکسی Windows، GNOME/KDE/Cinnamon/DDE یا macOS (در صورت نصب سرویس پس‌زمینه) را روی پروکسی HTTP در Usque تنظیم کنید؛ خروجی HTTP باید روشن باشد. |
+| پروکسی سیستم (Windows/Linux؛ در macOS با سرویس پس‌زمینه) | تنظیمات پروکسی Windows، GNOME/KDE/Cinnamon/DDE یا macOS (در صورت نصب سرویس پس‌زمینه) را روی پروکسی HTTP در Kuaiwang تنظیم کنید؛ خروجی HTTP باید روشن باشد. |
 
 VPN/TUN (در Windows، Linux، Android و macOS پس از نصب سرویس پس‌زمینه)، SOCKS5 و HTTP به‌طور پیش‌فرض روشن‌اند و پروکسی سیستم خاموش است. خروجی‌های روشن از یک اتصال WARP مشترک استفاده می‌کنند و می‌توانند با هم کار کنند. اگر همهٔ این گزینه‌ها خاموش شوند، اتصال WARP برقرار می‌ماند، اما ترافیک برنامه‌ها از آن عبور نمی‌کند. هر حساب اطلاعات ورود خودش را نگه می‌دارد؛ در هر لحظه فقط یک حساب وصل می‌شود. تنظیمات شبکه بین همهٔ حساب‌ها مشترک است.
 
@@ -208,7 +208,7 @@ VPN/TUN (در Windows، Linux، Android و macOS پس از نصب سرویس پ�
 - VPN با تونل کامل، DNS درون تونل، Kill Switch، دسترسی به شبکهٔ محلی و [قواعد DIRECT/REJECT/PROXY همراه با Ads](docs/ROUTING.md). دامنه‌ها و CIDR از استثناهای دقیق‌تر پشتیبانی می‌کنند و تعارض‌ها پیش از ذخیره بررسی می‌شوند.
 - در اتصال پایدار، تغییر قواعد سفارشی بدون اتصال مجدد روی جریان‌های جدید اعمال می‌شود. اتصال‌های TCP/CONNECT موجود و مقصدهای فعال UDP مسیر خود را حفظ می‌کنند. نتیجهٔ اعمال را برای تغییرات در انتظار یا ناموفق بررسی کنید.
 - با فعال‌کردن و اعمال مسدودسازی تبلیغات، قواعد خودکار آماده می‌شوند و هنگام اجرای برنامه هر هفت روز بررسی می‌شوند. درخواست‌های جدید بدون اتصال مجدد از آن‌ها استفاده می‌کنند؛ **جزئیات قواعد** شامل وضعیت، منبع و به‌روزرسانی دستی است.
-- مسیریابی مستقیم اختیاری بر اساس کشور. دادهٔ GeoIP کشورهای انتخاب‌شده و فهرست سراسری GeoSite جداگانه دانلود می‌شوند. وقتی نام دامنه دیده شود، Usque از قاعده‌های دامنه استفاده می‌کند وگرنه از قاعده‌های IP؛ مقصدهای ناشناخته در تونل می‌مانند.
+- مسیریابی مستقیم اختیاری بر اساس کشور. دادهٔ GeoIP کشورهای انتخاب‌شده و فهرست سراسری GeoSite جداگانه دانلود می‌شوند. وقتی نام دامنه دیده شود، Kuaiwang از قاعده‌های دامنه استفاده می‌کند وگرنه از قاعده‌های IP؛ مقصدهای ناشناخته در تونل می‌مانند.
 - [DNS خروجی WARP](docs/WARP_DNS.md) سفارشی: **تنظیمات → تنظیمات پیشرفتهٔ شبکه → DNS ‏WARP** را باز کنید، DNS معمولی، DoH یا DoT را انتخاب و **اعمال تغییرات** را بزنید. تغییر DNS اتصال نشست فعال را دوباره برقرار می‌کند؛ خروجی نهایی زنجیره سیاست DNS خودش را نگه می‌دارد.
 
 ### تشخیص
@@ -219,12 +219,12 @@ VPN/TUN (در Windows، Linux، Android و macOS پس از نصب سرویس پ�
 
 - **دسکتاپ (Windows، Linux، macOS):** Windows دارای سینی سیستم با نشانگر وضعیت و کلیدهای آداپتور شبکهٔ مجازی و پروکسی سیستم، اعلان‌های پس‌زمینه (اتصال مجدد بیش از 5 ثانیه، خطای اتصال و بازیابی پس از وقفهٔ اعلام‌شده)، فعال‌سازی تک‌نمونه، اجرا هنگام ورود، بستن پنجره به سینی، به‌خاطر سپردن جای پنجره و میانبرها (**Ctrl+1–4** برای صفحه‌ها، **Ctrl+S** برای اعمال تغییرات و **F5** برای تازه‌سازی VPN Gate یا تشخیص؛ [کنترل‌های سینی و صفحه‌کلید](docs/INSTALLATION.md#tray-and-keyboard-controls)) است. Linux از یکپارچگی GNOME/KDE/Cinnamon/DDE و سرویس پس‌زمینهٔ systemd پشتیبانی می‌کند؛ macOS جای و اندازهٔ پنجره را نگه می‌دارد و با نوار منوی سیستم هماهنگ است.
 - **Android:** کاشی تنظیمات سریع، میانبرهای راه‌انداز، بازیابی پس از راه‌اندازی مجدد و ناوبری تلویزیون.
-- **پروکسی به‌ازای برنامه** در Android برای کل برنامه و در همهٔ حساب‌ها اعمال می‌شود. می‌توانید **همهٔ برنامه‌ها از VPN استفاده می‌کنند**، **پروکسی فقط برای برنامه‌های انتخاب‌شده** (برنامه‌های تازه‌نصب را باید انتخاب کرد) یا **مستثنا کردن برنامه‌های انتخاب‌شده** (برنامه‌های انتخاب‌شده بدون DNS، مسدودسازی تبلیغات و قواعد مسیریابی Usque مستقیم وصل می‌شوند و همهٔ برنامه‌های دیگر، از جمله برنامه‌های تازه، از VPN استفاده می‌کنند) را انتخاب کنید. هر حالت فهرست برنامه‌های خودش را نگه می‌دارد. اگر **اتصالات مسدود‌شده بدون VPN** در Android روشن باشد، برنامه‌های بیرون از VPN به‌جای دور زدن تونل مسدود می‌شوند.
+- **پروکسی به‌ازای برنامه** در Android برای کل برنامه و در همهٔ حساب‌ها اعمال می‌شود. می‌توانید **همهٔ برنامه‌ها از VPN استفاده می‌کنند**، **پروکسی فقط برای برنامه‌های انتخاب‌شده** (برنامه‌های تازه‌نصب را باید انتخاب کرد) یا **مستثنا کردن برنامه‌های انتخاب‌شده** (برنامه‌های انتخاب‌شده بدون DNS، مسدودسازی تبلیغات و قواعد مسیریابی Kuaiwang مستقیم وصل می‌شوند و همهٔ برنامه‌های دیگر، از جمله برنامه‌های تازه، از VPN استفاده می‌کنند) را انتخاب کنید. هر حالت فهرست برنامه‌های خودش را نگه می‌دارد. اگر **اتصالات مسدود‌شده بدون VPN** در Android روشن باشد، برنامه‌های بیرون از VPN به‌جای دور زدن تونل مسدود می‌شوند.
 - **همه‌جا:** بیست‌ویک زبان، با حالت روشن و تیره.
 
 ## حریم خصوصی و امنیت
 
-- **بررسی کارساز.** Usque تطابق کلید عمومی کارساز WARP با کلید ثبت‌شده را لازم دارد. گزینه‌ای برای رد شدن از این بررسی نیست.
+- **بررسی کارساز.** Kuaiwang تطابق کلید عمومی کارساز WARP با کلید ثبت‌شده را لازم دارد. گزینه‌ای برای رد شدن از این بررسی نیست.
 - **حفاظت از اطلاعات ورود.** اطلاعات ورود در مدیر اعتبارنامهٔ Windows، Keychain در macOS، دسته‌کلید Secret Service در Linux یا Android Keystore می‌ماند. در Windows، Linux و macOS (در صورت نصب Agent اختیاری پس‌زمینه) عملیات شبکه‌ای ممتاز را یک Agent جدا انجام می‌دهد؛ در Android، VPN در فرایندی اختصاصی اجرا می‌شود.
 - **پروکسی‌های محلی.** پروکسی‌ها به‌طور پیش‌فرض فقط روی loopback گوش می‌دهند. SOCKS5 و HTTP احراز هویت اختیاری با نام کاربری و رمز عبور دارند؛ اگر اطلاعات ورود تنظیم نشده باشد، احراز هویت لازم نیست. حالت فقط پروکسی، Kill Switch سراسری VPN را فراهم نمی‌کند.
 - **بدون آمار.** تشخیص به‌صورت محلی ساخته می‌شود و اطلاعات حساس آن حذف می‌شود. آمار استفاده و آپلود خودکار وجود ندارد و سابقهٔ کیفیت فقط در حافظه می‌ماند. گزارش‌ها به‌طور پیش‌فرض در سطح INFO هستند و به 7 روز یا 20 MiB محدود می‌شوند. اطلاعات ورود یا بسته‌های خام تشخیص را در Issueهای عمومی نگذارید؛ آسیب‌پذیری‌ها را از راه [SECURITY.md](SECURITY.md) گزارش کنید.
@@ -232,13 +232,13 @@ VPN/TUN (در Windows، Linux، Android و macOS پس از نصب سرویس پ�
 ### محدودیت‌ها
 
 - Kill Switch درون‌برنامهٔ Android پس از پایان فرایند VPN نمی‌تواند از ترافیک محافظت کند. خرابی نهایی VPN Gate هم اتصال را قطع می‌کند. برای مسدود ماندن برنامه‌ها پس از پایان VPN، هر دو گزینهٔ سیستمی **VPN همیشه روشن** و **اتصالات مسدود‌شده بدون VPN** را روشن کنید. [راه‌اندازی Android](docs/INSTALLATION.md#android-and-android-tv) را ببینید.
-- Usque چند مسیر را برای پهنای باند بیشتر با هم ترکیب نمی‌کند. برخی مقادیر کیفیت، از جمله ازدست‌رفتن بستهٔ HTTP/2 و PMTU، در دسترس نیستند. تشخیص محلی نمی‌تواند نشت ترافیک را تشخیص دهد.
+- Kuaiwang چند مسیر را برای پهنای باند بیشتر با هم ترکیب نمی‌کند. برخی مقادیر کیفیت، از جمله ازدست‌رفتن بستهٔ HTTP/2 و PMTU، در دسترس نیستند. تشخیص محلی نمی‌تواند نشت ترافیک را تشخیص دهد.
 
 ### حریم خصوصی DNS
 
 - **قاعده‌های مستقیم به‌طور پیش‌فرض از DNS شبکهٔ فعلی استفاده می‌کنند.** قاعده‌های اتصال مستقیم بر اساس کشور و دامنهٔ سفارشی به‌طور پیش‌فرض از **DNS شبکهٔ فعلی** استفاده می‌کنند: پرس‌وجوی دامنه‌های منطبق به کارسازهای DNS شبکهٔ فعلی، بیرون از VPN، می‌رود. به‌جای آن می‌توان **DoH** را با نشانی کامل HTTPS یا **DoT** را با نام کارساز و پورت انتخاب کرد. پیش‌نویس‌های جدید با Cloudflare پر می‌شوند؛ تنظیمات سفارشی ذخیره‌شده حفظ می‌شوند. پرس‌وجوها به همان کارساز می‌رسند؛ اگر اتصال برقرار نشود، به DNS متن ساده برنمی‌گردند. [گام‌های پیکربندی و نمونه‌ها](docs/encrypted-direct-dns.md) را ببینید.
 - **سایر پرس‌وجوهای VPN دوردست** از تونل WARP یا خروجی نهایی انتخاب‌شده استفاده می‌کنند. DNS زنجیرهٔ HTTP/SOCKS5 به‌طور پیش‌فرض Cloudflare® DoH را با بررسی TLS از راه همان پروکسی به کار می‌برد؛ DNS سفارشی یا به‌ارث‌رسیدهٔ غیرپیش‌فرض همچنان از TCP استفاده می‌کند. با این دو خروجی، پرس‌وجوی UDP/53 به حل‌کنندهٔ انتخاب‌شدهٔ برنامه، از راه TCP به همان حل‌کننده می‌رود و به DNS شبکهٔ فیزیکی برنمی‌گردد. [انتخاب‌های DNS زنجیره](docs/CHAIN_PROXY.md#http-and-socks5-exits--http-与-socks5-出口) را ببینید.
-- **برنامه‌هایی که DNS رمزنگاری‌شدهٔ خودشان را به کار می‌برند** نام دامنه‌ها را از Usque پنهان می‌کنند، پس مسیریابی مستقیم از قاعده‌های IP استفاده می‌کند.
+- **برنامه‌هایی که DNS رمزنگاری‌شدهٔ خودشان را به کار می‌برند** نام دامنه‌ها را از Kuaiwang پنهان می‌کنند، پس مسیریابی مستقیم از قاعده‌های IP استفاده می‌کند.
 - دانلود قاعده‌ها در حالت قطع اتصال هم Android Lockdown و Kill Switch باقی‌ماندهٔ Windows را رعایت می‌کند.
 
 ### قابلیت‌های آزمایشی و خارج از پشتیبانی
@@ -249,7 +249,7 @@ iOS، توزیع فروشگاهی و CLI عمومی بیرون از محدوده
 
 ### macOS
 
-بسته‌های رسمی macOS (فایل‌های DMG برای Apple Silicon `arm64` و Intel `x86_64` روی macOS 13 و جدیدتر) با گواهی خودامضای پروژه در [GitHub Releases](https://github.com/GeorgeXie2333/usque-app/releases) منتشر می‌شوند (بدون notarization از سوی Apple).
+بسته‌های رسمی macOS (فایل‌های DMG برای Apple Silicon `arm64` و Intel `x86_64` روی macOS 13 و جدیدتر) با گواهی خودامضای پروژه در [GitHub Releases](https://github.com/a331412666/kuaiwang-app/releases) منتشر می‌شوند (بدون notarization از سوی Apple).
 
 - **TUN/VPN سراسری و پروکسی سیستم (از v0.4.0):** برای فعال کردن TUN/VPN سراسری (همراه با حفاظت PF و بازیابی DNS/مسیر) و پروکسی سیستم، سرویس پس‌زمینهٔ macOS را در راه‌اندازی اولیه یا در **تنظیمات** نصب کنید. بدون نصب سرویس پس‌زمینه نیز پروکسی‌های محلی HTTP و SOCKS5 آمادهٔ استفاده‌اند.
 - **تأیید یک‌بارهٔ Keychain:** حساب‌ها و اطلاعات حساس مشترک با یک کلید خزانه در Keychain مهروموم می‌شوند تا پس از به‌روزرسانی برنامه به‌جای هر مورد، تنها یک بار تأیید خواسته شود.
@@ -294,13 +294,13 @@ Zero Trust ابتدا از نشانی‌های ثبت‌شده استفاده م
 
 ## مستندات و توسعه
 
-برای راه‌اندازی و راهنماهای عملی از [Wiki](https://github.com/GeorgeXie2333/usque-app/wiki/Home) شروع کنید. مرجع کامل در [فهرست مستندات](docs/README.md) است؛ بیشتر سندهای فنی به انگلیسی‌اند.
+برای راه‌اندازی و راهنماهای عملی از [Wiki](https://github.com/a331412666/kuaiwang-app/wiki/Home) شروع کنید. مرجع کامل در [فهرست مستندات](docs/README.md) است؛ بیشتر سندهای فنی به انگلیسی‌اند.
 
 | نیاز | سند |
 | --- | --- |
 | نصب، به‌روزرسانی، حذف یا بازیابی | [نصب](docs/INSTALLATION.md) |
 | راه‌اندازی بومی مهمان یا حساب Proton | [راهنمای Proton VPN و محدودیت‌های فعلی](docs/PROTON_VPN.md) |
-| اتصال به Proton VPN از راه WARP | [راهنمای WireGuard over MASQUE](https://github.com/GeorgeXie2333/usque-app/wiki/Proton-VPN-over-MASQUE) |
+| اتصال به Proton VPN از راه WARP | [راهنمای WireGuard over MASQUE](https://github.com/a331412666/kuaiwang-app/wiki/Proton-VPN-over-MASQUE) |
 | بررسی محلی کیفیت | [Network Doctor](docs/network-doctor.md) |
 | ساخت و آزمودن امن تغییرات | [مشارکت](CONTRIBUTING.md) |
 | وضعیت پیاده‌سازی و راستی‌آزمایی | [پیاده‌سازی](docs/IMPLEMENTATION.md) |
@@ -319,15 +319,15 @@ Zero Trust ابتدا از نشانی‌های ثبت‌شده استفاده م
 ## Star History
 
 <p align="center">
-  <a href="https://star-history.com/#GeorgeXie2333/usque-app&Date">
+  <a href="https://star-history.com/#a331412666/kuaiwang-app&Date">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=GeorgeXie2333/usque-app&type=Date&theme=dark">
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=GeorgeXie2333/usque-app&type=Date">
-      <img alt="نمودار Star History" src="https://api.star-history.com/svg?repos=GeorgeXie2333/usque-app&type=Date">
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=a331412666/kuaiwang-app&type=Date&theme=dark">
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=a331412666/kuaiwang-app&type=Date">
+      <img alt="نمودار Star History" src="https://api.star-history.com/svg?repos=a331412666/kuaiwang-app&type=Date">
     </picture>
   </a>
 </p>
 
 ---
 
-<sub>Usque پروژه‌ای مستقل است. به Cloudflare, Inc. وابسته نیست، از آن حمایت مالی نمی‌گیرد و مورد تأیید آن نیست. استفاده از خدمات WARP مصرف‌کننده همچنان تابع شرایط و سیاست حریم خصوصی Cloudflare است. Cloudflare، WARP و Cloudflare One علائم تجاری و/یا علائم تجاری ثبت‌شدهٔ Cloudflare, Inc. در ایالات متحده و سایر حوزه‌های قضایی هستند.</sub>
+<sub>Kuaiwang پروژه‌ای مستقل است. به Cloudflare, Inc. وابسته نیست، از آن حمایت مالی نمی‌گیرد و مورد تأیید آن نیست. استفاده از خدمات WARP مصرف‌کننده همچنان تابع شرایط و سیاست حریم خصوصی Cloudflare است. Cloudflare، WARP و Cloudflare One علائم تجاری و/یا علائم تجاری ثبت‌شدهٔ Cloudflare, Inc. در ایالات متحده و سایر حوزه‌های قضایی هستند.</sub>

@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/core/app_strings.dart';
-import 'package:usque/core/usque_theme.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/screens/chain_proxy_screen.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/widgets/section_navigator.dart';
-import 'package:usque/widgets/unsaved_changes_guard.dart';
+import 'package:kuaiwang/core/app_strings.dart';
+import 'package:kuaiwang/core/kuaiwang_theme.dart';
+import 'package:kuaiwang/models/app_models.dart';
+import 'package:kuaiwang/screens/chain_proxy_screen.dart';
+import 'package:kuaiwang/services/engine_client.dart';
+import 'package:kuaiwang/state/app_controller.dart';
+import 'package:kuaiwang/widgets/section_navigator.dart';
+import 'package:kuaiwang/widgets/unsaved_changes_guard.dart';
 
 import 'scenarios_test.dart' show SceneEngine;
 import 'ui_workflow_test.dart' show pumpWorkflow;
@@ -175,7 +175,7 @@ void main() {
       addTearDown(childSaving.dispose);
       await tester.pumpWidget(
         MaterialApp(
-          theme: UsqueTheme.light(),
+          theme: KuaiwangTheme.light(),
           home: Scaffold(
             body: SectionNavigator(
               key: section,

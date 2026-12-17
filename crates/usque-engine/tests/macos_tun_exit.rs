@@ -23,7 +23,7 @@ use usque_platform::SecretRecord;
 use uuid::Uuid;
 
 const ENGINE: &str = "/Library/PrivilegedHelperTools/com.usque.agent/usque-engine";
-const SERVICE: &str = "io.github.georgexie2333.usque.identity";
+const SERVICE: &str = "com.kuaiwang.identity";
 
 fn control(socket: &Path, payload: Payload) -> v1::ControlResponse {
     let mut stream = UnixStream::connect(socket).unwrap();
@@ -94,7 +94,7 @@ fn preparing_fence() -> serde_json::Value {
         .args([
             "-n",
             "/bin/cat",
-            "/Library/Application Support/Usque/Agent/network.json",
+            "/Library/Application Support/Kuaiwang/Agent/network.json",
         ])
         .output()
         .unwrap();
@@ -897,7 +897,7 @@ fn live_warp_connect_disconnect_and_exit() {
                 method: v1::IdentityProvisioningMethod::Register as i32,
                 terms_accepted: true,
                 locale: "en_US".into(),
-                device_name: format!("Usque CI {}", std::env::consts::ARCH),
+                device_name: format!("Kuaiwang CI {}", std::env::consts::ARCH),
                 ..Default::default()
             }),
             resume_only: false,

@@ -213,7 +213,7 @@ network settings. No replacement installer was packaged or published.
 
 ## PR #147 follow-up (2026-11-05)
 
-This follow-up addresses the [November 4 review](https://github.com/GeorgeXie2333/usque-app/pull/147#pullrequestreview-5765085399).
+This follow-up addresses the [November 4 review](https://github.com/a331412666/kuaiwang-app/pull/147#pullrequestreview-5765085399).
 It does not establish Windows-equivalent system-wide networking. The existing
 development installer predates this source; no replacement installer was built
 or published.
@@ -275,15 +275,15 @@ their original results and package identities.
 
 ## Keychain access
 
-The login Keychain holds one Usque item: a random 256-bit vault key labeled
-"Usque". Every account, the optional local proxy password and the chain-profile
+The login Keychain holds one Kuaiwang item: a random 256-bit vault key labeled
+"Kuaiwang". Every account, the optional local proxy password and the chain-profile
 encryption key are sealed with AES-256-GCM under that key in
-`~/Library/Application Support/Usque/secure-vault-v1.sealed` (mode 0600,
+`~/Library/Application Support/Kuaiwang/secure-vault-v1.sealed` (mode 0600,
 atomic replacement, no plaintext names or values). The Engine keeps the key
 and recently unlocked records in bounded, zeroizing memory until it exits.
 
 macOS identifies the Keychain user of ad-hoc and project self-signed code by
-the code hash of each build, so every Usque update needs a new approval. One
+the code hash of each build, so every Kuaiwang update needs a new approval. One
 item means one dialog per update, regardless of the number of accounts. A new
 user's setup shows no Keychain dialog. The service's pinned Engine is a
 byte-identical copy of the bundled Engine and shares its approval. The vault
@@ -426,7 +426,7 @@ the unsigned release launcher continues to refuse real credential handoffs.
 
 The earlier [candidate validation record](MACOS_DESKTOP_VALIDATION.json) binds
 its build, artifacts and incomplete device results separately. That candidate's
-review is preserved in [PR #3](https://github.com/JustinL330/usque-app/pull/3),
+review is preserved in [PR #3](https://github.com/JustinL330/kuaiwang-app/pull/3),
 targeting `dev`; subsequent work continues directly on `dev`.
 - The earlier [network prototype record](MACOS_NETWORK_VALIDATION.json) preserves
   the first milestone's distinct code candidates and results.

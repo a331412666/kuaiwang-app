@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/core/app_strings.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/models/encrypted_dns_endpoint.dart';
-import 'package:usque/services/control_codec.dart';
-import 'package:usque/widgets/direct_dns_editor.dart';
-import 'package:usque/widgets/warp_dns_editor.dart';
+import 'package:kuaiwang/core/app_strings.dart';
+import 'package:kuaiwang/models/app_models.dart';
+import 'package:kuaiwang/models/encrypted_dns_endpoint.dart';
+import 'package:kuaiwang/services/control_codec.dart';
+import 'package:kuaiwang/widgets/direct_dns_editor.dart';
+import 'package:kuaiwang/widgets/warp_dns_editor.dart';
 
 import 'audit_forms_test.dart' show decode;
 
@@ -146,7 +146,7 @@ void main() {
           expect(current['port'], 9443);
           expect(current['doh_path'], '/new%2Fpath');
           expect(current['bootstrap_ips'], legacy['bootstrap_ips']);
-          final profile = UsqueProfile.defaultProfile();
+          final profile = KuaiwangProfile.defaultProfile();
           final updated = warp
               ? profile.copyWith(warpDns: WarpDnsSettings.fromMap(current))
               : profile.copyWith(directDns: DirectDnsSettings.fromMap(current));

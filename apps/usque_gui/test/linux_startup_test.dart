@@ -5,12 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
-import 'package:usque/app.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/screens/profiles_screen.dart';
-import 'package:usque/screens/shell_screen.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/state/app_controller.dart';
+import 'package:kuaiwang/app.dart';
+import 'package:kuaiwang/models/app_models.dart';
+import 'package:kuaiwang/screens/profiles_screen.dart';
+import 'package:kuaiwang/screens/shell_screen.dart';
+import 'package:kuaiwang/services/engine_client.dart';
+import 'package:kuaiwang/state/app_controller.dart';
 
 import 'app_test.dart' show FakeEngineClient;
 
@@ -23,7 +23,7 @@ class _LockedStartupEngine extends FakeEngineClient
   _LockedStartupEngine() {
     legacyProfilesImported = true;
     storedProfiles = [
-      UsqueProfile.defaultProfile().copyWith(
+      KuaiwangProfile.defaultProfile().copyWith(
         id: 'saved-account',
         name: 'Saved account',
         autoConnect: true,
@@ -43,7 +43,7 @@ class _LockedStartupEngine extends FakeEngineClient
 
   @override
   Future<ProfileCatalog> importLegacyProfiles(
-    List<UsqueProfile> profiles,
+    List<KuaiwangProfile> profiles,
     String activeProfileId,
   ) async {
     imports++;
@@ -75,7 +75,7 @@ class _RetryingStartupEngine extends _LockedStartupEngine {
 
   @override
   Future<ProfileCatalog> importLegacyProfiles(
-    List<UsqueProfile> profiles,
+    List<KuaiwangProfile> profiles,
     String activeProfileId,
   ) async {
     if (++attempts == 1) {
@@ -119,7 +119,7 @@ void main() {
     final preferences = _RetryablePreferences();
     SharedPreferencesStorePlatform.instance = preferences;
     final engine = _LockedStartupEngine();
-    await tester.pumpWidget(UsqueBootstrap(engine: engine));
+    await tester.pumpWidget(KuaiwangBootstrap(engine: engine));
     for (var i = 0; i < 8; i++) {
       await tester.pump(const Duration(milliseconds: 16));
     }
@@ -144,7 +144,7 @@ void main() {
     tester,
   ) async {
     final engine = _LockedStartupEngine();
-    await tester.pumpWidget(UsqueBootstrap(engine: engine));
+    await tester.pumpWidget(KuaiwangBootstrap(engine: engine));
     // Deliberately never resolve the vault during these frames.
     for (var i = 0; i < 8; i++) {
       await tester.pump(const Duration(milliseconds: 16));

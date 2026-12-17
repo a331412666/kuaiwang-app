@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
-Name=Usque
+Name=快网
 Comment=Desktop client compatible with Cloudflare WARP
 Exec=usque %u
-Icon=io.github.georgexie2333.usque
+Icon=com.kuaiwang
 Terminal=false
 Categories=Network;
 MimeType=x-scheme-handler/com.cloudflare.warp;

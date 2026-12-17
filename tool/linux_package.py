@@ -25,7 +25,7 @@ SERVICE_FILES = (
     "usr/lib/usque/usque-engine",
     "usr/lib/usque/usque-update",
     "usr/lib/systemd/system/usque-agent.service",
-    "usr/share/polkit-1/actions/io.github.georgexie2333.usque.policy",
+    "usr/share/polkit-1/actions/com.kuaiwang.policy",
 )
 VERSION = re.compile(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-beta\.([1-9][0-9]*))?")
 GTK_SCHEMAS = tuple(
@@ -532,7 +532,7 @@ def build_deb(root: Path, output: Path, version: str, architecture: str) -> None
         f"""Package: usque
 Version: {distribution_version(version)}
 Architecture: {architecture}
-Maintainer: Usque contributors <65408965+GeorgeXie2333@users.noreply.github.com>
+Maintainer: Usque contributors <65408965+a331412666@users.noreply.github.com>
 Section: net
 Priority: optional
 Depends: libc6 (>= 2.35), libstdc++6 (>= 12), libgtk-3-0, libsecret-1-0, libgl1, libgles2, systemd, policykit-1 | polkitd, policykit-1 | pkexec, nftables, iproute2, python3, desktop-file-utils
@@ -613,7 +613,7 @@ Version: {distribution_version(version)}
 Release: 1
 Summary: Desktop client compatible with Cloudflare WARP
 License: MIT
-URL: https://github.com/GeorgeXie2333/usque-app
+URL: https://github.com/a331412666/kuaiwang-app
 BuildArch: {rpm_arch}
 Requires: gtk3, libsecret, mesa-libGL, systemd, polkit, nftables, iproute, python3, desktop-file-utils
 %description
@@ -683,16 +683,16 @@ def build(args: argparse.Namespace) -> None:
         )
         for source, target in (
             ("usque-agent.service", SERVICE_FILES[3]),
-            ("io.github.georgexie2333.usque.policy", SERVICE_FILES[4]),
+            ("com.kuaiwang.policy", SERVICE_FILES[4]),
             (
-                "io.github.georgexie2333.usque.desktop",
-                "usr/share/applications/io.github.georgexie2333.usque.desktop",
+                "com.kuaiwang.desktop",
+                "usr/share/applications/com.kuaiwang.desktop",
             ),
         ):
             install_file(ROOT / "packaging/linux" / source, root / target)
         install_file(
-            ROOT / "apps/usque_gui/assets/branding/usque-ui-icon.png",
-            root / "usr/share/icons/hicolor/256x256/apps/io.github.georgexie2333.usque.png",
+            ROOT / "apps/usque_gui/assets/branding/kuaiwang-ui-icon.png",
+            root / "usr/share/icons/hicolor/256x256/apps/com.kuaiwang.png",
         )
         install_file(ROOT / "LICENSE.md", root / "usr/share/doc/usque/copyright")
         write(root / "usr/bin/usque", '#!/bin/sh\nexec /usr/lib/usque/usque "$@"\n', 0o755)
@@ -715,12 +715,12 @@ def build(args: argparse.Namespace) -> None:
         bundle_distribution_licenses(appdir, copied)
         install_file(ROOT / "packaging/linux/AppRun", appdir / "AppRun", 0o755)
         install_file(
-            ROOT / "packaging/linux/io.github.georgexie2333.usque.desktop",
-            appdir / "io.github.georgexie2333.usque.desktop",
+            ROOT / "packaging/linux/com.kuaiwang.desktop",
+            appdir / "com.kuaiwang.desktop",
         )
         install_file(
-            ROOT / "apps/usque_gui/assets/branding/usque-ui-icon.png",
-            appdir / "io.github.georgexie2333.usque.png",
+            ROOT / "apps/usque_gui/assets/branding/kuaiwang-ui-icon.png",
+            appdir / "com.kuaiwang.png",
         )
         appimagetool = download_dependency("appimagetool", args.architecture, dependencies)
         runtime = download_dependency("runtime", args.architecture, dependencies)

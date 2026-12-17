@@ -21,7 +21,7 @@ fn main() {
         }
     }
     generated.push_str(
-        "_ if locale != \"en-US\" => setup_text(\"en-US\", key),\n_ => \"Usque\",\n}\n}\n",
+        "_ if locale != \"en-US\" => setup_text(\"en-US\", key),\n_ => \"Kuaiwang\",\n}\n}\n",
     );
     fs::write(
         PathBuf::from(env::var_os("OUT_DIR").expect("output directory")).join("setup_strings.rs"),
@@ -32,8 +32,8 @@ fn main() {
         return;
     }
     winresource::WindowsResource::new()
-        .set("ProductName", "Usque")
-        .set("FileDescription", "Usque uninstall")
+        .set("ProductName", "Kuaiwang")
+        .set("FileDescription", "Kuaiwang uninstall")
         .set("OriginalFilename", "usque-uninstall.exe")
         .set_manifest_file("usque-uninstall.manifest")
         .set_icon("../../apps/usque_gui/windows/runner/resources/app_icon.ico")

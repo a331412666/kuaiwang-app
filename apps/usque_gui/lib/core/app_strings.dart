@@ -44,8 +44,8 @@ class AppStrings {
 
   /// Localizes only the original default account's unchanged display name.
   /// Stored names and user-created accounts are kept verbatim.
-  String accountName(UsqueProfile account) =>
-      account.id == UsqueProfile.defaultProfileId && account.name == 'Default'
+  String accountName(KuaiwangProfile account) =>
+      account.id == KuaiwangProfile.defaultProfileId && account.name == 'Default'
       ? get('account_default_name')
       : account.name;
 

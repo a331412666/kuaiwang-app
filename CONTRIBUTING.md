@@ -1,8 +1,8 @@
-# Contributing to Usque
+# Contributing to Kuaiwang
 
-[![PR Check](https://github.com/GeorgeXie2333/usque-app/actions/workflows/pr-check.yml/badge.svg)](https://github.com/GeorgeXie2333/usque-app/actions/workflows/pr-check.yml)
-[![CI](https://github.com/GeorgeXie2333/usque-app/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/GeorgeXie2333/usque-app/actions/workflows/ci.yml)
-[![Build](https://github.com/GeorgeXie2333/usque-app/actions/workflows/build.yml/badge.svg)](https://github.com/GeorgeXie2333/usque-app/actions/workflows/build.yml)
+[![PR Check](https://github.com/a331412666/kuaiwang-app/actions/workflows/pr-check.yml/badge.svg)](https://github.com/a331412666/kuaiwang-app/actions/workflows/pr-check.yml)
+[![CI](https://github.com/a331412666/kuaiwang-app/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/a331412666/kuaiwang-app/actions/workflows/ci.yml)
+[![Build](https://github.com/a331412666/kuaiwang-app/actions/workflows/build.yml/badge.svg)](https://github.com/a331412666/kuaiwang-app/actions/workflows/build.yml)
 
 Thanks for helping. This project changes DNS, routes, credentials, and leak prevention, so keep diffs small, say what the security impact is, and test the paths you touch.
 

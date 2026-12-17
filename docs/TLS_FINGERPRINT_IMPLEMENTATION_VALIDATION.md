@@ -1,7 +1,7 @@
 # TLS fingerprint implementation validation
 
 Date: 2026-10-14. Scope: the production implementation of
-[issue #110](https://github.com/GeorgeXie2333/usque-app/issues/110) on local `dev`.
+[issue #110](https://github.com/a331412666/kuaiwang-app/issues/110) on local `dev`.
 The [user guide](TLS_FINGERPRINT.md) describes the controls and their limits.
 
 The initial implementation results below precede the review fixes. The
@@ -151,7 +151,7 @@ run only this named ignored test. Do not run the whole ignored suite.
 
 ```powershell
 $env:USQUE_LIVE_CHROME_PROBE = '1'
-$env:USQUE_LIVE_CONFIG = '<authorized local Usque config.json path>'
+$env:USQUE_LIVE_CONFIG = '<authorized local Kuaiwang config.json path>'
 $env:USQUE_LIVE_ENDPOINT = '162.159.199.2:443'
 & .\target\debug\deps\usque_transport-bcbfd1bead1fc724.exe 'chrome_fingerprint_tests::live::cloudflare_accepts_chrome_h2_and_h3_without_tun' --exact --ignored --nocapture --test-threads=1
 ```
@@ -274,7 +274,7 @@ applies to x86/x86_64 and disables AES-NI only, not the machine's actual hardwar
 
 ```powershell
 $probeExecutable = (Resolve-Path '.\target\debug\deps\usque_transport-bcbfd1bead1fc724.exe').Path
-$probeConfig = '<authorized local Usque config.json path>'
+$probeConfig = '<authorized local Kuaiwang config.json path>'
 foreach ($maskAes in @($false, $true)) {
     $start = [System.Diagnostics.ProcessStartInfo]::new($probeExecutable)
     $start.UseShellExecute = $false

@@ -81,7 +81,7 @@ existing config and ingress:
 
 ```powershell
 $env:USQUE_LIVE_L4_CHROME_PROBE = '1'
-$env:USQUE_LIVE_CONFIG = '<authorized local Usque config.json path>'
+$env:USQUE_LIVE_CONFIG = '<authorized local Kuaiwang config.json path>'
 $env:USQUE_LIVE_ENDPOINT = '162.159.199.2:443'
 # For the masked process only:
 # $env:OPENSSL_ia32cap = '~0x200000000000000'

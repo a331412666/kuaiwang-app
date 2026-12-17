@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "io.github.georgexie2333" "\0"
-            VALUE "FileDescription", "Usque" "\0"
+            VALUE "CompanyName", "a331412666" "\0"
+            VALUE "FileDescription", "快网" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "usque" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 io.github.georgexie2333. All rights reserved." "\0"
+            VALUE "LegalCopyright", "Copyright (c) 2026 a331412666" "\0"
             VALUE "OriginalFilename", "usque.exe" "\0"
-            VALUE "ProductName", "Usque" "\0"
+            VALUE "ProductName", "快网" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

@@ -22,9 +22,9 @@ const KEYS: [&str; 8] = [
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, thiserror::Error)]
 pub enum Error {
-    #[error("copy Usque to Applications and open that copy before enabling system integration")]
+    #[error("copy Kuaiwang to Applications and open that copy before enabling system integration")]
     InstallRequired,
-    #[error("install or repair the macOS background service, then reopen Usque")]
+    #[error("install or repair the macOS background service, then reopen Kuaiwang")]
     AgentRequired,
     #[error("macOS system proxy authorization was cancelled; retry to request permission again")]
     PermissionCancelled,

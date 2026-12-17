@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/models/scenarios.dart';
-import 'package:usque/screens/chain_proxy_screen.dart';
-import 'package:usque/screens/profiles_screen.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/state/scenario_gate_leases.dart';
-import 'package:usque/widgets/direct_dns_editor.dart';
-import 'package:usque/widgets/routing_rules_editor.dart';
-import 'package:usque/widgets/warp_dns_editor.dart';
+import 'package:kuaiwang/models/app_models.dart';
+import 'package:kuaiwang/models/scenarios.dart';
+import 'package:kuaiwang/screens/chain_proxy_screen.dart';
+import 'package:kuaiwang/screens/profiles_screen.dart';
+import 'package:kuaiwang/services/engine_client.dart';
+import 'package:kuaiwang/state/app_controller.dart';
+import 'package:kuaiwang/state/scenario_gate_leases.dart';
+import 'package:kuaiwang/widgets/direct_dns_editor.dart';
+import 'package:kuaiwang/widgets/routing_rules_editor.dart';
+import 'package:kuaiwang/widgets/warp_dns_editor.dart';
 
 import 'scenario_endpoints_test.dart' show enter, tapText;
 import 'scenarios_test.dart' show SceneEngine;
@@ -106,7 +106,7 @@ class _ManagementEngine extends SceneEngine
   Future<NetworkSettingsState> saveNetworkSettings(
     String operation,
     String account,
-    UsqueProfile profile,
+    KuaiwangProfile profile,
     List<String> fields,
   ) {
     networkWrites++;
@@ -286,9 +286,9 @@ void main() {
     },
   );
   test('scene projection leaves current device settings intact', () {
-    final scene = ScenarioSettings.fromProfile(UsqueProfile.defaultProfile());
+    final scene = ScenarioSettings.fromProfile(KuaiwangProfile.defaultProfile());
     expect(scene.toMap().keys.toSet(), ScenarioSettings.managedFields);
-    final current = UsqueProfile.defaultProfile().copyWith(
+    final current = KuaiwangProfile.defaultProfile().copyWith(
       frontends: const FrontendSettings(
         tunnel: false,
         socks5: true,

@@ -16,8 +16,8 @@ macOS Proton guest registration and its embedded browser remain removed.
 
 ## Earlier published development preview
 
-The earlier [contributor fork dev pre-release](https://github.com/JustinL330/usque-app/releases/tag/macos-dev-v0.3.3-compact-12636756)
-(hosted on contributor fork `JustinL330/usque-app`, not the official `GeorgeXie2333/usque-app` repository)
+The earlier [contributor fork dev pre-release](https://github.com/JustinL330/kuaiwang-app/releases/tag/macos-dev-v0.3.3-compact-12636756)
+(hosted on contributor fork `JustinL330/kuaiwang-app`, not the official `a331412666/kuaiwang-app` repository)
 provides historical macOS 13+ disk images, SHA-256 files, development manifests and SPDX file
 inventories. Its pinned release tag `macos-dev-v0.3.3-compact-12636756` points to dev commit
 `12636756a527267e029f34173c9e3e035ddaacfc`; the reused GUI, Engine and CEF source candidate is
@@ -26,8 +26,8 @@ changes do not change those binaries.
 
 | Architecture | Development DMG | SHA-256 |
 | --- | --- | --- |
-| Apple Silicon | [arm64](https://github.com/JustinL330/usque-app/releases/download/macos-dev-v0.3.3-compact-12636756/usque-v0.3.3-macos-arm64.dmg) | `7ed984597567d538431320879503269ff7d763633aefc50950fe0d02ae692f86` |
-| Intel | [x86_64](https://github.com/JustinL330/usque-app/releases/download/macos-dev-v0.3.3-compact-12636756/usque-v0.3.3-macos-x86_64.dmg) | `65abfe884a47727a956b9fab64087764d317f27ed89e64e842210cffe1e612ac` |
+| Apple Silicon | [arm64](https://github.com/JustinL330/kuaiwang-app/releases/download/macos-dev-v0.3.3-compact-12636756/usque-v0.3.3-macos-arm64.dmg) | `7ed984597567d538431320879503269ff7d763633aefc50950fe0d02ae692f86` |
+| Intel | [x86_64](https://github.com/JustinL330/kuaiwang-app/releases/download/macos-dev-v0.3.3-compact-12636756/usque-v0.3.3-macos-x86_64.dmg) | `65abfe884a47727a956b9fab64087764d317f27ed89e64e842210cffe1e612ac` |
 
 These packages predate removal of macOS Proton guest registration and the embedded
 browser. They still contain CEF and do not represent the current source. No new
@@ -56,8 +56,8 @@ python3 tool/macos_package.py build --arch x86_64
 For a local TUN test package, add `--test-tun` to each build command. This
 compiles matching Engine and Agent binaries and writes a `*-tun-test.dmg` to
 `build/macos-tun-test/<architecture>/`. After copying the app to Applications,
-install the background service on the setup permissions page or later in Settings. Usque reopens automatically after
-the first installation. After updating an existing service, reopen Usque manually. TUN
+install the background service on the setup permissions page or later in Settings. Kuaiwang reopens automatically after
+the first installation. After updating an existing service, reopen Kuaiwang manually. TUN
 becomes available when the Agent passes preflight and has no pending recovery.
 
 Each invocation explicitly selects Flutter/Xcode and Rust architectures, sets
@@ -71,7 +71,7 @@ hardware. Builds serialize access to Flutter's shared build directory.
 
 The output directory is `build/macos-development/<architecture>/`:
 
-- `Usque.app`
+- `Kuaiwang.app`
 - `usque-v<version>-macos-arm64.dmg` or
   `usque-v<version>-macos-x86_64.dmg`
 - A SHA-256 file, development manifest, and SPDX 2.3 file inventory.
@@ -96,13 +96,13 @@ release SBOM process.
 ```sh
 python3 tool/macos_package.py package \
   --arch arm64 --version 0.4.0 --build-number 33 \
-  --app apps/usque_gui/build/macos/Build/Products/Release/Usque.app \
+  --app apps/usque_gui/build/macos/Build/Products/Release/Kuaiwang.app \
   --engine target/aarch64-apple-darwin/release/usque-engine \
   --agent target/aarch64-apple-darwin/release/usque-agent \
   --agent-maintenance build/macos-agent/arm64/usque-agent-maintenance
 
 python3 tool/macos_package.py inspect \
-  --arch arm64 --app build/macos-development/arm64/Usque.app
+  --arch arm64 --app build/macos-development/arm64/Kuaiwang.app
 ```
 
 Assembly copies only generated bundles. It does not change installed

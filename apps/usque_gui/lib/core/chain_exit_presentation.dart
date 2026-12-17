@@ -46,7 +46,7 @@ class ChainExitPresentation {
   });
 
   factory ChainExitPresentation.of({
-    required UsqueProfile profile,
+    required KuaiwangProfile profile,
     required EngineSnapshot snapshot,
     ChainSelection? saved,
   }) {
@@ -98,7 +98,7 @@ class ChainExitPresentation {
 
   /// Identifies the stored choice for a one-time lookup, or null when the
   /// chain proxy has nothing saved for its configured source.
-  static String? savedSelectionKey(UsqueProfile profile) {
+  static String? savedSelectionKey(KuaiwangProfile profile) {
     final source = profile.chainSource;
     if (source == ChainSource.vpnGate) {
       final gate = profile.vpnGate;

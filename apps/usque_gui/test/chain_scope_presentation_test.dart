@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/core/app_strings.dart';
-import 'package:usque/core/chain_scope_presentation.dart';
-import 'package:usque/core/chain_strings.dart';
-import 'package:usque/core/l10n/chain.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/models/network_settings.dart';
-import 'package:usque/screens/home_screen.dart';
-import 'package:usque/services/engine_client.dart'
+import 'package:kuaiwang/core/app_strings.dart';
+import 'package:kuaiwang/core/chain_scope_presentation.dart';
+import 'package:kuaiwang/core/chain_strings.dart';
+import 'package:kuaiwang/core/l10n/chain.dart';
+import 'package:kuaiwang/models/app_models.dart';
+import 'package:kuaiwang/models/network_settings.dart';
+import 'package:kuaiwang/screens/home_screen.dart';
+import 'package:kuaiwang/services/engine_client.dart'
     show MethodChannelEngineClient;
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/widgets/chain_current_connection.dart';
-import 'package:usque/widgets/home_desktop_controls.dart';
+import 'package:kuaiwang/state/app_controller.dart';
+import 'package:kuaiwang/widgets/chain_current_connection.dart';
+import 'package:kuaiwang/widgets/home_desktop_controls.dart';
 
 import 'app_test.dart' show FakeEngineClient;
 import 'ui_workflow_test.dart' show workflowHost;
@@ -28,10 +28,10 @@ ChainProfileSummary _summary(ChainSource source) => ChainProfileSummary(
   port: 1080,
 );
 
-UsqueProfile _profile({
+KuaiwangProfile _profile({
   bool tunnel = true,
   ChainSource source = ChainSource.socks5Proxy,
-}) => UsqueProfile.defaultProfile().copyWith(
+}) => KuaiwangProfile.defaultProfile().copyWith(
   chainExit: ChainExitSettings(enabled: true, source: source),
   frontends: FrontendSettings(tunnel: tunnel, socks5: true, http: true),
 );
@@ -369,7 +369,7 @@ void main() {
   test(
     'Android stopped-native method replies retain only explicit terminal VPN evidence',
     () async {
-      const channel = MethodChannel('io.github.georgexie2333.usque/engine');
+      const channel = MethodChannel('com.kuaiwang/engine');
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       addTearDown(() => messenger.setMockMethodCallHandler(channel, null));

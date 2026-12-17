@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/branding/usque-readme-banner-dark.png">
-    <img src="assets/branding/usque-readme-banner.png" alt="Usque — неофициальный клиент, совместимый с сервисами Cloudflare® WARP®" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/branding/kuaiwang-readme-banner-dark.png">
+    <img src="assets/branding/kuaiwang-readme-banner.png" alt="Kuaiwang — неофициальный клиент, совместимый с сервисами Cloudflare® WARP®" width="100%">
   </picture>
 </p>
 
@@ -29,17 +29,17 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/GeorgeXie2333/usque-app/releases/latest"><img alt="Скачать последний выпуск" src="https://img.shields.io/github/v/release/GeorgeXie2333/usque-app?style=for-the-badge&label=Download&color=C2500C"></a>
+  <a href="https://github.com/a331412666/kuaiwang-app/releases/latest"><img alt="Скачать последний выпуск" src="https://img.shields.io/github/v/release/a331412666/kuaiwang-app?style=for-the-badge&label=Download&color=C2500C"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/GeorgeXie2333/usque-app/releases"><img alt="Всего загрузок" src="https://img.shields.io/github/downloads/GeorgeXie2333/usque-app/total?color=C2500C"></a>
+  <a href="https://github.com/a331412666/kuaiwang-app/releases"><img alt="Всего загрузок" src="https://img.shields.io/github/downloads/a331412666/kuaiwang-app/total?color=C2500C"></a>
   <img alt="Платформы: Windows, macOS, Linux, Android" src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android-555555">
   <a href="LICENSE.md"><img alt="Лицензия MIT" src="https://img.shields.io/badge/license-MIT-C2500C.svg"></a>
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/203867?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-203867" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/203867" alt="GeorgeXie2333%2Fusque-app | Trendshift" width="250" height="55"/></a>
+  <a href="https://trendshift.io/repositories/203867?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-203867" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/203867" alt="a331412666%2Fkuaiwang-app | Trendshift" width="250" height="55"/></a>
 </p>
 
 <p align="center">
@@ -51,15 +51,15 @@
     <td align="center" valign="top">
       <p><strong>Windows</strong></p>
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-windows-home-dark.png">
-        <img src="assets/screenshots/usque-windows-home.png" alt="Главная Usque в Windows" width="720">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/kuaiwang-windows-home-dark.png">
+        <img src="assets/screenshots/kuaiwang-windows-home.png" alt="Главная Kuaiwang в Windows" width="720">
       </picture>
     </td>
     <td align="center" valign="top">
       <p><strong>Android</strong></p>
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-android-connect-dark.gif">
-        <img src="assets/screenshots/usque-android-connect.gif" alt="Подключение Usque на Android" width="280">
+        <img src="assets/screenshots/usque-android-connect.gif" alt="Подключение Kuaiwang на Android" width="280">
       </picture>
     </td>
   </tr>
@@ -86,32 +86,32 @@
   <tr>
     <td align="center" valign="top" width="25%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-gallery-scenes-dark.png">
-        <img src="assets/screenshots/usque-gallery-scenes.png" alt="Сценарии в разделе «Профили»" width="200">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/kuaiwang-gallery-scenes-dark.png">
+        <img src="assets/screenshots/kuaiwang-gallery-scenes.png" alt="Сценарии в разделе «Профили»" width="200">
       </picture>
       <br><strong>Сценарии</strong>
       <br><sub>Переключение сохранённых настроек</sub>
     </td>
     <td align="center" valign="top" width="25%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-gallery-chain-dark.png">
-        <img src="assets/screenshots/usque-gallery-chain.png" alt="Цепной прокси с выходом WireGuard" width="200">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/kuaiwang-gallery-chain-dark.png">
+        <img src="assets/screenshots/kuaiwang-gallery-chain.png" alt="Цепной прокси с выходом WireGuard" width="200">
       </picture>
       <br><strong>Цепной прокси</strong>
       <br><sub>Выходы OpenVPN, WireGuard и прокси</sub>
     </td>
     <td align="center" valign="top" width="25%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-gallery-routing-dark.png">
-        <img src="assets/screenshots/usque-gallery-routing.png" alt="Настройки обхода с правилами маршрутизации" width="200">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/kuaiwang-gallery-routing-dark.png">
+        <img src="assets/screenshots/kuaiwang-gallery-routing.png" alt="Настройки обхода с правилами маршрутизации" width="200">
       </picture>
       <br><strong>Настройки обхода</strong>
       <br><sub>Напрямую, блок или прокси по правилам</sub>
     </td>
     <td align="center" valign="top" width="25%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-gallery-quality-dark.png">
-        <img src="assets/screenshots/usque-gallery-quality.png" alt="Страница «Качество сети»" width="200">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/kuaiwang-gallery-quality-dark.png">
+        <img src="assets/screenshots/kuaiwang-gallery-quality.png" alt="Страница «Качество сети»" width="200">
       </picture>
       <br><strong>Качество сети</strong>
       <br><sub>Задержка, потери и скорость</sub>
@@ -121,12 +121,12 @@
 
 ## Как это работает
 
-Приложения обращаются к Usque через включённые вами VPN или прокси. Usque передаёт их трафик в WARP по MASQUE, откуда он выходит напрямую или через необязательный цепной выход. Явные правила прямого доступа направляют подходящий трафик через текущую сеть.
+Приложения обращаются к Kuaiwang через включённые вами VPN или прокси. Kuaiwang передаёт их трафик в WARP по MASQUE, откуда он выходит напрямую или через необязательный цепной выход. Явные правила прямого доступа направляют подходящий трафик через текущую сеть.
 
 ```mermaid
 flowchart LR
   apps["Приложения и системный трафик"]
-  usque(["Usque"])
+  usque(["Kuaiwang"])
   warp["WARP"]
   chain["Цепной выход (по желанию)<br/>OpenVPN · WireGuard<br/>Proton VPN · VPN Gate<br/>HTTP · SOCKS5"]
   local["Текущая сеть"]
@@ -156,7 +156,7 @@ flowchart LR
 Windows x64 требует процессор с поддержкой **x86-64-v2**; для ARM64 Windows используйте нативный пакет ARM64. Если ABI Android неизвестен, возьмите универсальный APK большего размера со всеми тремя ABI. Каждый выпуск также содержит два Windows MSI только для обновления из приложения; для ручной установки Windows используйте EXE.
 
 > [!IMPORTANT]
-> **Скачивайте официальные пакеты только из [GitHub Releases](https://github.com/GeorgeXie2333/usque-app/releases).** Артефакты Pull Request, локальные сборки и двоичные файлы без тега не являются официальными.
+> **Скачивайте официальные пакеты только из [GitHub Releases](https://github.com/a331412666/kuaiwang-app/releases).** Артефакты Pull Request, локальные сборки и двоичные файлы без тега не являются официальными.
 >
 > **Проверяйте перед установкой.** Сравните SHA-256 пакета с `SHA256SUMS` и дайджестом файла на GitHub, затем проверьте отпечаток подписанта из примечаний к выпуску. В Linux также проверьте подпись манифеста Ed25519. Если любое значение не совпадает, остановитесь.
 >
@@ -169,8 +169,8 @@ Windows x64 требует процессор с поддержкой **x86-64-v
 
 ## Быстрый старт
 
-1. Установите [проверенный официальный пакет](docs/INSTALLATION.md#verify-before-installing) и откройте Usque.
-2. Пройдите шаги разрешений и условий при первом запуске, затем зарегистрируйте потребительский аккаунт WARP®, при желании с лицензионным ключом WARP, или импортируйте `config.json`, созданный usque либо другим приложением Usque. После прерывания сначала проверьте сохранённый результат, прежде чем регистрироваться или импортировать снова.
+1. Установите [проверенный официальный пакет](docs/INSTALLATION.md#verify-before-installing) и откройте Kuaiwang.
+2. Пройдите шаги разрешений и условий при первом запуске, затем зарегистрируйте потребительский аккаунт WARP®, при желании с лицензионным ключом WARP, или импортируйте `config.json`, созданный usque либо другим приложением Kuaiwang. После прерывания сначала проверьте сохранённый результат, прежде чем регистрироваться или импортировать снова.
 3. Откройте **Прокси**. При необходимости включите **Виртуальный сетевой адаптер** (или **VPN** в Android; в macOS сначала установите фоновую службу при настройке или в **Настройках**) в разделе **Трафик устройства**, а **Прокси SOCKS5** или **Прокси HTTP** — переключателем в начале его раздела, затем подключитесь со страницы **Главная**.
 
 При настройке Android запрашивает только необязательные уведомления. Разрешение VPN запрашивается при подключении с выходом VPN и может отключить другой VPN; для подключения только через локальный прокси оно не требуется. Эти переключатели действуют сразу; изменения адресов и портов прослушивания требуют **Применить изменения**.
@@ -180,7 +180,7 @@ Windows x64 требует процессор с поддержкой **x86-64-v
 | VPN/TUN | Направлять системный трафик через туннель в Windows, macOS (с фоновой службой), Linux и Android, с вашими правилами обхода и правилами Android по приложениям. |
 | SOCKS5 | Дать совместимым приложениям локальный прокси TCP/UDP; по умолчанию используется удалённый DNS. |
 | HTTP-прокси | Дать совместимым приложениям локальный HTTP-прокси, в том числе HTTPS через CONNECT. |
-| Системный прокси (Windows/Linux; macOS с фоновой службой) | Направить параметры прокси Windows, GNOME/KDE/Cinnamon/DDE или macOS (при установленной фоновой службе) на HTTP-прокси Usque; HTTP-прокси должен быть включён. |
+| Системный прокси (Windows/Linux; macOS с фоновой службой) | Направить параметры прокси Windows, GNOME/KDE/Cinnamon/DDE или macOS (при установленной фоновой службе) на HTTP-прокси Kuaiwang; HTTP-прокси должен быть включён. |
 
 VPN/TUN (в Windows, Linux, Android и macOS после установки фоновой службы), SOCKS5 и HTTP включены по умолчанию, а системный прокси выключен. Включённые выходы используют одно общее подключение WARP и могут работать одновременно. Если отключить все эти варианты, подключение WARP сохраняется, но трафик приложений через него не идёт. Каждый аккаунт хранит свои учётные данные; одновременно подключён только один аккаунт. Сетевые настройки общие для всех аккаунтов.
 
@@ -208,7 +208,7 @@ VPN/TUN (в Windows, Linux, Android и macOS после установки фо�
 - VPN с полным туннелем, DNS внутри туннеля, Kill Switch, доступ к локальной сети и [правила DIRECT/REJECT/PROXY с Ads](docs/ROUTING.md). Домены и CIDR поддерживают более точные исключения; конфликты проверяются перед сохранением.
 - При стабильном соединении изменения пользовательских правил применяются к новым потокам без переподключения. Существующие TCP/CONNECT-соединения и активные UDP-цели сохраняют свой путь. Проверяйте результат применения: изменения могут ожидать применения или завершиться ошибкой.
 - При включении и применении блокировки рекламы правила подготавливаются автоматически и проверяются каждые семь дней при работающем приложении. Новые запросы используют их без переподключения; **Сведения о правилах** содержат состояние, источник и ручное обновление.
-- Необязательная прямая маршрутизация по странам. Данные GeoIP выбранных стран и глобальный каталог GeoSite скачиваются отдельно. Если имя домена видно, Usque применяет правила доменов, иначе правила IP; неизвестные назначения остаются в туннеле.
+- Необязательная прямая маршрутизация по странам. Данные GeoIP выбранных стран и глобальный каталог GeoSite скачиваются отдельно. Если имя домена видно, Kuaiwang применяет правила доменов, иначе правила IP; неизвестные назначения остаются в туннеле.
 - Пользовательский [DNS выхода WARP](docs/WARP_DNS.md): откройте **Настройки → Дополнительные сетевые настройки → DNS WARP**, выберите обычный DNS, DoH или DoT и нажмите **Применить изменения**. Изменение DNS переподключает активную сессию; конечный выход цепочки сохраняет собственную политику DNS.
 
 ### Диагностика
@@ -219,12 +219,12 @@ VPN/TUN (в Windows, Linux, Android и macOS после установки фо�
 
 - **Настольные ОС (Windows, Linux, macOS):** в Windows доступны значок в области уведомлений с индикатором состояния и переключателями виртуального сетевого адаптера и системного прокси, фоновые уведомления (о переподключении дольше 5 секунд, ошибке подключения и восстановлении после прерывания), активация единственного экземпляра, запуск при входе, сворачивание в трей, запоминание положения окна и сочетания клавиш (**Ctrl+1–4** — страницы, **Ctrl+S** — применить изменения, **F5** — обновить VPN Gate или диагностику; см. [управление через трей и клавиатуру](docs/INSTALLATION.md#tray-and-keyboard-controls)). В Linux поддерживаются интеграция с GNOME/KDE/Cinnamon/DDE и фоновая служба systemd; в macOS сохраняются положение и размер окна и используется системная строка меню.
 - **Android:** плитка быстрых настроек, ярлыки запуска, восстановление после загрузки и навигация на телевизоре.
-- **Прокси по приложениям** на Android действует на всё приложение и на все аккаунты. Можно выбрать **Все приложения используют VPN**, **Проксировать только выбранные приложения** (новые установленные приложения нужно выбрать) или **Исключить выбранные приложения** (выбранные приложения подключаются напрямую, без DNS, блокировки рекламы и правил маршрутизации Usque; все остальные, включая новые, используют VPN). У каждого режима свой список приложений. Если в Android включено **Блокировать соединения без VPN**, приложения вне VPN блокируются, а не обходят туннель.
+- **Прокси по приложениям** на Android действует на всё приложение и на все аккаунты. Можно выбрать **Все приложения используют VPN**, **Проксировать только выбранные приложения** (новые установленные приложения нужно выбрать) или **Исключить выбранные приложения** (выбранные приложения подключаются напрямую, без DNS, блокировки рекламы и правил маршрутизации Kuaiwang; все остальные, включая новые, используют VPN). У каждого режима свой список приложений. Если в Android включено **Блокировать соединения без VPN**, приложения вне VPN блокируются, а не обходят туннель.
 - **Везде:** двадцать один язык, светлая и тёмная темы.
 
 ## Конфиденциальность и безопасность
 
-- **Проверка сервера.** Usque требует, чтобы открытый ключ сервера WARP совпадал с зарегистрированным ключом. Пропустить эту проверку нельзя.
+- **Проверка сервера.** Kuaiwang требует, чтобы открытый ключ сервера WARP совпадал с зарегистрированным ключом. Пропустить эту проверку нельзя.
 - **Защита учётных данных.** Учётные данные хранятся в диспетчере учётных данных Windows, связке ключей macOS Keychain, связке ключей Linux Secret Service или в Android Keystore. В Windows, Linux и macOS (при установленном необязательном фоновом Agent) привилегированные сетевые операции выполняет отдельный Agent; на Android VPN работает в отдельном процессе.
 - **Локальные прокси.** По умолчанию прокси слушают только loopback. SOCKS5 и HTTP поддерживают необязательную проверку имени пользователя и пароля; если учётные данные не заданы, проверка не требуется. Режим только прокси не даёт системного Kill Switch для VPN.
 - **Без аналитики.** Диагностика формируется локально, и секретные данные из неё удаляются. Нет аналитики использования и автоматической отправки, а история качества остаётся только в памяти. Журналы по умолчанию ведутся на уровне INFO и ограничены 7 днями или 20 MiB. Не публикуйте учётные данные или необработанные пакеты диагностики в открытых Issues; об уязвимостях сообщайте через [SECURITY.md](SECURITY.md).
@@ -232,13 +232,13 @@ VPN/TUN (в Windows, Linux, Android и macOS после установки фо�
 ### Ограничения
 
 - Встроенный Kill Switch Android не защищает трафик после завершения процесса VPN. Окончательный сбой VPN Gate тоже завершает подключение. Чтобы приложения оставались заблокированы после завершения VPN, включите в системе и **Постоянная VPN**, и **Блокировать соединения без VPN**. См. [настройку Android](docs/INSTALLATION.md#android-and-android-tv).
-- Usque не объединяет несколько путей, чтобы получить дополнительную пропускную способность. Некоторые показания качества, в том числе потеря пакетов HTTP/2 и PMTU, недоступны. Локальная диагностика не может обнаружить утечки трафика.
+- Kuaiwang не объединяет несколько путей, чтобы получить дополнительную пропускную способность. Некоторые показания качества, в том числе потеря пакетов HTTP/2 и PMTU, недоступны. Локальная диагностика не может обнаружить утечки трафика.
 
 ### Конфиденциальность DNS
 
 - **Правила прямого доступа по умолчанию используют DNS текущей сети.** Правила прямого доступа по странам и пользовательским доменам по умолчанию используют **DNS текущей сети**: запросы подходящих доменов уходят DNS-серверам текущей сети, вне VPN. Вместо этого можно выбрать **DoH** с полным HTTPS URL или **DoT** с именем сервера и портом. Новые черновики используют Cloudflare; сохранённые пользовательские настройки сохраняются. Запросы получает этот резолвер; при сбое подключения они не переходят на DNS в открытом виде. См. [шаги настройки и примеры](docs/encrypted-direct-dns.md).
 - **Остальные удалённые запросы VPN** используют туннель WARP или выбранный конечный выход. DNS цепочки HTTP/SOCKS5 по умолчанию использует Cloudflare® DoH с проверкой TLS через этот прокси; пользовательский или унаследованный DNS, отличный от стандартного, сохраняет TCP DNS. С этими выходами запросы UDP/53 к выбранному приложением резолверу передаются ему по TCP без отката на физический DNS. См. [настройки DNS цепочки](docs/CHAIN_PROXY.md#http-and-socks5-exits--http-与-socks5-出口).
-- **Приложения со своим шифрованным DNS** скрывают доменные имена от Usque, поэтому прямая маршрутизация опирается на правила IP.
+- **Приложения со своим шифрованным DNS** скрывают доменные имена от Kuaiwang, поэтому прямая маршрутизация опирается на правила IP.
 - Пока подключения нет, загрузка правил также подчиняется Android Lockdown и ещё не снятому Kill Switch Windows.
 
 ### Экспериментальные и неподдерживаемые возможности
@@ -249,7 +249,7 @@ iOS, распространение через магазины приложен
 
 ### macOS
 
-Официальные пакеты для macOS (образы DMG для Apple Silicon `arm64` и Intel `x86_64` на macOS 13 и новее) публикуются в [GitHub Releases](https://github.com/GeorgeXie2333/usque-app/releases) и подписаны фиксированным самоподписанным сертификатом проекта (без нотаризации Apple).
+Официальные пакеты для macOS (образы DMG для Apple Silicon `arm64` и Intel `x86_64` на macOS 13 и новее) публикуются в [GitHub Releases](https://github.com/a331412666/kuaiwang-app/releases) и подписаны фиксированным самоподписанным сертификатом проекта (без нотаризации Apple).
 
 - **Системный TUN/VPN и системный прокси (начиная с v0.4.0):** установите фоновую службу macOS при первом запуске или в **Настройках**, чтобы включить системный TUN/VPN (с защитой PF и восстановлением DNS/маршрутов) и системный прокси. Локальные прокси HTTP и SOCKS5 работают сразу без установки фоновой службы.
 - **Единое подтверждение Keychain:** аккаунты и общие секреты шифруются одним ключом хранилища Keychain, поэтому после обновления приложения система запрашивает разрешение один раз вместо каждого элемента отдельно.
@@ -294,13 +294,13 @@ Zero Trust изначально использует зарегистриров�
 
 ## Документация и разработка
 
-Для установки и практических руководств начните с [Wiki](https://github.com/GeorgeXie2333/usque-app/wiki/Home). Полный справочник — [указатель документации](docs/README.md); большая часть технических документов на английском.
+Для установки и практических руководств начните с [Wiki](https://github.com/a331412666/kuaiwang-app/wiki/Home). Полный справочник — [указатель документации](docs/README.md); большая часть технических документов на английском.
 
 | Задача | Документ |
 | --- | --- |
 | Установка, обновление, удаление или восстановление | [Установка](docs/INSTALLATION.md) |
 | Нативная настройка гостя или аккаунта Proton | [Руководство Proton VPN и текущие ограничения](docs/PROTON_VPN.md) |
-| Подключение к Proton VPN через WARP | [Руководство WireGuard over MASQUE](https://github.com/GeorgeXie2333/usque-app/wiki/Proton-VPN-over-MASQUE) |
+| Подключение к Proton VPN через WARP | [Руководство WireGuard over MASQUE](https://github.com/a331412666/kuaiwang-app/wiki/Proton-VPN-over-MASQUE) |
 | Локальные проверки качества | [Network Doctor](docs/network-doctor.md) |
 | Безопасная сборка и проверка изменений | [Участие в разработке](CONTRIBUTING.md) |
 | Состояние реализации и проверок | [Реализация](docs/IMPLEMENTATION.md) |
@@ -319,15 +319,15 @@ Zero Trust изначально использует зарегистриров�
 ## Star History
 
 <p align="center">
-  <a href="https://star-history.com/#GeorgeXie2333/usque-app&Date">
+  <a href="https://star-history.com/#a331412666/kuaiwang-app&Date">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=GeorgeXie2333/usque-app&type=Date&theme=dark">
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=GeorgeXie2333/usque-app&type=Date">
-      <img alt="График Star History" src="https://api.star-history.com/svg?repos=GeorgeXie2333/usque-app&type=Date">
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=a331412666/kuaiwang-app&type=Date&theme=dark">
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=a331412666/kuaiwang-app&type=Date">
+      <img alt="График Star History" src="https://api.star-history.com/svg?repos=a331412666/kuaiwang-app&type=Date">
     </picture>
   </a>
 </p>
 
 ---
 
-<sub>Usque — независимый проект. Он не принадлежит Cloudflare, Inc., не спонсируется и не одобрен этой компанией. Использование потребительского сервиса WARP по-прежнему подчиняется условиям и политике конфиденциальности Cloudflare. Cloudflare, WARP и Cloudflare One — товарные знаки и/или зарегистрированные товарные знаки Cloudflare, Inc. в США и других юрисдикциях.</sub>
+<sub>Kuaiwang — независимый проект. Он не принадлежит Cloudflare, Inc., не спонсируется и не одобрен этой компанией. Использование потребительского сервиса WARP по-прежнему подчиняется условиям и политике конфиденциальности Cloudflare. Cloudflare, WARP и Cloudflare One — товарные знаки и/или зарегистрированные товарные знаки Cloudflare, Inc. в США и других юрисдикциях.</sub>

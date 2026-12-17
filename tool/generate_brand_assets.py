@@ -12,7 +12,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageMath
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "assets" / "branding" / "usque-app-icon.png"
+SOURCE = ROOT / "assets" / "branding" / "kuaiwang-app-icon.png"
 FLUTTER = ROOT / "apps" / "usque_gui"
 ORANGE = "#C2500C"
 INK = "#191C1E"
@@ -137,7 +137,7 @@ def save_android(source: Image.Image, monochrome: Image.Image) -> None:
         notification_dir.mkdir(parents=True, exist_ok=True)
         notification_size = round(size * 24 / 108)
         fit_artwork(monochrome, notification_size, round(notification_size * 20 / 24)).save(
-            notification_dir / "ic_stat_usque.png", optimize=True
+            notification_dir / "ic_stat_kuaiwang.png", optimize=True
         )
 
     banner = Image.new("RGB", (320, 180), "white")
@@ -200,12 +200,12 @@ def save_windows(source: Image.Image) -> None:
 def save_distribution_icons(source: Image.Image) -> None:
     branding = ROOT / "assets" / "branding"
     source.save(
-        branding / "usque-app-icon.ico",
+        branding / "kuaiwang-app-icon.ico",
         format="ICO",
         sizes=[(size, size) for size in (16, 24, 32, 48, 64, 128, 256)],
     )
     source.save(
-        branding / "usque-app-icon.icns",
+        branding / "kuaiwang-app-icon.icns",
         format="ICNS",
         sizes=[(size, size) for size in (16, 32, 64, 128, 256, 512, 1024)],
     )
@@ -213,10 +213,10 @@ def save_distribution_icons(source: Image.Image) -> None:
 
 def save_flutter_ui_icon(source: Image.Image, dark: Image.Image) -> None:
     """Write a compact texture used only by Flutter's in-app brand chrome."""
-    destination = FLUTTER / "assets" / "branding" / "usque-ui-icon.png"
+    destination = FLUTTER / "assets" / "branding" / "kuaiwang-ui-icon.png"
     destination.parent.mkdir(parents=True, exist_ok=True)
     resize(source, 256).save(destination, optimize=True)
-    resize(dark, 256).save(destination.with_name("usque-ui-icon-dark.png"), optimize=True)
+    resize(dark, 256).save(destination.with_name("kuaiwang-ui-icon-dark.png"), optimize=True)
 
 
 def main() -> None:

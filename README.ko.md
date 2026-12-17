@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/branding/usque-readme-banner-dark.png">
-    <img src="assets/branding/usque-readme-banner.png" alt="Usque — Cloudflare® WARP® 서비스와 호환되는 비공식 클라이언트" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/branding/kuaiwang-readme-banner-dark.png">
+    <img src="assets/branding/kuaiwang-readme-banner.png" alt="Kuaiwang — Cloudflare® WARP® 서비스와 호환되는 비공식 클라이언트" width="100%">
   </picture>
 </p>
 
@@ -29,17 +29,17 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/GeorgeXie2333/usque-app/releases/latest"><img alt="최신 버전 다운로드" src="https://img.shields.io/github/v/release/GeorgeXie2333/usque-app?style=for-the-badge&label=Download&color=C2500C"></a>
+  <a href="https://github.com/a331412666/kuaiwang-app/releases/latest"><img alt="최신 버전 다운로드" src="https://img.shields.io/github/v/release/a331412666/kuaiwang-app?style=for-the-badge&label=Download&color=C2500C"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/GeorgeXie2333/usque-app/releases"><img alt="총 다운로드 수" src="https://img.shields.io/github/downloads/GeorgeXie2333/usque-app/total?color=C2500C"></a>
+  <a href="https://github.com/a331412666/kuaiwang-app/releases"><img alt="총 다운로드 수" src="https://img.shields.io/github/downloads/a331412666/kuaiwang-app/total?color=C2500C"></a>
   <img alt="지원 플랫폼: Windows, macOS, Linux, Android" src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android-555555">
   <a href="LICENSE.md"><img alt="MIT 라이선스" src="https://img.shields.io/badge/license-MIT-C2500C.svg"></a>
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/203867?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-203867" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/203867" alt="GeorgeXie2333%2Fusque-app | Trendshift" width="250" height="55"/></a>
+  <a href="https://trendshift.io/repositories/203867?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-203867" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/203867" alt="a331412666%2Fkuaiwang-app | Trendshift" width="250" height="55"/></a>
 </p>
 
 <p align="center">
@@ -51,15 +51,15 @@
     <td align="center" valign="top">
       <p><strong>Windows</strong></p>
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-windows-home-dark.png">
-        <img src="assets/screenshots/usque-windows-home.png" alt="Windows용 Usque 홈 화면" width="720">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/kuaiwang-windows-home-dark.png">
+        <img src="assets/screenshots/kuaiwang-windows-home.png" alt="Windows용 Kuaiwang 홈 화면" width="720">
       </picture>
     </td>
     <td align="center" valign="top">
       <p><strong>Android</strong></p>
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-android-connect-dark.gif">
-        <img src="assets/screenshots/usque-android-connect.gif" alt="Android용 Usque 연결 과정" width="280">
+        <img src="assets/screenshots/usque-android-connect.gif" alt="Android용 Kuaiwang 연결 과정" width="280">
       </picture>
     </td>
   </tr>
@@ -86,32 +86,32 @@
   <tr>
     <td align="center" valign="top" width="25%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-gallery-scenes-dark.png">
-        <img src="assets/screenshots/usque-gallery-scenes.png" alt="프로필의 시나리오 목록" width="200">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/kuaiwang-gallery-scenes-dark.png">
+        <img src="assets/screenshots/kuaiwang-gallery-scenes.png" alt="프로필의 시나리오 목록" width="200">
       </picture>
       <br><strong>시나리오</strong>
       <br><sub>저장한 네트워크 설정 전환</sub>
     </td>
     <td align="center" valign="top" width="25%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-gallery-chain-dark.png">
-        <img src="assets/screenshots/usque-gallery-chain.png" alt="WireGuard 출구를 사용하는 체인 프록시" width="200">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/kuaiwang-gallery-chain-dark.png">
+        <img src="assets/screenshots/kuaiwang-gallery-chain.png" alt="WireGuard 출구를 사용하는 체인 프록시" width="200">
       </picture>
       <br><strong>체인 프록시</strong>
       <br><sub>OpenVPN, WireGuard, 프록시 출구</sub>
     </td>
     <td align="center" valign="top" width="25%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-gallery-routing-dark.png">
-        <img src="assets/screenshots/usque-gallery-routing.png" alt="라우팅 규칙이 있는 우회 설정" width="200">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/kuaiwang-gallery-routing-dark.png">
+        <img src="assets/screenshots/kuaiwang-gallery-routing.png" alt="라우팅 규칙이 있는 우회 설정" width="200">
       </picture>
       <br><strong>우회 설정</strong>
       <br><sub>규칙별 직접 연결·차단·프록시</sub>
     </td>
     <td align="center" valign="top" width="25%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-gallery-quality-dark.png">
-        <img src="assets/screenshots/usque-gallery-quality.png" alt="네트워크 품질 페이지" width="200">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/kuaiwang-gallery-quality-dark.png">
+        <img src="assets/screenshots/kuaiwang-gallery-quality.png" alt="네트워크 품질 페이지" width="200">
       </picture>
       <br><strong>네트워크 품질</strong>
       <br><sub>지연 시간, 패킷 손실, 처리량</sub>
@@ -121,12 +121,12 @@
 
 ## 작동 방식
 
-앱은 켜 둔 VPN이나 프록시를 통해 Usque에 연결됩니다. Usque는 트래픽을 MASQUE로 WARP까지 전달하고, 그대로 인터넷으로 보내거나 선택한 체인 출구를 거쳐 내보냅니다. 명시적인 직접 연결 규칙과 일치하는 트래픽은 대신 현재 네트워크를 사용합니다.
+앱은 켜 둔 VPN이나 프록시를 통해 Kuaiwang에 연결됩니다. Kuaiwang는 트래픽을 MASQUE로 WARP까지 전달하고, 그대로 인터넷으로 보내거나 선택한 체인 출구를 거쳐 내보냅니다. 명시적인 직접 연결 규칙과 일치하는 트래픽은 대신 현재 네트워크를 사용합니다.
 
 ```mermaid
 flowchart LR
   apps["앱과 시스템 트래픽"]
-  usque(["Usque"])
+  usque(["Kuaiwang"])
   warp["WARP"]
   chain["선택적 체인 출구<br/>OpenVPN · WireGuard<br/>Proton VPN · VPN Gate<br/>HTTP · SOCKS5"]
   local["현재 네트워크"]
@@ -156,7 +156,7 @@ flowchart LR
 Windows x64에는 **x86-64-v2**를 지원하는 CPU가 필요하며, ARM64 Windows에는 네이티브 ARM64 패키지를 사용합니다. Android ABI를 모르면 ABI 3종을 모두 포함하고 용량이 더 큰 범용 APK를 사용할 수 있습니다. 각 릴리스에는 앱 내 업데이트 전용 Windows MSI 2개도 있습니다. Windows를 직접 설치할 때는 EXE를 사용하세요.
 
 > [!IMPORTANT]
-> **공식 패키지는 [GitHub Releases](https://github.com/GeorgeXie2333/usque-app/releases)에서만 다운로드하세요.** Pull Request 산출물, 로컬 빌드, 태그가 없는 바이너리는 공식 릴리스가 아닙니다.
+> **공식 패키지는 [GitHub Releases](https://github.com/a331412666/kuaiwang-app/releases)에서만 다운로드하세요.** Pull Request 산출물, 로컬 빌드, 태그가 없는 바이너리는 공식 릴리스가 아닙니다.
 >
 > **설치 전에 검증하세요.** 패키지의 SHA-256을 `SHA256SUMS` 및 GitHub에 표시된 파일 다이제스트와 대조하고, 릴리스 노트에 명시된 서명자 지문도 확인하세요. Linux에서는 Ed25519 서명 매니페스트도 검증하세요. 하나라도 일치하지 않으면 설치를 중단하세요.
 >
@@ -169,8 +169,8 @@ Windows x64에는 **x86-64-v2**를 지원하는 CPU가 필요하며, ARM64 Windo
 
 ## 빠른 시작
 
-1. [검증된 공식 패키지](docs/INSTALLATION.md#verify-before-installing)를 설치하고 Usque를 엽니다.
-2. 첫 실행의 권한 및 약관 단계를 완료한 뒤 개인용 WARP® 계정을 등록하거나(필요하면 WARP 라이선스 키 입력), usque 또는 다른 Usque 앱이 만든 `config.json`을 가져옵니다. 설정이 중단되었다면 다시 등록하거나 가져오기 전에 저장된 결과를 확인하세요.
+1. [검증된 공식 패키지](docs/INSTALLATION.md#verify-before-installing)를 설치하고 Kuaiwang를 엽니다.
+2. 첫 실행의 권한 및 약관 단계를 완료한 뒤 개인용 WARP® 계정을 등록하거나(필요하면 WARP 라이선스 키 입력), usque 또는 다른 Kuaiwang 앱이 만든 `config.json`을 가져옵니다. 설정이 중단되었다면 다시 등록하거나 가져오기 전에 저장된 결과를 확인하세요.
 3. **프록시**를 엽니다. 필요에 따라 **이 기기의 트래픽**에서 **가상 네트워크 어댑터**(Android는 **VPN**, macOS는 초기 설정이나 **설정**에서 백그라운드 서비스 설치 후)를 켜고, **SOCKS5 프록시**·**HTTP 프록시**는 각 섹션 맨 위의 스위치로 켠 다음 **홈**에서 연결합니다.
 
 Android 설정에서는 선택 사항인 알림 권한만 요청합니다. VPN 출력으로 연결할 때 VPN 권한을 요청하며 다른 VPN이 끊길 수 있습니다. 프록시 전용 연결은 요청하지 않습니다. 이 스위치들은 즉시 적용됩니다. 수신 대기 주소나 포트를 수정했다면 **변경 적용**이 필요합니다.
@@ -180,7 +180,7 @@ Android 설정에서는 선택 사항인 알림 권한만 요청합니다. VPN �
 | VPN/TUN | Windows, macOS(백그라운드 서비스 설치 시), Linux, Android에서 우회 규칙과 Android 앱별 설정에 따라 시스템 트래픽을 터널로 보냅니다. |
 | SOCKS5 | 지원하는 앱에 로컬 TCP/UDP 프록시를 제공합니다. 기본적으로 원격 DNS 조회를 사용합니다. |
 | HTTP 프록시 | 지원하는 앱에 로컬 HTTP 프록시를 제공하며, CONNECT를 통한 HTTPS도 지원합니다. |
-| 시스템 프록시(Windows/Linux, macOS는 백그라운드 서비스 설치 시) | Windows, GNOME/KDE/Cinnamon/DDE 또는 macOS(백그라운드 서비스 설치 시) 프록시 설정을 Usque의 HTTP 프록시로 지정합니다. HTTP 연결 방식이 켜져 있어야 합니다. |
+| 시스템 프록시(Windows/Linux, macOS는 백그라운드 서비스 설치 시) | Windows, GNOME/KDE/Cinnamon/DDE 또는 macOS(백그라운드 서비스 설치 시) 프록시 설정을 Kuaiwang의 HTTP 프록시로 지정합니다. HTTP 연결 방식이 켜져 있어야 합니다. |
 
 VPN/TUN(Windows, Linux, Android 및 백그라운드 서비스가 설치된 macOS), SOCKS5, HTTP는 기본적으로 켜져 있고, 시스템 프록시는 꺼져 있습니다. 켜진 출력들은 하나의 WARP 연결을 공유하며 동시에 사용할 수 있습니다. 모두 끄면 WARP 연결은 유지되지만 앱 트래픽은 이 연결을 사용하지 않습니다. 인증 정보는 계정별로 저장하며, 한 번에 하나의 계정만 연결할 수 있습니다. 네트워크 설정은 모든 계정이 공유합니다.
 
@@ -219,7 +219,7 @@ VPN/TUN(Windows, Linux, Android 및 백그라운드 서비스가 설치된 macOS
 
 - **데스크톱(Windows, Linux, macOS):** Windows는 트레이(상태 배지, 가상 네트워크 어댑터와 시스템 프록시 스위치), 백그라운드 알림(5초 이상 이어지는 재연결, 연결 오류, 중단 후 복구), 단일 인스턴스 활성화, 시작 시 실행, 창을 닫을 때 트레이로 최소화, 창 위치 기억 및 단축키(**Ctrl+1~4** 페이지 전환, **Ctrl+S** 변경 적용, **F5** VPN Gate 또는 진단 새로 고침, [트레이 및 키보드 조작](docs/INSTALLATION.md#tray-and-keyboard-controls))를 지원합니다. Linux는 GNOME/KDE/Cinnamon/DDE 통합과 systemd 백그라운드 서비스를 지원하며, macOS는 창 크기와 위치를 유지하고 네이티브 메뉴 막대와 통합됩니다.
 - **Android:** 빠른 설정 타일, 런처 바로가기, 재부팅 후 복구, TV 리모컨 탐색.
-- **Android 앱별 프록시**는 모든 계정에 걸쳐 앱 전체에 적용됩니다. **모든 앱이 VPN을 사용합니다**, **선택한 앱만 프록시**(새로 설치한 앱은 직접 선택해야 함), **선택한 앱 제외**(선택한 앱은 Usque의 DNS, 광고 차단, 라우팅 규칙을 거치지 않고 직접 연결되며, 새 앱을 포함한 다른 모든 앱은 VPN을 사용) 중에서 고를 수 있습니다. 각 모드는 자체 앱 목록을 유지합니다. Android의 **VPN 없는 연결 차단**도 켜져 있으면, VPN을 사용하지 않는 앱은 터널을 우회하는 대신 연결이 차단됩니다.
+- **Android 앱별 프록시**는 모든 계정에 걸쳐 앱 전체에 적용됩니다. **모든 앱이 VPN을 사용합니다**, **선택한 앱만 프록시**(새로 설치한 앱은 직접 선택해야 함), **선택한 앱 제외**(선택한 앱은 Kuaiwang의 DNS, 광고 차단, 라우팅 규칙을 거치지 않고 직접 연결되며, 새 앱을 포함한 다른 모든 앱은 VPN을 사용) 중에서 고를 수 있습니다. 각 모드는 자체 앱 목록을 유지합니다. Android의 **VPN 없는 연결 차단**도 켜져 있으면, VPN을 사용하지 않는 앱은 터널을 우회하는 대신 연결이 차단됩니다.
 - **모든 플랫폼:** 21개 언어와 밝은 테마 및 어두운 테마를 지원합니다.
 
 ## 개인정보 보호와 보안
@@ -238,7 +238,7 @@ VPN/TUN(Windows, Linux, Android 및 백그라운드 서비스가 설치된 macOS
 
 - **직접 연결 규칙은 기본적으로 현재 네트워크 DNS를 사용합니다.** 국가 및 사용자 지정 도메인의 직접 연결 규칙은 기본적으로 **현재 네트워크 DNS**를 사용합니다. 일치하는 도메인 질의는 VPN 밖에 있는 현재 네트워크의 DNS 서버로 전송됩니다. 대신 **DoH**에는 전체 HTTPS URL을, **DoT**에는 서버 이름과 포트를 입력할 수 있습니다. 새 초안에는 Cloudflare가 미리 입력되며, 저장된 사용자 지정 설정은 유지됩니다. 이 리졸버가 질의를 받으며, 연결에 실패해도 평문 DNS로 바뀌지 않습니다. [설정 단계와 예시](docs/encrypted-direct-dns.md)를 참고하세요.
 - **그 밖의 원격 VPN 질의**는 WARP 터널 또는 선택한 최종 체인 출구를 사용합니다. HTTP/SOCKS5 체인 DNS는 기본적으로 해당 프록시를 통해 TLS를 검증하는 Cloudflare® DoH를 사용합니다. 사용자 지정 DNS나 기본값과 다른 상속 DNS는 TCP DNS를 유지합니다. 이 두 출구에서는 앱이 선택한 리졸버로 보내는 UDP/53 질의를 같은 리졸버로 보내는 TCP 질의로 변환하며, 물리 네트워크 DNS로 폴백하지 않습니다. [체인 DNS 선택지](docs/CHAIN_PROXY.md#http-and-socks5-exits--http-与-socks5-出口)를 참고하세요.
-- **앱 자체의 암호화 DNS를 사용하면** Usque가 도메인 이름을 볼 수 없으므로, 직접 연결 라우팅에는 IP 규칙을 사용합니다.
+- **앱 자체의 암호화 DNS를 사용하면** Kuaiwang가 도메인 이름을 볼 수 없으므로, 직접 연결 라우팅에는 IP 규칙을 사용합니다.
 - 연결이 끊긴 상태의 규칙 다운로드도 Android Lockdown 및 Windows에 남아 있는 Kill Switch의 제한을 따릅니다.
 
 ### 실험적 기능과 지원하지 않는 범위
@@ -248,7 +248,7 @@ iOS, 앱 스토어 배포, 공개 CLI는 이번 릴리스 범위에 포함되지
 
 ### macOS
 
-공식 macOS 패키지(macOS 13 이상용 Apple Silicon `arm64` 및 Intel `x86_64` DMG)는 프로젝트 자체 서명 인증서로 서명되어 [GitHub Releases](https://github.com/GeorgeXie2333/usque-app/releases)에 배포됩니다(Apple 공증 미적용).
+공식 macOS 패키지(macOS 13 이상용 Apple Silicon `arm64` 및 Intel `x86_64` DMG)는 프로젝트 자체 서명 인증서로 서명되어 [GitHub Releases](https://github.com/a331412666/kuaiwang-app/releases)에 배포됩니다(Apple 공증 미적용).
 
 - **시스템 전체 TUN/VPN 및 시스템 프록시(v0.4.0부터):** 초기 설정이나 **설정**에서 macOS 백그라운드 서비스를 설치하면 시스템 전체 TUN/VPN(PF 보호 및 DNS/라우트 복구 포함)과 시스템 프록시를 사용할 수 있습니다. 백그라운드 서비스를 설치하지 않아도 로컬 HTTP 및 SOCKS5 프록시를 바로 사용할 수 있습니다.
 - **단일 키체인 승인:** 계정과 공유 비밀 값은 단일 키체인 보관함 키로 암호화되어 저장되므로, 앱 업데이트 후 항목별로 묻지 않고 한 번만 승인을 요청합니다.
@@ -293,13 +293,13 @@ Zero Trust는 처음에 등록된 주소를 사용합니다. 고급 네트워크
 
 ## 문서와 개발
 
-설정과 실용적인 사용 방법은 [Wiki](https://github.com/GeorgeXie2333/usque-app/wiki/Home)에서 시작하세요. 전체 참고 자료는 [문서 목록](docs/README.md)에 있으며, 기술 문서는 대부분 영어입니다.
+설정과 실용적인 사용 방법은 [Wiki](https://github.com/a331412666/kuaiwang-app/wiki/Home)에서 시작하세요. 전체 참고 자료는 [문서 목록](docs/README.md)에 있으며, 기술 문서는 대부분 영어입니다.
 
 | 필요한 정보 | 읽을 문서 |
 | --- | --- |
 | 설치, 업데이트, 제거, 복구 | [설치](docs/INSTALLATION.md) |
 | 네이티브 Proton 게스트/계정 설정 | [Proton VPN 가이드와 현재 제한](docs/PROTON_VPN.md) |
-| WARP를 통해 Proton VPN에 연결 | [WireGuard over MASQUE 튜토리얼](https://github.com/GeorgeXie2333/usque-app/wiki/Proton-VPN-over-MASQUE) |
+| WARP를 통해 Proton VPN에 연결 | [WireGuard over MASQUE 튜토리얼](https://github.com/a331412666/kuaiwang-app/wiki/Proton-VPN-over-MASQUE) |
 | 로컬 품질 검사의 의미 | [Network Doctor](docs/network-doctor.md) |
 | 변경 사항의 안전한 빌드 및 테스트 | [기여 안내](CONTRIBUTING.md) |
 | 구현 및 검증 상태 | [구현 현황](docs/IMPLEMENTATION.md) |
@@ -318,15 +318,15 @@ Zero Trust는 처음에 등록된 주소를 사용합니다. 고급 네트워크
 ## Star History
 
 <p align="center">
-  <a href="https://star-history.com/#GeorgeXie2333/usque-app&Date">
+  <a href="https://star-history.com/#a331412666/kuaiwang-app&Date">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=GeorgeXie2333/usque-app&type=Date&theme=dark">
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=GeorgeXie2333/usque-app&type=Date">
-      <img alt="Star History 차트" src="https://api.star-history.com/svg?repos=GeorgeXie2333/usque-app&type=Date">
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=a331412666/kuaiwang-app&type=Date&theme=dark">
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=a331412666/kuaiwang-app&type=Date">
+      <img alt="Star History 차트" src="https://api.star-history.com/svg?repos=a331412666/kuaiwang-app&type=Date">
     </picture>
   </a>
 </p>
 
 ---
 
-<sub>Usque는 독립 프로젝트입니다. Cloudflare, Inc.와 제휴 관계가 없으며, 해당 회사의 후원이나 추천을 받지 않습니다. 개인용 WARP 서비스 사용에는 여전히 Cloudflare의 이용 약관과 개인정보 처리방침이 적용됩니다. Cloudflare, WARP 및 Cloudflare One은 미국 및 기타 관할 지역에서 Cloudflare, Inc.의 상표 또는 등록 상표입니다.</sub>
+<sub>Kuaiwang는 독립 프로젝트입니다. Cloudflare, Inc.와 제휴 관계가 없으며, 해당 회사의 후원이나 추천을 받지 않습니다. 개인용 WARP 서비스 사용에는 여전히 Cloudflare의 이용 약관과 개인정보 처리방침이 적용됩니다. Cloudflare, WARP 및 Cloudflare One은 미국 및 기타 관할 지역에서 Cloudflare, Inc.의 상표 또는 등록 상표입니다.</sub>

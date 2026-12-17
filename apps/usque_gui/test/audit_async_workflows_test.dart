@@ -3,17 +3,17 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/core/usque_theme.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/screens/chain_proxy_screen.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/widgets/zero_trust_enrollment_editor.dart';
+import 'package:kuaiwang/core/kuaiwang_theme.dart';
+import 'package:kuaiwang/models/app_models.dart';
+import 'package:kuaiwang/screens/chain_proxy_screen.dart';
+import 'package:kuaiwang/state/app_controller.dart';
+import 'package:kuaiwang/widgets/zero_trust_enrollment_editor.dart';
 
 import 'app_test.dart' show FakeEngineClient;
 import 'vpngate_test.dart' show GateEngine, showGateControl;
 
 Widget shell(Widget child) => MaterialApp(
-  theme: UsqueTheme.light(),
+  theme: KuaiwangTheme.light(),
   home: Scaffold(body: SingleChildScrollView(child: child)),
 );
 
@@ -101,13 +101,13 @@ void main() {
     final engine = GateEngine()..pending = Completer<VpnGateDirectory>();
     final app = AppController(engine)
       ..localePreference = LocalePreference.english
-      ..sharedNetwork = UsqueProfile.defaultProfile().copyWith(
+      ..sharedNetwork = KuaiwangProfile.defaultProfile().copyWith(
         chainExit: const ChainExitSettings(source: ChainSource.vpnGate),
       );
     addTearDown(app.dispose);
     await tester.pumpWidget(
       MaterialApp(
-        theme: UsqueTheme.light(),
+        theme: KuaiwangTheme.light(),
         home: ChainProxyScreen(controller: app),
       ),
     );
@@ -135,13 +135,13 @@ void main() {
       final engine = HeldRefreshEngine();
       final app = AppController(engine)
         ..localePreference = LocalePreference.english
-        ..sharedNetwork = UsqueProfile.defaultProfile().copyWith(
+        ..sharedNetwork = KuaiwangProfile.defaultProfile().copyWith(
           chainExit: const ChainExitSettings(source: ChainSource.vpnGate),
         );
       addTearDown(app.dispose);
       await tester.pumpWidget(
         MaterialApp(
-          theme: UsqueTheme.light(),
+          theme: KuaiwangTheme.light(),
           home: ChainProxyScreen(controller: app),
         ),
       );

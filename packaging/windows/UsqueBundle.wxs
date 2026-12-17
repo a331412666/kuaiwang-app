@@ -16,8 +16,8 @@
     transform is hash-protected inside the signed, attached Burn container.
   -->
   <Bundle
-    Name="Usque $(DisplayVersion) ($(Variant))"
-    Manufacturer="Usque contributors"
+    Name="快网 $(DisplayVersion) ($(Variant))"
+    Manufacturer="Kuaiwang contributors"
     Version="$(BundleVersion)"
     UpgradeCode="$(BundleUpgradeCode)"
     ProviderKey="Usque.Windows.$(Variant)"
@@ -25,9 +25,9 @@
     DisableModify="yes"
     DisableRemove="yes"
     IconSourceFile="$(IconPath)"
-    Copyright="Copyright (c) Usque contributors">
+    Copyright="Copyright (c) Kuaiwang contributors">
 
-    <BootstrapperApplication SourceFile="$(BootstrapperPath)" Name="usque-setup.exe">
+    <BootstrapperApplication SourceFile="$(BootstrapperPath)" Name="kuaiwang-setup.exe">
       <Payload SourceFile="$(LicensePath)" Name="license.rtf" />
       <Payload SourceFile="packaging/windows/setup/WIX-LICENSE.txt" Name="wix-license.txt" />
       <Payload SourceFile="packaging/windows/setup/THIRD-PARTY-NOTICES.txt" Name="third-party-notices.txt" />

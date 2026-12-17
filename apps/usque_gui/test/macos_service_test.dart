@@ -6,15 +6,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/core/usque_theme.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/screens/onboarding_screen.dart';
-import 'package:usque/services/desktop_engine_transport.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/widgets/local_proxy_outputs.dart';
-import 'package:usque/widgets/macos_service_section.dart';
-import 'package:usque/widgets/usque_logo.dart';
+import 'package:kuaiwang/core/kuaiwang_theme.dart';
+import 'package:kuaiwang/models/app_models.dart';
+import 'package:kuaiwang/screens/onboarding_screen.dart';
+import 'package:kuaiwang/services/desktop_engine_transport.dart';
+import 'package:kuaiwang/services/engine_client.dart';
+import 'package:kuaiwang/state/app_controller.dart';
+import 'package:kuaiwang/widgets/local_proxy_outputs.dart';
+import 'package:kuaiwang/widgets/macos_service_section.dart';
+import 'package:kuaiwang/widgets/kuaiwang_logo.dart';
 
 import 'app_test.dart' show FakeEngineClient;
 import 'ui_workflow_test.dart' show workflowHost;
@@ -237,7 +237,7 @@ void main() {
         exchange: (_) => throw UnimplementedError(),
       );
       addTearDown(transport.dispose);
-      const channel = MethodChannel('io.github.georgexie2333.usque/engine');
+      const channel = MethodChannel('com.kuaiwang/engine');
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       final called = Completer<void>();
@@ -683,7 +683,7 @@ void main() {
           final emptyFace = ByteData.sublistView(
             File('test/fonts/MissingFamily.ttf').readAsBytesSync(),
           );
-          for (final family in UsqueFonts.fallback.takeWhile(
+          for (final family in KuaiwangFonts.fallback.takeWhile(
             (name) => name != 'Noto Sans CJK SC',
           )) {
             await (FontLoader(family)..addFont(Future.value(emptyFace))).load();
@@ -739,7 +739,7 @@ void main() {
         if (onboarding) {
           await tester.runAsync(
             () => precacheImage(
-              const AssetImage(UsqueLogo.lightAsset),
+              const AssetImage(KuaiwangLogo.lightAsset),
               tester.element(find.byType(MaterialApp)),
             ),
           );

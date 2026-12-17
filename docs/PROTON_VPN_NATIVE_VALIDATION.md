@@ -817,7 +817,7 @@ platform restoration remain **not_run**.
 Baseline: `48a73e17ee6d6f88c785ace58974ca80bb9b762e`. The user requested that
 Proton public APIs follow the current system network and applicable VPN instead
 of an explicitly owned WARP underlay. The user also explicitly chose strict
-system routing when Usque itself owns an unavailable VPN: API requests may fail
+system routing when Kuaiwang itself owns an unavailable VPN: API requests may fail
 in that situation; no self-VPN exception or physical-network bypass is added.
 This replaces the earlier control-plane routing design, not the WireGuard or
 local-agent data-plane contract.
@@ -854,7 +854,7 @@ still apply. The verification window continues using the normal platform path.
 The actual exit is still WARP → WireGuard → Proton; local-agent mTLS and business
 admission remain inside that tunnel. No routing, firewall, DNS, system proxy or
 platform protection policy is changed. If the OS routes an API call into an
-unavailable Usque VPN, it can time out. The UI now asks the user to check the
+unavailable Kuaiwang VPN, it can time out. The UI now asks the user to check the
 current network/VPN instead of a WARP account. This accepted limitation is
 recorded in the [product guide](PROTON_VPN.md).
 
@@ -930,7 +930,7 @@ before committing.
 
 Source inspection found that connection preparation constructed `SystemHttp`
 after the final traffic gate had closed. On Android, ordinary API sockets can
-then be captured by Usque's own unavailable VPN, including when WARP itself is
+then be captured by Kuaiwang's own unavailable VPN, including when WARP itself is
 already healthy. A generic transport error alone does not establish this as
 the user's only connection failure.
 
@@ -1309,7 +1309,7 @@ or mutation-delivery rules:
 
 - Desktop capability decoding now reads protobuf field 52. A framed wire test
   covers both an enabled modern engine and a legacy response with no field.
-- The probe namespace is now `<nonce>.usque-proton-proxy.invalid` on Rust,
+- The probe namespace is now `<nonce>.kuaiwang-proton-proxy.invalid` on Rust,
   Android and desktop. Android's network security configuration denies cleartext
   by default and allows only that reserved namespace. The host test checks the
   manifest/configuration linkage and generated probe hosts; it is not a device
@@ -1434,7 +1434,7 @@ or release APK was exercised for this feature.
 
 ### 2026-10-25 dependency audit follow-up
 
-[CI run 40197648510](https://github.com/GeorgeXie2333/usque-app/actions/runs/40197648510)
+[CI run 40197648510](https://github.com/a331412666/kuaiwang-app/actions/runs/40197648510)
 failed the shipping dependency audit on `crypto-bigint@0.7.5` because of
 [RUSTSEC-2026-0387](https://rustsec.org/advisories/RUSTSEC-2026-0387.html).
 The workspace pin and lockfile now use the patched `0.7.6`; no other locked

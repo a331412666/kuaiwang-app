@@ -14,13 +14,13 @@ fn main() {
     let mut resource = WindowsResource::new();
     resource
         .set_language(0x0409)
-        .set("CompanyName", "Usque contributors")
-        .set("FileDescription", "Usque privileged network state agent")
+        .set("CompanyName", "Kuaiwang contributors")
+        .set("FileDescription", "Kuaiwang privileged network state agent")
         .set("FileVersion", &display_version)
         .set("InternalName", "usque-agent")
-        .set("LegalCopyright", "Copyright (C) 2026 Usque contributors")
+        .set("LegalCopyright", "Copyright (C) 2026 Kuaiwang contributors")
         .set("OriginalFilename", "usque-agent.exe")
-        .set("ProductName", "Usque")
+        .set("ProductName", "Kuaiwang")
         .set("ProductVersion", &display_version)
         .set_version_info(VersionInfo::FILEVERSION, packed_version)
         .set_version_info(VersionInfo::PRODUCTVERSION, packed_version);
