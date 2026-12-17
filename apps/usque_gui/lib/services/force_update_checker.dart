@@ -7,11 +7,21 @@ import '../models/app_models.dart';
 /// Version compiled into the app; the build script passes `--dart-define`.
 const String kAppVersion = String.fromEnvironment(
   'APP_VERSION',
-  defaultValue: '4.6.1',
+  defaultValue: '4.6.2',
 );
 
 const String _kReleaseApiUrl =
     'https://api.github.com/repos/a331412666/kuaiwang-app/releases/latest';
+
+/// Mirror hosts tried in order when the canonical GitHub release asset host is
+/// unreachable. The APK is still verified against the release SHA-256 digest
+/// before installation, so a mirror cannot substitute other content.
+const List<String> kUpdateDownloadMirrors = <String>[
+  'https://gh-proxy.com/',
+  'https://gh-proxy.org/',
+  'https://ghproxy.net/',
+  'https://cdn.gh-proxy.com/',
+];
 
 class ReleaseInfo {
   const ReleaseInfo({required this.tag, required this.url, this.package});
@@ -66,7 +76,7 @@ Future<ReleaseInfo?> fetchLatestRelease() async {
     final request = await client
         .getUrl(Uri.parse(_kReleaseApiUrl))
         .timeout(const Duration(seconds: 8));
-    request.headers.set(HttpHeaders.userAgentHeader, 'Kuaiwang-App/4.6.1');
+    request.headers.set(HttpHeaders.userAgentHeader, 'Kuaiwang-App/4.6.2');
     request.headers.set(HttpHeaders.acceptHeader, 'application/vnd.github+json');
     final response = await request.close().timeout(const Duration(seconds: 8));
     final body = await response

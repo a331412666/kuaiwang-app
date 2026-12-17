@@ -9,6 +9,7 @@ import 'screens/onboarding_screen.dart';
 import 'screens/shell_screen.dart';
 import 'services/engine_client.dart';
 import 'services/engine_client_factory.dart';
+import 'services/force_update_checker.dart';
 import 'services/gui_startup_observation.dart';
 import 'services/platform_shell_bridge.dart';
 import 'services/update_downloader.dart';
@@ -61,7 +62,9 @@ class _UsqueBootstrapState extends State<UsqueBootstrap>
   void initState() {
     super.initState();
     _engine = widget.engine ?? createDefaultEngineClient();
-    _updateDownloader = widget.updateDownloader ?? UpdateDownloader(_engine);
+    _updateDownloader =
+        widget.updateDownloader ??
+        UpdateDownloader(_engine, mirrorPrefixes: kUpdateDownloadMirrors);
     controller = AppController(_engine, updateDownloader: _updateDownloader);
     controller.noteSystemLocale(
       WidgetsBinding.instance.platformDispatcher.locale,

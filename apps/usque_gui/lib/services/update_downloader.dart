@@ -51,9 +51,13 @@ class UpdateDownloader {
     IOSink Function(File file)? sinkFactory,
     this.uriPolicy,
     this.responseTimeout = const Duration(seconds: 30),
+    List<String> mirrorPrefixes = const <String>[],
   }) : _clientFactory = clientFactory ?? HttpClient.new,
        _sinkFactory =
-           sinkFactory ?? ((file) => file.openWrite(mode: FileMode.writeOnly));
+           sinkFactory ?? ((file) => file.openWrite(mode: FileMode.writeOnly)),
+       _mirrorPrefixes = List<String>.unmodifiable(
+         mirrorPrefixes.where((prefix) => prefix.isNotEmpty),
+       );
 
   static const Duration _connectionTimeout = Duration(seconds: 8);
   static const Duration _staleAge = Duration(days: 7);
@@ -65,6 +69,7 @@ class UpdateDownloader {
   static Future<void> _fileOperations = Future<void>.value();
   final Duration responseTimeout;
   final bool Function(Uri uri, bool initial)? uriPolicy;
+  final List<String> _mirrorPrefixes;
 
   /// Keep download, verification, publication and cleanup in one ownership
   /// interval, including across controller replacement in the same isolate.
@@ -86,6 +91,11 @@ class UpdateDownloader {
     required UpdateDownloadCancellation cancellation,
   }) async {
     _validatePackage(package);
+    final canonical = Uri.parse(package.downloadUrl);
+    // Mirrors are only allowed to serve an already-approved canonical release
+    // asset; never build a mirror target from an untrusted package URL.
+    _validateDownloadUri(canonical, initial: true);
+
     final directory = Directory(await _engine.getUpdateCacheDirectory());
     await directory.create(recursive: true);
     await cleanupStale(directory: directory);
@@ -96,6 +106,48 @@ class UpdateDownloader {
     await _deleteIfPresent(destination);
     await _deleteIfPresent(partial);
 
+    final candidates = <({Uri uri, bool mirror})>[
+      (uri: canonical, mirror: false),
+      for (final prefix in _mirrorPrefixes)
+        (uri: Uri.parse('$prefix${package.downloadUrl}'), mirror: true),
+    ];
+    Object? lastFailure;
+    StackTrace? lastStack;
+    for (final candidate in candidates) {
+      try {
+        return await _downloadFrom(
+          package,
+          target: candidate.uri,
+          mirror: candidate.mirror,
+          destination: destination,
+          partial: partial,
+          onProgress: onProgress,
+          cancellation: cancellation,
+        );
+      } on UpdateDownloadCancelled {
+        rethrow;
+      } on Object catch (error, stack) {
+        lastFailure = error;
+        lastStack = stack;
+        try {
+          await _deleteIfPresent(partial);
+        } on Object {
+          // Best effort: the next attempt reopens the partial file anyway.
+        }
+      }
+    }
+    Error.throwWithStackTrace(lastFailure!, lastStack!);
+  }
+
+  Future<String> _downloadFrom(
+    UpdatePackage package, {
+    required Uri target,
+    required bool mirror,
+    required File destination,
+    required File partial,
+    required UpdateProgressCallback onProgress,
+    required UpdateDownloadCancellation cancellation,
+  }) async {
     final client = _clientFactory();
     IOSink? sink;
     var retainPartial = false;
@@ -104,10 +156,7 @@ class UpdateDownloader {
       client.connectionTimeout = _connectionTimeout;
       cancellation.attach(client);
       if (cancellation.isCancelled) throw const UpdateDownloadCancelled();
-      final response = await _openResponse(
-        client,
-        Uri.parse(package.downloadUrl),
-      );
+      final response = await _openResponse(client, target, mirror: mirror);
       final contentLength = response.contentLength;
       if (contentLength >= 0 && contentLength != package.size) {
         throw const UpdateDownloadException(
@@ -223,11 +272,12 @@ class UpdateDownloader {
 
   Future<HttpClientResponse> _openResponse(
     HttpClient client,
-    Uri initial,
-  ) async {
+    Uri initial, {
+    bool mirror = false,
+  }) async {
     var uri = initial;
     for (var redirects = 0; redirects <= _maximumRedirects; redirects += 1) {
-      _validateDownloadUri(uri, initial: redirects == 0);
+      _validateDownloadUri(uri, initial: redirects == 0, mirror: mirror);
       final request = await client.getUrl(uri);
       request.followRedirects = false;
       request.headers.set(HttpHeaders.userAgentHeader, 'Kuaiwang update-download');
@@ -328,7 +378,11 @@ class UpdateDownloader {
     }
   }
 
-  void _validateDownloadUri(Uri uri, {required bool initial}) {
+  void _validateDownloadUri(
+    Uri uri, {
+    required bool initial,
+    bool mirror = false,
+  }) {
     final policy = uriPolicy;
     if (policy != null) {
       if (!policy(uri, initial)) {
@@ -342,6 +396,11 @@ class UpdateDownloader {
       throw const UpdateDownloadException(
         'The update download URL was not an approved HTTPS URL.',
       );
+    }
+    if (mirror) {
+      // Mirror requests and their redirects only require HTTPS; the APK is
+      // verified against the release SHA-256 digest before installation.
+      return;
     }
     final host = uri.host.toLowerCase();
     final allowed = switch (host) {

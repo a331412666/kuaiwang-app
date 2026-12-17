@@ -291,4 +291,108 @@ void main() {
       );
     },
   );
+
+  test(
+    'mirror prefix is used after the canonical download fails',
+    () async {
+      final payload = List<int>.generate(4096, (index) => index & 0xff);
+      server.listen((request) async {
+        if (request.uri.path.startsWith('/proxy/')) {
+          request.response.contentLength = payload.length;
+          request.response.add(payload);
+        } else {
+          request.response.statusCode = HttpStatus.notFound;
+          request.response.contentLength = 0;
+        }
+        await request.response.close();
+      });
+      final mirrored = UpdateDownloader(
+        _CacheEngine(root.path),
+        uriPolicy: (uri, initial) => uri.host == '127.0.0.1',
+        mirrorPrefixes: <String>['http://127.0.0.1:${server.port}/proxy/'],
+      );
+      final package = _package(
+        Uri.parse('http://127.0.0.1:${server.port}/asset'),
+        payload.length,
+      );
+      final progress = <(int, int)>[];
+
+      final partialPath = await mirrored.download(
+        package,
+        cancellation: UpdateDownloadCancellation(),
+        onProgress: (downloaded, total) => progress.add((downloaded, total)),
+      );
+
+      expect(partialPath, endsWith('.part'));
+      expect(File(partialPath).lengthSync(), payload.length);
+      expect(await File(partialPath).readAsBytes(), payload);
+      expect(progress, contains((0, payload.length)));
+      expect(progress, contains((payload.length, payload.length)));
+    },
+  );
+
+  test('mirror prefixes are still validated against the canonical URL', () async {
+    var requests = 0;
+    server.listen((request) async {
+      requests += 1;
+      request.response.contentLength = 1;
+      request.response.add(<int>[1]);
+      await request.response.close();
+    });
+    final rejecting = UpdateDownloader(
+      _CacheEngine(root.path),
+      uriPolicy: (uri, initial) => false,
+      mirrorPrefixes: <String>['http://127.0.0.1:${server.port}/proxy/'],
+    );
+    final package = _package(
+      Uri.parse('http://127.0.0.1:${server.port}/asset'),
+      1,
+    );
+
+    await expectLater(
+      rejecting.download(
+        package,
+        cancellation: UpdateDownloadCancellation(),
+        onProgress: (_, _) {},
+      ),
+      throwsA(isA<UpdateDownloadException>()),
+    );
+    expect(requests, 0);
+  });
+
+  test('all mirrors failing keeps the original failure', () async {
+    var requests = 0;
+    server.listen((request) async {
+      requests += 1;
+      request.response.statusCode = HttpStatus.notFound;
+      request.response.contentLength = 0;
+      await request.response.close();
+    });
+    final failing = UpdateDownloader(
+      _CacheEngine(root.path),
+      uriPolicy: (uri, initial) => uri.host == '127.0.0.1',
+      mirrorPrefixes: <String>['http://127.0.0.1:${server.port}/proxy/'],
+    );
+    final package = _package(
+      Uri.parse('http://127.0.0.1:${server.port}/asset'),
+      4,
+    );
+
+    await expectLater(
+      failing.download(
+        package,
+        cancellation: UpdateDownloadCancellation(),
+        onProgress: (_, _) {},
+      ),
+      throwsA(
+        isA<UpdateDownloadException>().having(
+          (e) => e.message,
+          'message',
+          contains('HTTP 404'),
+        ),
+      ),
+    );
+    expect(requests, 2);
+    expect(await File('${root.path}/${package.name}.part').exists(), isFalse);
+  });
 }
