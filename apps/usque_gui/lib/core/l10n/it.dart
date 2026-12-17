@@ -27,7 +27,7 @@ const Map<String, String> kItCatalog = <String, String>{
   'diag_skip_deep':
       'Seleziona la modalità approfondita per eseguire questo controllo.',
   'app_loading': "Caricamento di Usque",
-  'app_name': 'Usque',
+  'app_name': '快网',
   'diag_fail_L4_SESSION_UNAVAILABLE': 'Sessione L4 non disponibile',
   'diag_fail_L4_PROTOCOL_ERROR': 'Errore del protocollo L4',
   'diag_fail_L4_CONNECT_REJECTED': 'L4 CONNECT rifiutato',
@@ -368,7 +368,7 @@ const Map<String, String> kItCatalog = <String, String>{
       'Controlla i problemi di connessione, esporta i registri e gestisci i dati locali.',
   'engine_status': 'Informazioni sulla connessione',
   'version': 'Versione',
-  'app_version': 'Usque 0.4.0',
+  'app_version': '快网 0.4.0',
   'logs': 'Log locali',
   'export_diagnostics': 'Esporta pacchetto diagnostico',
   'diagnostics_saved': 'Pacchetto diagnostico salvato in',

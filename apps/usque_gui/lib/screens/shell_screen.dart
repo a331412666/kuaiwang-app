@@ -781,7 +781,7 @@ class _RailLeading extends StatelessWidget {
             ),
             Expanded(
               child: Text(
-                'Usque',
+                '快网',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: Theme.of(context).textTheme.titleLarge,

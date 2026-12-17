@@ -20,7 +20,7 @@ android {
     defaultConfig {
         // Release stays on the public id. Local validation sets
         // USQUE_ANDROID_APPLICATION_ID so a sideload does not replace it.
-        val releaseApplicationId = "io.github.georgexie2333.usque"
+        val releaseApplicationId = "com.kuaiwang"
         val requestedApplicationId =
             System.getenv("USQUE_ANDROID_APPLICATION_ID")?.trim().orEmpty()
         if (requestedApplicationId.isNotEmpty()) {
@@ -247,6 +247,7 @@ fun registerRustAndroidBuild(
     )
     outputs.dir(file("src/main/jniLibs"))
     inputs.property("rustAbiFilter", rustAbiFilter)
+    onlyIf { !project.file("src/main/jniLibs/arm64-v8a/libusque_android.so").exists() }
 }
 
 val buildRustAndroidDebug = registerRustAndroidBuild("buildRustAndroidDebug", "debug")

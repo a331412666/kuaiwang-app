@@ -79,7 +79,7 @@ class _PreviewAppState extends State<PreviewApp> {
   @override
   Widget build(BuildContext context) => !_ready
       ? MaterialApp(
-          title: 'Usque',
+          title: '快网',
           debugShowCheckedModeBanner: false,
           theme: UsqueTheme.light(),
           home: const Scaffold(

@@ -26,7 +26,7 @@ const Map<String, String> kEsCatalog = <String, String>{
   'diag_skip_deep':
       'Selecciona el modo profundo para ejecutar esta comprobación.',
   'app_loading': "Cargando Usque",
-  'app_name': 'Usque',
+  'app_name': '快网',
   'diag_fail_L4_SESSION_UNAVAILABLE': 'Sesión L4 no disponible',
   'diag_fail_L4_PROTOCOL_ERROR': 'Error de protocolo L4',
   'diag_fail_L4_CONNECT_REJECTED': 'L4 CONNECT rechazado',
@@ -367,7 +367,7 @@ const Map<String, String> kEsCatalog = <String, String>{
       'Revisa problemas de conexión, exporta registros y administra los datos locales.',
   'engine_status': 'Información de conexión',
   'version': 'Versión',
-  'app_version': 'Usque 0.4.0',
+  'app_version': '快网 0.4.0',
   'logs': 'Registros locales',
   'export_diagnostics': 'Exportar paquete de diagnóstico',
   'diagnostics_saved': 'Paquete de diagnóstico guardado en',

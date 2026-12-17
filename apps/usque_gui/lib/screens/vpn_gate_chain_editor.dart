@@ -1005,7 +1005,7 @@ class _VpnGateChainEditorState extends State<VpnGateChainEditor>
                         child: TextButton(
                           onPressed: () => showLicensePage(
                             context: context,
-                            applicationName: 'Usque',
+                            applicationName: '快网',
                           ),
                           child: Text(
                             MaterialLocalizations.of(context).licensesPageTitle,
