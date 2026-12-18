@@ -260,10 +260,12 @@ void main() {
       expect(find.text('GATE_CHILD'), findsNothing);
     });
 
-    testWidgets('returning from background relocks and rechecks updates', (
+    testWidgets('returning from background within 24 hours does not relock', (
       tester,
     ) async {
       var checks = 0;
+      final start = DateTime(2026, 1, 1, 12);
+      var current = start;
       await tester.pumpWidget(
         _wrap(
           StartupGate(
@@ -273,6 +275,9 @@ void main() {
               return null;
             },
             openUrl: (_) async {},
+            readUnlockedAt: () async => null,
+            writeUnlockedAt: (_) async {},
+            now: () => current,
             child: const Text('GATE_CHILD'),
           ),
         ),
@@ -283,50 +288,175 @@ void main() {
       expect(find.text('GATE_CHILD'), findsOneWidget);
       expect(checks, 1);
 
+      current = start.add(const Duration(hours: 3));
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
       await tester.pump();
       expect(find.text('GATE_CHILD'), findsOneWidget);
 
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       await tester.pumpAndSettle();
-      expect(find.text('请输入密码'), findsOneWidget);
-      expect(find.text('GATE_CHILD'), findsNothing);
-
-      await _enterPin(tester, '1111');
-      await _tapConfirm(tester);
-      await tester.pumpAndSettle();
+      expect(find.text('请输入密码'), findsNothing);
       expect(find.text('GATE_CHILD'), findsOneWidget);
-      expect(checks, 2);
+      expect(checks, 1);
     });
 
-    testWidgets('late update check completing after relock stays locked', (
+    testWidgets(
+      'late update check completing after relock after 24 hours stays locked',
+      (tester) async {
+        final pending = Completer<ReleaseInfo?>();
+        var checks = 0;
+        final start = DateTime(2026, 1, 1, 12);
+        var current = start;
+        await tester.pumpWidget(
+          _wrap(
+            StartupGate(
+              verifyPin: (_) async => true,
+              checkUpdate: () {
+                checks += 1;
+                return pending.future;
+              },
+              openUrl: (_) async {},
+              readUnlockedAt: () async => null,
+              writeUnlockedAt: (_) async {},
+              now: () => current,
+              child: const Text('GATE_CHILD'),
+            ),
+          ),
+        );
+        await _enterPin(tester, '1111');
+        await _tapConfirm(tester);
+        await tester.pump();
+        expect(find.text('正在检查更新…'), findsOneWidget);
+
+        current = start.add(const Duration(hours: 25));
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        await tester.pump();
+        expect(find.text('请输入密码'), findsOneWidget);
+
+        pending.complete(null);
+        await tester.pumpAndSettle();
+        expect(find.text('请输入密码'), findsOneWidget);
+        expect(find.text('GATE_CHILD'), findsNothing);
+        expect(checks, 1);
+
+        await _enterPin(tester, '1111');
+        await _tapConfirm(tester);
+        await tester.pumpAndSettle();
+        expect(find.text('GATE_CHILD'), findsOneWidget);
+        expect(checks, 2);
+      },
+    );
+
+    testWidgets('reopening within 24 hours skips the lock screen', (
       tester,
     ) async {
-      final pending = Completer<ReleaseInfo?>();
+      final now = DateTime(2026, 1, 1, 12);
+      var checks = 0;
+      var verified = 0;
       await tester.pumpWidget(
         _wrap(
           StartupGate(
-            verifyPin: (_) async => true,
-            checkUpdate: () => pending.future,
+            verifyPin: (_) async {
+              verified += 1;
+              return true;
+            },
+            checkUpdate: () async {
+              checks += 1;
+              return null;
+            },
             openUrl: (_) async {},
+            readUnlockedAt: () async =>
+                now.subtract(const Duration(hours: 1)),
+            writeUnlockedAt: (_) async {},
+            now: () => now,
             child: const Text('GATE_CHILD'),
           ),
         ),
       );
-      await _enterPin(tester, '1111');
-      await _tapConfirm(tester);
-      await tester.pump();
-      expect(find.text('正在检查更新…'), findsOneWidget);
+      await tester.pumpAndSettle();
+      expect(find.text('请输入密码'), findsNothing);
+      expect(find.text('GATE_CHILD'), findsOneWidget);
+      expect(checks, 1);
+      expect(verified, 0);
+    });
 
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
-      await tester.pump();
-      expect(find.text('请输入密码'), findsOneWidget);
-
-      pending.complete(null);
+    testWidgets('reopening after 24 hours requires the PIN again', (
+      tester,
+    ) async {
+      final now = DateTime(2026, 1, 1, 12);
+      var checks = 0;
+      await tester.pumpWidget(
+        _wrap(
+          StartupGate(
+            verifyPin: (_) async => true,
+            checkUpdate: () async {
+              checks += 1;
+              return null;
+            },
+            openUrl: (_) async {},
+            readUnlockedAt: () async =>
+                now.subtract(const Duration(hours: 25)),
+            writeUnlockedAt: (_) async {},
+            now: () => now,
+            child: const Text('GATE_CHILD'),
+          ),
+        ),
+      );
       await tester.pumpAndSettle();
       expect(find.text('请输入密码'), findsOneWidget);
       expect(find.text('GATE_CHILD'), findsNothing);
+      expect(checks, 0);
+    });
+
+    testWidgets('first launch without a stored unlock time requires the PIN', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        _wrap(
+          StartupGate(
+            verifyPin: (_) async => true,
+            checkUpdate: () async => null,
+            openUrl: (_) async {},
+            readUnlockedAt: () async => null,
+            writeUnlockedAt: (_) async {},
+            child: const Text('GATE_CHILD'),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('请输入密码'), findsOneWidget);
+      expect(find.text('GATE_CHILD'), findsNothing);
+    });
+
+    testWidgets('correct PIN persists the current unlock time', (tester) async {
+      final now = DateTime(2026, 1, 1, 12);
+      final written = <DateTime>[];
+      await tester.pumpWidget(
+        _wrap(
+          StartupGate(
+            verifyPin: (_) async => true,
+            checkUpdate: () async => null,
+            openUrl: (_) async {},
+            readUnlockedAt: () async => null,
+            writeUnlockedAt: (time) async {
+              written.add(time);
+            },
+            now: () => now,
+            child: const Text('GATE_CHILD'),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(written, isEmpty);
+
+      await _enterPin(tester, '1111');
+      await _tapConfirm(tester);
+      await tester.pumpAndSettle();
+      expect(written, <DateTime>[now]);
+      expect(find.text('GATE_CHILD'), findsOneWidget);
     });
 
     testWidgets('confirm with fewer than four digits does not submit', (

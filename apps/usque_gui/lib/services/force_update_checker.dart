@@ -7,7 +7,7 @@ import '../models/app_models.dart';
 /// Version compiled into the app; the build script passes `--dart-define`.
 const String kAppVersion = String.fromEnvironment(
   'APP_VERSION',
-  defaultValue: '4.6.5',
+  defaultValue: '4.6.6',
 );
 
 const String _kReleaseApiUrl =
@@ -76,7 +76,7 @@ Future<ReleaseInfo?> fetchLatestRelease() async {
     final request = await client
         .getUrl(Uri.parse(_kReleaseApiUrl))
         .timeout(const Duration(seconds: 8));
-    request.headers.set(HttpHeaders.userAgentHeader, 'Kuaiwang-App/4.6.5');
+    request.headers.set(HttpHeaders.userAgentHeader, 'Kuaiwang-App/4.6.6');
     request.headers.set(HttpHeaders.acceptHeader, 'application/vnd.github+json');
     final response = await request.close().timeout(const Duration(seconds: 8));
     final body = await response

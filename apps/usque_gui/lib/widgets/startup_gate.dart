@@ -7,11 +7,15 @@ import 'package:url_launcher/url_launcher.dart';
 import '../models/app_models.dart';
 import '../services/force_update_checker.dart';
 import '../services/pin_lock.dart';
+import '../services/startup_unlock_store.dart';
 import '../services/update_downloader.dart';
 
 typedef PinVerifier = Future<bool> Function(String pin);
 typedef UpdateChecker = Future<ReleaseInfo?> Function();
 typedef UrlOpener = Future<void> Function(Uri uri);
+typedef UnlockedAtReader = Future<DateTime?> Function();
+typedef UnlockedAtWriter = Future<void> Function(DateTime time);
+typedef ClockNow = DateTime Function();
 typedef UpdatePackageVerifier =
     Future<void> Function({
       required String path,
@@ -41,6 +45,9 @@ class StartupGate extends StatefulWidget {
     this.updateDownloader,
     this.verifyUpdatePackage,
     this.installUpdatePackage,
+    this.readUnlockedAt,
+    this.writeUnlockedAt,
+    this.now,
   });
 
   final Widget child;
@@ -50,6 +57,9 @@ class StartupGate extends StatefulWidget {
   final UpdateDownloader? updateDownloader;
   final UpdatePackageVerifier? verifyUpdatePackage;
   final UpdatePackageInstaller? installUpdatePackage;
+  final UnlockedAtReader? readUnlockedAt;
+  final UnlockedAtWriter? writeUnlockedAt;
+  final ClockNow? now;
 
   @override
   State<StartupGate> createState() => _StartupGateState();
@@ -71,6 +81,7 @@ class _StartupGateState extends State<StartupGate>
   Timer? _lockoutTimer;
   bool _wasBackgrounded = false;
   int _session = 0;
+  DateTime? _unlockedAt;
   _UpdateStage _updateStage = _UpdateStage.idle;
   UpdateDownloadCancellation? _cancellation;
   int _downloadedBytes = 0;
@@ -86,7 +97,45 @@ class _StartupGateState extends State<StartupGate>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    unawaited(_restoreUnlockState());
+  }
+
+  DateTime _now() => (widget.now ?? DateTime.now)();
+
+  /// A remembered unlock is valid only while it is not in the future and is
+  /// less than 24 hours old. Future timestamps (clock rollback) require PIN.
+  bool _isUnlockValid(DateTime unlockedAt) {
+    final elapsed = _now().difference(unlockedAt);
+    return !elapsed.isNegative && elapsed < kStartupPinUnlockWindow;
+  }
+
+  Future<void> _restoreUnlockState() async {
+    final session = _session;
+    DateTime? last;
+    try {
+      last = await (widget.readUnlockedAt ?? readStartupPinUnlockedAt)();
+    } on Object {
+      last = null;
+    }
+    if (!mounted || session != _session) return;
+    if (last != null && _isUnlockValid(last)) {
+      _unlockedAt = last;
+      debugPrint('KUAIWANG_GATE unlock_cached');
+      setState(() {
+        _phase = _GatePhase.checking;
+      });
+      await _checkForUpdate(session);
+      return;
+    }
     debugPrint('KUAIWANG_GATE locked');
+  }
+
+  Future<void> _persistUnlockTime(DateTime time) async {
+    try {
+      await (widget.writeUnlockedAt ?? writeStartupPinUnlockedAt)(time);
+    } on Object {
+      // Best effort; the in-memory unlock still applies for this session.
+    }
   }
 
   @override
@@ -107,7 +156,10 @@ class _StartupGateState extends State<StartupGate>
       case AppLifecycleState.resumed:
         if (_wasBackgrounded) {
           _wasBackgrounded = false;
-          if (_phase != _GatePhase.locked) {
+          final unlockedAt = _unlockedAt;
+          final stillUnlocked =
+              unlockedAt != null && _isUnlockValid(unlockedAt);
+          if (_phase != _GatePhase.locked && !stillUnlocked) {
             _relock();
           }
         }
@@ -203,12 +255,15 @@ class _StartupGateState extends State<StartupGate>
     }
     debugPrint('KUAIWANG_GATE pin_ok');
     _failedAttempts = 0;
+    final unlockedAt = _now();
+    _unlockedAt = unlockedAt;
     setState(() {
       _verifying = false;
       _pin = '';
       _pinError = false;
       _phase = _GatePhase.checking;
     });
+    unawaited(_persistUnlockTime(unlockedAt));
     await _checkForUpdate(session);
   }
 
