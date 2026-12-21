@@ -119,6 +119,14 @@ class AboutFragment : Fragment() {
             }
         }
 
+        binding.swClickSpeech.isChecked = store.isClickSpeechEnabled()
+        binding.swClickSpeech.setOnCheckedChangeListener { _, checked ->
+            store.setClickSpeechEnabled(checked)
+            if (!checked) {
+                (activity as? MainActivity)?.stopClickSpeech()
+            }
+        }
+
         binding.tvAboutVersion.text = "v${BuildConfig.VERSION_NAME}"
         binding.btnCheckUpdateAbout.setOnClickListener { checkForUpdates() }
 

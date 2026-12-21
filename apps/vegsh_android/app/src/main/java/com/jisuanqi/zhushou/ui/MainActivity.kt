@@ -100,6 +100,11 @@ class MainActivity : AppCompatActivity() {
         return handled
     }
 
+    /** 设置页关闭点击语音播报时调用，立即停掉正在播放的语音。 */
+    fun stopClickSpeech() {
+        clickSpeaker?.stopCurrent()
+    }
+
     override fun onDestroy() {
         clickSpeaker?.release()
         clickSpeaker = null

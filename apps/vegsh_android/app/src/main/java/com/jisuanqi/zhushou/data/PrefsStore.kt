@@ -123,6 +123,13 @@ class PrefsStore(context: Context) {
         prefs.edit().putBoolean(KEY_CONNECTIVITY_CHECK, enabled).apply()
     }
 
+    // 点击语音播报（默认开）
+    fun isClickSpeechEnabled(): Boolean = prefs.getBoolean(KEY_CLICK_SPEECH_ENABLED, true)
+
+    fun setClickSpeechEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_CLICK_SPEECH_ENABLED, enabled).apply()
+    }
+
     fun getConnectivityUrl(): String = prefs.getString(KEY_CONNECTIVITY_URL, null) ?: DEFAULT_CONNECTIVITY_URL
 
     fun applyConnectivityUrl(input: String): String? {
@@ -339,6 +346,8 @@ class PrefsStore(context: Context) {
         private const val KEY_WARP_NODES = "warp_nodes"
         private const val KEY_WARP_SCAN_SCOPE = "warp_scan_scope"
         private const val KEY_CONNECTIVITY_CHECK = "google_connectivity_check_enabled"
+        private const val KEY_CLICK_SPEECH_ENABLED = "click_speech_enabled"
+        const val PREFS_NAME = "vegsh_prefs"
         private const val KEY_CONNECTIVITY_URL = "connectivity_url"
         private const val KEY_AUTO_LOWEST_WARP = "auto_lowest_warp"
         private const val KEY_MANUAL_WARP_NODE = "manual_warp_node"

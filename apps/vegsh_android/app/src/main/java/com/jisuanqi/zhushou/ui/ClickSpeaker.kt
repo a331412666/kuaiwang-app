@@ -1,6 +1,8 @@
 package com.jisuanqi.zhushou.ui
 
 import android.content.Context
+import android.content.SharedPreferences
+import com.jisuanqi.zhushou.data.PrefsStore
 import android.os.SystemClock
 import android.speech.tts.TextToSpeech
 import android.view.MotionEvent
@@ -36,6 +38,20 @@ class ClickSpeaker(private val context: Context) {
 
     private var lastSpeakAt = 0L
     private var lastSpoken: String? = null
+
+    private val prefs: SharedPreferences? = try {
+        context.applicationContext.getSharedPreferences(PrefsStore.PREFS_NAME, Context.MODE_PRIVATE)
+    } catch (_: Throwable) {
+        null
+    }
+
+    /** 点击语音播报开关：每次播报前实时读取偏好，设置页切换立即生效。 */
+    val enabled: Boolean
+        get() = try {
+            prefs?.getBoolean(KEY_CLICK_SPEECH_ENABLED, true) ?: true
+        } catch (_: Throwable) {
+            true
+        }
 
     private var downView: View? = null
     private var downX = 0f
@@ -117,7 +133,10 @@ class ClickSpeaker(private val context: Context) {
 
     /** 供代码里主动播报一段文字（例如没有对应 View 的语音反馈）。 */
     fun speak(text: String) {
-        if (failed) return
+        if (failed || !enabled) {
+            pendingText = null
+            return
+        }
         val clean = clamp(text)
         if (clean.isEmpty()) return
         val now = SystemClock.uptimeMillis()
@@ -138,6 +157,15 @@ class ClickSpeaker(private val context: Context) {
             tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "click")
         } catch (_: Throwable) {
         }
+    }
+
+    /** 关闭时立刻停止正在播报的内容。 */
+    fun stopCurrent() {
+        try {
+            tts?.stop()
+        } catch (_: Throwable) {
+        }
+        pendingText = null
     }
 
     fun release() {
@@ -270,5 +298,6 @@ class ClickSpeaker(private val context: Context) {
 
     companion object {
         private val WHITESPACE = Regex("\\s+")
+        private const val KEY_CLICK_SPEECH_ENABLED = "click_speech_enabled"
     }
 }
