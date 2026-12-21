@@ -236,18 +236,6 @@
                             android:text="v1.2.6"
                             android:textColor="@color/accent_primary"
                             android:textSize="12sp" />
-
-                        <TextView
-                            android:id="@+id/tvAboutRepoLink"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:foreground="?attr/selectableItemBackground"
-                            android:text="https://github.com/a331412666/kuaiwang-app"
-                            android:textColor="@color/accent_secondary"
-                            android:textSize="11.5sp" />
                     </LinearLayout>
                 </LinearLayout>
 
@@ -256,25 +244,11 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:orientation="horizontal">
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnOpenGithubRepo"
-                        style="@style/Widget.Material3.Button.TonalButton"
-                        android:layout_width="0dp"
-                        android:layout_height="38dp"
-                        android:layout_marginEnd="8dp"
-                        android:layout_weight="1"
-                        android:insetTop="0dp"
-                        android:insetBottom="0dp"
-                        android:text="GitHub 项目主页"
-                        android:textSize="12sp" />
-
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnCheckUpdateAbout"
                         style="@style/Widget.Material3.Button"
-                        android:layout_width="0dp"
+                        android:layout_width="match_parent"
                         android:layout_height="38dp"
-                        android:layout_weight="1"
                         android:insetTop="0dp"
                         android:insetBottom="0dp"
                         android:text="检查更新"

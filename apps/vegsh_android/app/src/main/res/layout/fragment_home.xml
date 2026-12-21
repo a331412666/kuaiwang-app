@@ -448,7 +448,7 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- GitHub Repo & Update Card -->
+        <!-- Version & Update Card -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -480,22 +480,10 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="项目主页与版本更新"
+                            android:text="版本更新"
                             android:textColor="@color/text_primary"
                             android:textSize="15sp"
                             android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvHomeRepoLink"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:foreground="?attr/selectableItemBackground"
-                            android:text="https://github.com/a331412666/kuaiwang-app"
-                            android:textColor="@color/accent_secondary"
-                            android:textSize="11.5sp" />
                     </LinearLayout>
 
                     <com.google.android.material.button.MaterialButton

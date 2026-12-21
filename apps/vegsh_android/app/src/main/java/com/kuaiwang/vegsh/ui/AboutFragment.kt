@@ -120,13 +120,6 @@ class AboutFragment : Fragment() {
         }
 
         binding.tvAboutVersion.text = "v${BuildConfig.VERSION_NAME}"
-        binding.tvAboutRepoLink.text = UpdateChecker.GITHUB_REPO_URL
-
-        val openRepo = {
-            UpdateChecker.openUrl(requireContext(), UpdateChecker.GITHUB_REPO_URL)
-        }
-        binding.tvAboutRepoLink.setOnClickListener { openRepo() }
-        binding.btnOpenGithubRepo.setOnClickListener { openRepo() }
         binding.btnCheckUpdateAbout.setOnClickListener { checkForUpdates() }
 
         binding.rvOpenSource.layoutManager = LinearLayoutManager(requireContext())
@@ -158,7 +151,7 @@ class AboutFragment : Fragment() {
                 }
                 UpdateChecker.showUpdateDialog(requireContext(), info)
             }.onFailure { err ->
-                val msg = err.message ?: "无法连接 GitHub"
+                val msg = err.message ?: "无法连接更新服务器"
                 binding.tvUpdateStatusAbout.text = "检查更新失败：$msg"
                 Toast.makeText(
                     requireContext(),

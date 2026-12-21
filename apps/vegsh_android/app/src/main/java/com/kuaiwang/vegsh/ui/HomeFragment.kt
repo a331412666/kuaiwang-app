@@ -100,11 +100,7 @@ class HomeFragment : Fragment() {
             (activity as? MainActivity)?.navigateToExitConnections(autoRefreshProton = true)
         }
 
-        binding.tvHomeRepoLink.text = UpdateChecker.GITHUB_REPO_URL
         binding.tvHomeVersionInfo.text = "当前版本：v${BuildConfig.VERSION_NAME}"
-        binding.tvHomeRepoLink.setOnClickListener {
-            UpdateChecker.openUrl(requireContext(), UpdateChecker.GITHUB_REPO_URL)
-        }
         binding.btnCheckUpdateHome.setOnClickListener {
             checkForUpdates()
         }
@@ -619,7 +615,7 @@ class HomeFragment : Fragment() {
                 }
                 UpdateChecker.showUpdateDialog(requireContext(), info)
             }.onFailure { err ->
-                val msg = err.message ?: "无法连接 GitHub"
+                val msg = err.message ?: "无法连接更新服务器"
                 binding.tvHomeVersionInfo.text = "检查更新失败：$msg"
                 Toast.makeText(
                     requireContext(),

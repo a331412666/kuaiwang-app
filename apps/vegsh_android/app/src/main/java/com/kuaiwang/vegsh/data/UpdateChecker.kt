@@ -42,7 +42,6 @@ data class UpdateCheckResult(
 
 object UpdateChecker {
 
-    const val GITHUB_REPO_URL = "https://github.com/a331412666/kuaiwang-app"
     const val GITHUB_RELEASES_URL = "https://github.com/a331412666/kuaiwang-app/releases"
     // 本仓库同时发布「快网」(kuaiwang-*) 与「Vegsh」(vegsh-*) 两种 Release，
     // 因此不使用 /releases/latest，而是拉取发布列表后只筛选 Vegsh 自己的发布。
@@ -88,13 +87,13 @@ object UpdateChecker {
                 client.newCall(request).execute().use { resp ->
                     val bodyStr = resp.body?.string().orEmpty()
                     if (!resp.isSuccessful) {
-                        val hint = if (resp.code == 403) "（GitHub API 频率受限，请稍后再试）" else ""
-                        throw IllegalStateException("GitHub 返回 HTTP ${resp.code}$hint")
+                        val hint = if (resp.code == 403) "（更新服务频率受限，请稍后再试）" else ""
+                        throw IllegalStateException("更新服务返回 HTTP ${resp.code}$hint")
                     }
 
                     val rootEl = JsonParser.parseString(bodyStr)
                     if (!rootEl.isJsonArray) {
-                        throw IllegalStateException("未解析到 Release 列表")
+                        throw IllegalStateException("未解析到版本列表")
                     }
 
                     // 只认属于 Vegsh 的 Release：资产里有 vegsh-*.apk；
@@ -138,13 +137,13 @@ object UpdateChecker {
                     }
 
                     val root = bestRelease
-                        ?: throw IllegalStateException("仓库暂未发布 Vegsh 的 Release 版本")
+                        ?: throw IllegalStateException("暂未发布可用版本")
 
                     val tagName = root.get("tag_name")?.asString?.trim().orEmpty()
                     val releaseName = root.get("name")?.asString?.trim().orEmpty()
                         .ifBlank { "Vegsh $tagName" }
                     val releaseNotes = root.get("body")?.asString?.trim().orEmpty()
-                        .ifBlank { "暂无更新日志，请前往 GitHub Release 页面查看详情。" }
+                        .ifBlank { "暂无更新日志。" }
                     val htmlUrl = root.get("html_url")?.asString?.trim().orEmpty()
                         .ifBlank { GITHUB_RELEASES_URL }
 
@@ -190,7 +189,7 @@ object UpdateChecker {
             val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
             context.startActivity(intent)
         } catch (_: Throwable) {
-            Toast.makeText(context, "无法打开链接：$url", Toast.LENGTH_LONG).show()
+            Toast.makeText(context, "无法打开链接", Toast.LENGTH_LONG).show()
         }
     }
 
@@ -215,13 +214,6 @@ object UpdateChecker {
                 builder.setPositiveButton("立即下载更新") { _, _ ->
                     downloadAndInstallApk(context, result)
                 }
-                builder.setNeutralButton("查看 Release") { _, _ ->
-                    openUrl(context, result.releasePageUrl)
-                }
-            } else {
-                builder.setPositiveButton("前往下载") { _, _ ->
-                    openUrl(context, result.releasePageUrl)
-                }
             }
             builder.show()
         } else {
@@ -229,13 +221,10 @@ object UpdateChecker {
                 .setTitle("已是最新版本")
                 .setMessage(
                     "当前版本：v${result.currentVersion}\n" +
-                        "GitHub 最新 Release：v${result.latestVersion}\n\n" +
+                        "最新版本：v${result.latestVersion}\n\n" +
                         "无需更新。"
                 )
                 .setPositiveButton("确定", null)
-                .setNeutralButton("查看 Releases") { _, _ ->
-                    openUrl(context, result.releasePageUrl)
-                }
                 .show()
         }
     }
@@ -270,7 +259,7 @@ object UpdateChecker {
             setPadding(padH, padV, padH, padV / 2)
         }
         val tvStatus = TextView(context).apply {
-            text = "正在连接 GitHub 下载更新包…"
+            text = "正在下载更新包…"
             textSize = 13.5f
         }
         val progressBar = LinearProgressIndicator(context).apply {
@@ -351,12 +340,9 @@ object UpdateChecker {
                 if (context is Activity && !context.isFinishing && !context.isDestroyed) {
                     MaterialAlertDialogBuilder(context)
                         .setTitle("下载更新失败")
-                        .setMessage("下载 APK 失败：$msg\n\n请检查网络或开启代理后重试，也可改用浏览器下载。")
+                        .setMessage("下载 APK 失败：$msg\n\n请检查网络或开启代理后重试。")
                         .setPositiveButton("重试") { _, _ ->
                             downloadAndInstallApk(context, result)
-                        }
-                        .setNeutralButton("浏览器下载") { _, _ ->
-                            openUrl(context, result.apkDownloadUrl)
                         }
                         .setNegativeButton("关闭", null)
                         .show()
