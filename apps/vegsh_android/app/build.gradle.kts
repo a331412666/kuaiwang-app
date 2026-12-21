@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.kuaiwang.vegsh"
+    namespace = "com.jisuanqi.zhushou"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.kuaiwang.vegsh"
+        applicationId = "com.jisuanqi.zhushou"
         minSdk = 24
         targetSdk = 34
         versionCode = 29

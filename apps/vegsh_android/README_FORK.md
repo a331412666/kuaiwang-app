@@ -5,10 +5,10 @@
 
 ## 本仓库的修改
 
-- 包名 `com.vegsh.vpn` → `com.kuaiwang.vegsh`：`applicationId`、`namespace`、Kotlin 源码包名及目录（`app/src/main/java/com/kuaiwang/vegsh/`、`app/src/test/java/com/kuaiwang/vegsh/`）、`proguard-rules.pro`、`VegshVpnService` 的 5 个 `ACTION_*` 字符串常量、`FileProvider` authority（`${applicationId}.fileprovider`）。
-- `core/jni_glue.c` 中 29 个 JNI 导出符号由 `Java_com_vegsh_vpn_core_NativeVpnCore_*` 同步改为 `Java_com_kuaiwang_vegsh_core_NativeVpnCore_*`，与 `core.jni_bridge.go` 的 Go 导出函数及 `NativeVpnCore.kt` 的 29 个 `external fun` 一一对应。
+- 包名 `com.vegsh.vpn` → `com.jisuanqi.zhushou`：`applicationId`、`namespace`、Kotlin 源码包名及目录（`app/src/main/java/com/jisuanqi/zhushou/`、`app/src/test/java/com/jisuanqi/zhushou/`）、`proguard-rules.pro`、`VegshVpnService` 的 5 个 `ACTION_*` 字符串常量、`FileProvider` authority（`${applicationId}.fileprovider`）。
+- `core/jni_glue.c` 中 29 个 JNI 导出符号由 `Java_com_vegsh_vpn_core_NativeVpnCore_*` 同步改为 `Java_com_jisuanqi_zhushou_core_NativeVpnCore_*`，与 `core.jni_bridge.go` 的 Go 导出函数及 `NativeVpnCore.kt` 的 29 个 `external fun` 一一对应。
 - 未包含预编译 `.so`（`app/src/main/jniLibs/` 已被 `.gitignore` 忽略），需按下面步骤现编。
-- `strings.xml` 的 `app_name` 仍为 `Vegsh`，`core/go.mod` 的 Go 模块路径 `github.com/vegsh/vegsh-core` 未改（非 Android 包名）。
+- `strings.xml` 的 `app_name` 已改为 `计算器助手`（包名之外的显示名同步改），`core/go.mod` 的 Go 模块路径 `github.com/vegsh/vegsh-core` 未改（非 Android 包名）。
 - 按 GPL-3.0 保留上游版权与许可证，本分支同样以 GPL-3.0 分发。
 
 ## 构建

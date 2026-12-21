@@ -43,13 +43,13 @@ static jstring cstr_to_jstring_and_free(JNIEnv* env, char* s) {
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_kuaiwang_vegsh_core_NativeVpnCore_generateKeyPair(JNIEnv* env, jobject thiz) {
+Java_com_jisuanqi_zhushou_core_NativeVpnCore_generateKeyPair(JNIEnv* env, jobject thiz) {
     (void)thiz;
     return cstr_to_jstring_and_free(env, VegshGenerateKeyPair());
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_kuaiwang_vegsh_core_NativeVpnCore_scanWarpEndpoints(JNIEnv* env, jobject thiz, jstring reqJson) {
+Java_com_jisuanqi_zhushou_core_NativeVpnCore_scanWarpEndpoints(JNIEnv* env, jobject thiz, jstring reqJson) {
     (void)thiz;
     const char* req = (*env)->GetStringUTFChars(env, reqJson, NULL);
     char* res = VegshScanWarpEndpoints((char*)req);
@@ -58,20 +58,20 @@ Java_com_kuaiwang_vegsh_core_NativeVpnCore_scanWarpEndpoints(JNIEnv* env, jobjec
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_kuaiwang_vegsh_core_NativeVpnCore_getScanProgress(JNIEnv* env, jobject thiz, jlong since) {
+Java_com_jisuanqi_zhushou_core_NativeVpnCore_getScanProgress(JNIEnv* env, jobject thiz, jlong since) {
     (void)thiz;
     return cstr_to_jstring_and_free(env, VegshGetScanProgress((long long)since));
 }
 
 JNIEXPORT void JNICALL
-Java_com_kuaiwang_vegsh_core_NativeVpnCore_cancelWarpScan(JNIEnv* env, jobject thiz, jlong scanID) {
+Java_com_jisuanqi_zhushou_core_NativeVpnCore_cancelWarpScan(JNIEnv* env, jobject thiz, jlong scanID) {
     (void)env;
     (void)thiz;
     VegshCancelWarpScan((long long)scanID);
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_kuaiwang_vegsh_core_NativeVpnCore_startWireGuard(JNIEnv* env, jobject thiz, jint tunFd, jstring cfgJson) {
+Java_com_jisuanqi_zhushou_core_NativeVpnCore_startWireGuard(JNIEnv* env, jobject thiz, jint tunFd, jstring cfgJson) {
     (void)thiz;
     const char* cfg = (*env)->GetStringUTFChars(env, cfgJson, NULL);
     char* res = VegshStartWireGuard((int)tunFd, (char*)cfg);
@@ -80,7 +80,7 @@ Java_com_kuaiwang_vegsh_core_NativeVpnCore_startWireGuard(JNIEnv* env, jobject t
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_kuaiwang_vegsh_core_NativeVpnCore_prepareChainWarpVpnGate(JNIEnv* env, jobject thiz, jstring wgCfgJson, jstring ovpnCfg) {
+Java_com_jisuanqi_zhushou_core_NativeVpnCore_prepareChainWarpVpnGate(JNIEnv* env, jobject thiz, jstring wgCfgJson, jstring ovpnCfg) {
     (void)thiz;
     const char* wg = (*env)->GetStringUTFChars(env, wgCfgJson, NULL);
     const char* ovpn = (*env)->GetStringUTFChars(env, ovpnCfg, NULL);
@@ -91,7 +91,7 @@ Java_com_kuaiwang_vegsh_core_NativeVpnCore_prepareChainWarpVpnGate(JNIEnv* env, 
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_kuaiwang_vegsh_core_NativeVpnCore_prepareDirectVpnGate(JNIEnv* env, jobject thiz, jstring ovpnCfg) {
+Java_com_jisuanqi_zhushou_core_NativeVpnCore_prepareDirectVpnGate(JNIEnv* env, jobject thiz, jstring ovpnCfg) {
     (void)thiz;
     const char* ovpn = (*env)->GetStringUTFChars(env, ovpnCfg, NULL);
     char* res = VegshPrepareDirectVpnGate((char*)ovpn);
@@ -100,25 +100,25 @@ Java_com_kuaiwang_vegsh_core_NativeVpnCore_prepareDirectVpnGate(JNIEnv* env, job
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_kuaiwang_vegsh_core_NativeVpnCore_attachTunToOpenVPN(JNIEnv* env, jobject thiz, jint tunFd) {
+Java_com_jisuanqi_zhushou_core_NativeVpnCore_attachTunToOpenVPN(JNIEnv* env, jobject thiz, jint tunFd) {
     (void)thiz;
     return cstr_to_jstring_and_free(env, VegshAttachTunToOpenVPN((int)tunFd));
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_kuaiwang_vegsh_core_NativeVpnCore_stopVpn(JNIEnv* env, jobject thiz) {
+Java_com_jisuanqi_zhushou_core_NativeVpnCore_stopVpn(JNIEnv* env, jobject thiz) {
     (void)thiz;
     return cstr_to_jstring_and_free(env, VegshStopVpn());
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_kuaiwang_vegsh_core_NativeVpnCore_getStats(JNIEnv* env, jobject thiz, jboolean traffic) {
+Java_com_jisuanqi_zhushou_core_NativeVpnCore_getStats(JNIEnv* env, jobject thiz, jboolean traffic) {
     (void)thiz;
     return cstr_to_jstring_and_free(env, VegshGetStats((int)traffic));
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_kuaiwang_vegsh_core_NativeVpnCore_fetchVpnGateNodes(JNIEnv* env, jobject thiz, jstring reqJson) {
+Java_com_jisuanqi_zhushou_core_NativeVpnCore_fetchVpnGateNodes(JNIEnv* env, jobject thiz, jstring reqJson) {
     (void)thiz;
     const char* req = (*env)->GetStringUTFChars(env, reqJson, NULL);
     char* res = VegshFetchVpnGateNodes((char*)req);
@@ -127,7 +127,7 @@ Java_com_kuaiwang_vegsh_core_NativeVpnCore_fetchVpnGateNodes(JNIEnv* env, jobjec
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_kuaiwang_vegsh_core_NativeVpnCore_prepareChainWarpVpnGateAuto(JNIEnv* env, jobject thiz, jstring reqJson) {
+Java_com_jisuanqi_zhushou_core_NativeVpnCore_prepareChainWarpVpnGateAuto(JNIEnv* env, jobject thiz, jstring reqJson) {
     (void)thiz;
     const char* req = (*env)->GetStringUTFChars(env, reqJson, NULL);
     char* res = VegshPrepareChainWarpVpnGateAuto((char*)req);
@@ -136,7 +136,7 @@ Java_com_kuaiwang_vegsh_core_NativeVpnCore_prepareChainWarpVpnGateAuto(JNIEnv* e
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_kuaiwang_vegsh_core_NativeVpnCore_testVpnGate204(JNIEnv* env, jobject thiz, jstring reqJson) {
+Java_com_jisuanqi_zhushou_core_NativeVpnCore_testVpnGate204(JNIEnv* env, jobject thiz, jstring reqJson) {
     (void)thiz;
     const char* req = (*env)->GetStringUTFChars(env, reqJson, NULL);
     char* res = VegshTestVpnGate204((char*)req);
@@ -145,20 +145,20 @@ Java_com_kuaiwang_vegsh_core_NativeVpnCore_testVpnGate204(JNIEnv* env, jobject t
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_kuaiwang_vegsh_core_NativeVpnCore_getVpnGateTestProgress(JNIEnv* env, jobject thiz) {
+Java_com_jisuanqi_zhushou_core_NativeVpnCore_getVpnGateTestProgress(JNIEnv* env, jobject thiz) {
     (void)thiz;
     return cstr_to_jstring_and_free(env, VegshGetVpnGateTestProgress());
 }
 
 JNIEXPORT void JNICALL
-Java_com_kuaiwang_vegsh_core_NativeVpnCore_cancelVpnGateTest(JNIEnv* env, jobject thiz) {
+Java_com_jisuanqi_zhushou_core_NativeVpnCore_cancelVpnGateTest(JNIEnv* env, jobject thiz) {
     (void)env;
     (void)thiz;
     VegshCancelVpnGateTest();
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_kuaiwang_vegsh_core_NativeVpnCore_registerOrRefreshProtonGuest(JNIEnv* env, jobject thiz, jstring reqJson) {
+Java_com_jisuanqi_zhushou_core_NativeVpnCore_registerOrRefreshProtonGuest(JNIEnv* env, jobject thiz, jstring reqJson) {
     (void)thiz;
     const char* req = (*env)->GetStringUTFChars(env, reqJson, NULL);
     char* res = VegshRegisterOrRefreshProtonGuest((char*)req);
@@ -167,7 +167,7 @@ Java_com_kuaiwang_vegsh_core_NativeVpnCore_registerOrRefreshProtonGuest(JNIEnv* 
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_kuaiwang_vegsh_core_NativeVpnCore_prepareChainWarpProton(JNIEnv* env, jobject thiz, jstring reqJson) {
+Java_com_jisuanqi_zhushou_core_NativeVpnCore_prepareChainWarpProton(JNIEnv* env, jobject thiz, jstring reqJson) {
     (void)thiz;
     const char* req = (*env)->GetStringUTFChars(env, reqJson, NULL);
     char* res = VegshPrepareChainWarpProton((char*)req);
@@ -176,7 +176,7 @@ Java_com_kuaiwang_vegsh_core_NativeVpnCore_prepareChainWarpProton(JNIEnv* env, j
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_kuaiwang_vegsh_core_NativeVpnCore_attachTunToProton(JNIEnv* env, jobject thiz, jint tunFd, jstring reqJson) {
+Java_com_jisuanqi_zhushou_core_NativeVpnCore_attachTunToProton(JNIEnv* env, jobject thiz, jint tunFd, jstring reqJson) {
     (void)thiz;
     const char* req = (*env)->GetStringUTFChars(env, reqJson, NULL);
     char* res = VegshAttachTunToProton((int)tunFd, (char*)req);
@@ -185,7 +185,7 @@ Java_com_kuaiwang_vegsh_core_NativeVpnCore_attachTunToProton(JNIEnv* env, jobjec
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_kuaiwang_vegsh_core_NativeVpnCore_startWarpWebProxy(JNIEnv* env, jobject thiz, jstring reqJson) {
+Java_com_jisuanqi_zhushou_core_NativeVpnCore_startWarpWebProxy(JNIEnv* env, jobject thiz, jstring reqJson) {
     (void)thiz;
     const char* req = (*env)->GetStringUTFChars(env, reqJson, NULL);
     char* res = VegshStartWarpWebProxy((char*)req);
@@ -194,14 +194,14 @@ Java_com_kuaiwang_vegsh_core_NativeVpnCore_startWarpWebProxy(JNIEnv* env, jobjec
 }
 
 JNIEXPORT void JNICALL
-Java_com_kuaiwang_vegsh_core_NativeVpnCore_stopWarpWebProxy(JNIEnv* env, jobject thiz, jlong id) {
+Java_com_jisuanqi_zhushou_core_NativeVpnCore_stopWarpWebProxy(JNIEnv* env, jobject thiz, jlong id) {
     (void)env;
     (void)thiz;
     VegshStopWarpWebProxy((long long)id);
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_kuaiwang_vegsh_core_NativeVpnCore_probeWarpGoogle204(JNIEnv* env, jobject thiz, jstring reqJson) {
+Java_com_jisuanqi_zhushou_core_NativeVpnCore_probeWarpGoogle204(JNIEnv* env, jobject thiz, jstring reqJson) {
     (void)thiz;
     const char* req = (*env)->GetStringUTFChars(env, reqJson, NULL);
     char* res = VegshProbeWarpGoogle204((char*)req);
@@ -210,20 +210,20 @@ Java_com_kuaiwang_vegsh_core_NativeVpnCore_probeWarpGoogle204(JNIEnv* env, jobje
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_kuaiwang_vegsh_core_NativeVpnCore_registerMasqueAccount(JNIEnv* env, jobject thiz, jlong id) {
+Java_com_jisuanqi_zhushou_core_NativeVpnCore_registerMasqueAccount(JNIEnv* env, jobject thiz, jlong id) {
     (void)thiz;
     return cstr_to_jstring_and_free(env, VegshRegisterMasqueAccount((long long)id));
 }
 
 JNIEXPORT void JNICALL
-Java_com_kuaiwang_vegsh_core_NativeVpnCore_cancelMasqueRegistration(JNIEnv* env, jobject thiz, jlong id) {
+Java_com_jisuanqi_zhushou_core_NativeVpnCore_cancelMasqueRegistration(JNIEnv* env, jobject thiz, jlong id) {
     (void)env;
     (void)thiz;
     VegshCancelMasqueRegistration((long long)id);
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_kuaiwang_vegsh_core_NativeVpnCore_probeMasqueGoogle204(JNIEnv* env, jobject thiz, jstring reqJson) {
+Java_com_jisuanqi_zhushou_core_NativeVpnCore_probeMasqueGoogle204(JNIEnv* env, jobject thiz, jstring reqJson) {
     (void)thiz;
     const char* req = (*env)->GetStringUTFChars(env, reqJson, NULL);
     char* res = VegshProbeMasqueGoogle204((char*)req);
@@ -232,7 +232,7 @@ Java_com_kuaiwang_vegsh_core_NativeVpnCore_probeMasqueGoogle204(JNIEnv* env, job
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_kuaiwang_vegsh_core_NativeVpnCore_startMasque(JNIEnv* env, jobject thiz, jint tunFd, jstring cfgJson) {
+Java_com_jisuanqi_zhushou_core_NativeVpnCore_startMasque(JNIEnv* env, jobject thiz, jint tunFd, jstring cfgJson) {
     (void)thiz;
     const char* cfg = (*env)->GetStringUTFChars(env, cfgJson, NULL);
     char* res = VegshStartMasque((int)tunFd, (char*)cfg);
@@ -241,20 +241,20 @@ Java_com_kuaiwang_vegsh_core_NativeVpnCore_startMasque(JNIEnv* env, jobject thiz
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_kuaiwang_vegsh_core_NativeVpnCore_startLanProxy(JNIEnv* env, jobject thiz, jint port) {
+Java_com_jisuanqi_zhushou_core_NativeVpnCore_startLanProxy(JNIEnv* env, jobject thiz, jint port) {
     (void)thiz;
     return cstr_to_jstring_and_free(env, VegshStartLanProxy((int)port));
 }
 
 JNIEXPORT void JNICALL
-Java_com_kuaiwang_vegsh_core_NativeVpnCore_stopLanProxy(JNIEnv* env, jobject thiz) {
+Java_com_jisuanqi_zhushou_core_NativeVpnCore_stopLanProxy(JNIEnv* env, jobject thiz) {
     (void)env;
     (void)thiz;
     VegshStopLanProxy();
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_kuaiwang_vegsh_core_NativeVpnCore_pingActiveConnectivity(JNIEnv* env, jobject thiz, jstring url, jint timeoutMs) {
+Java_com_jisuanqi_zhushou_core_NativeVpnCore_pingActiveConnectivity(JNIEnv* env, jobject thiz, jstring url, jint timeoutMs) {
     (void)thiz;
     const char* address = (*env)->GetStringUTFChars(env, url, NULL);
     if (address == NULL) return NULL;
@@ -264,7 +264,7 @@ Java_com_kuaiwang_vegsh_core_NativeVpnCore_pingActiveConnectivity(JNIEnv* env, j
 }
 
 JNIEXPORT void JNICALL
-Java_com_kuaiwang_vegsh_core_NativeVpnCore_cancelActivePing(JNIEnv* env, jobject thiz) {
+Java_com_jisuanqi_zhushou_core_NativeVpnCore_cancelActivePing(JNIEnv* env, jobject thiz) {
     (void)env;
     (void)thiz;
     VegshCancelActivePing();

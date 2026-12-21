@@ -1,2 +1,2 @@
--keep class com.kuaiwang.vegsh.core.NativeVpnCore { *; }
--keep class com.kuaiwang.vegsh.data.** { *; }
+-keep class com.jisuanqi.zhushou.core.NativeVpnCore { *; }
+-keep class com.jisuanqi.zhushou.data.** { *; }
