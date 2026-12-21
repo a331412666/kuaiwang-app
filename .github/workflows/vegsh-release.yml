@@ -1,0 +1,281 @@
+name: Vegsh Android Release
+
+# 构建 apps/vegsh_android（Kotlin + Go 的 Vegsh Android 客户端）的 release APK，
+# 签名后以 `vegsh-<version>-arm64.apk` 发布到 GitHub Release。
+#
+# 为什么触发条件是 `v*` 而不是 `vegsh-v*`：
+#   客户端 UpdateChecker.normalizeVersion() 只做 `removePrefix("v").removePrefix("V")`，
+#   tag 若是 `vegsh-v1.2.8` 会得到 "vegsh-v1.2.8"，compareVersions() 解析为 0，
+#   在线更新将永远检测不到新版本。所以约定与现有 Vegsh tag 一致：`v1.2.7`、`v1.2.8`……
+#   由于本仓库同时有「快网」(usque) 的 `v4.x` tag，job 内会校验
+#   `apps/vegsh_android/app/build.gradle.kts` 的 versionName 与 tag 一致，
+#   不一致（例如快网 tag）就直接跳过，不会误构建/误发布。
+#
+# 发布前请先把 apps/vegsh_android/app/build.gradle.kts 的 versionName / versionCode 改好再打 tag：
+#   git tag v1.2.8 && git push origin v1.2.8
+#
+# 签名所需 GitHub Secrets（Settings → Secrets and variables → Actions）：
+#   VEGSH_KEYSTORE_BASE64  - vegsh-release.jks 的 base64（`base64 -w0 vegsh-release.jks`）
+#   VEGSH_STORE_PASSWORD   - keystore 密码
+#   VEGSH_KEY_ALIAS        - key 别名（如 vegsh）
+#   VEGSH_KEY_PASSWORD     - key 密码（若与 store 密码相同可留空，将由 store 密码回填）
+# 若未配置 VEGSH_KEYSTORE_BASE64，APK 将以未签名形式产出并发出 ::warning::（不能安装、
+# 也不能覆盖手机上已安装的 Vegsh）；签名配置好后同一版本需重新打 tag / 手动触发。
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: '版本号（如 1.2.8，留空则取 build.gradle.kts 中的 versionName）'
+        required: false
+        default: ''
+      publish:
+        description: '是否发布 GitHub Release（手动触发时；默认 true）'
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vegsh-release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  VEGSH_DIR: apps/vegsh_android
+  VEGSH_NDK_VERSION: 26.3.11579264
+  # Go 内核（core/go.mod）要求 go 1.25
+  VEGSH_GO_VERSION: '1.25.0'
+  # 与 build.gradle.kts 的 compileSdk / targetSdk 34 对齐
+  VEGSH_COMPILE_SDK: '34'
+  VEGSH_BUILD_TOOLS: '34.0.0'
+
+jobs:
+  release:
+    name: Build Vegsh release APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Resolve version and check it belongs to Vegsh
+        id: ver
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          REF_NAME: ${{ github.ref_name }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          build_gradle="$VEGSH_DIR/app/build.gradle.kts"
+          gradle_name=$(sed -nE 's/^[[:space:]]*versionName[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' "$build_gradle" | head -n1)
+          gradle_code=$(sed -nE 's/^[[:space:]]*versionCode[[:space:]]*=[[:space:]]*([0-9]+).*/\1/p' "$build_gradle" | head -n1)
+          echo "build.gradle.kts: versionName=$gradle_name versionCode=$gradle_code"
+
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            if [ -n "${INPUT_VERSION:-}" ]; then
+              version="${INPUT_VERSION#v}"
+            else
+              version="$gradle_name"
+            fi
+            tag="v${version}"
+          else
+            tag="$REF_NAME"
+            version="${tag#v}"
+            # 非 Vegsh 的 tag（如快网 v4.6.6）：versionName 对不上，整份 workflow 跳过
+            if [ "$version" != "$gradle_name" ]; then
+              echo "::notice::tag $tag 与 Vegsh 的 versionName $gradle_name 不一致，判定为快网/其他 Release，跳过 Vegsh 构建。"
+              echo "vegsh=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+
+          if [ "$version" != "$gradle_name" ]; then
+            echo "::error::版本号 $version 与 apps/vegsh_android/app/build.gradle.kts 的 versionName $gradle_name 不一致；请先修改 build.gradle.kts（含 versionCode 递增）再打 tag。"
+            echo "vegsh=false" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+          if [ -z "$gradle_code" ]; then
+            echo "::error::未能从 $build_gradle 解析 versionCode"
+            echo "vegsh=false" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+
+          echo "vegsh=true" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "version_code=$gradle_code" >> "$GITHUB_OUTPUT"
+          echo "Vegsh 版本: $version (versionCode $gradle_code), tag=$tag"
+
+      - name: Install JDK 17
+        if: steps.ver.outputs.vegsh == 'true'
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Go ${{ env.VEGSH_GO_VERSION }}
+        if: steps.ver.outputs.vegsh == 'true'
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ env.VEGSH_GO_VERSION }}
+          cache-dependency-path: apps/vegsh_android/core/go.sum
+
+      - name: Install Android SDK packages (platform, build-tools, NDK)
+        if: steps.ver.outputs.vegsh == 'true'
+        run: |
+          set -euo pipefail
+          android_sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
+          test -n "$android_sdk"
+          sdkmanager="$android_sdk/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$sdkmanager"
+          yes | "$sdkmanager" --licenses > /dev/null || true
+          "$sdkmanager" "platforms;android-${VEGSH_COMPILE_SDK}" "build-tools;${VEGSH_BUILD_TOOLS}" "ndk;${VEGSH_NDK_VERSION}" > /dev/null
+          ndk_dir="$android_sdk/ndk/${VEGSH_NDK_VERSION}"
+          test -x "$ndk_dir/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang"
+          echo "ANDROID_NDK_HOME=$ndk_dir" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_ROOT=$ndk_dir" >> "$GITHUB_ENV"
+          "$sdkmanager" --list_installed | grep -E "platforms;android-${VEGSH_COMPILE_SDK}|build-tools;${VEGSH_BUILD_TOOLS}|ndk;${VEGSH_NDK_VERSION}"
+
+      - name: Build Go core (libvegshcore.so for arm64-v8a + armeabi-v7a)
+        if: steps.ver.outputs.vegsh == 'true'
+        working-directory: apps/vegsh_android/core
+        run: |
+          set -euo pipefail
+          go version
+          bash build_android_libs.sh
+          test -s ../app/src/main/jniLibs/arm64-v8a/libvegshcore.so
+          test -s ../app/src/main/jniLibs/armeabi-v7a/libvegshcore.so
+          ls -lh ../app/src/main/jniLibs/*/libvegshcore.so
+
+      - name: Prepare Vegsh release keystore from secrets
+        id: keystore
+        if: steps.ver.outputs.vegsh == 'true'
+        env:
+          VEGSH_KEYSTORE_BASE64: ${{ secrets.VEGSH_KEYSTORE_BASE64 }}
+          VEGSH_STORE_PASSWORD: ${{ secrets.VEGSH_STORE_PASSWORD }}
+          VEGSH_KEY_ALIAS: ${{ secrets.VEGSH_KEY_ALIAS }}
+          VEGSH_KEY_PASSWORD: ${{ secrets.VEGSH_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "${VEGSH_KEYSTORE_BASE64:-}" ] || [ -z "${VEGSH_STORE_PASSWORD:-}" ]; then
+            echo "::warning::未配置 VEGSH_KEYSTORE_BASE64 / VEGSH_STORE_PASSWORD，本次产出为未签名 APK（无法安装，也不能覆盖手机上已装的 Vegsh）。请在仓库 Settings → Secrets and variables → Actions 配置 VEGSH_KEYSTORE_BASE64、VEGSH_STORE_PASSWORD、VEGSH_KEY_ALIAS、VEGSH_KEY_PASSWORD。"
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          ks_abs="$GITHUB_WORKSPACE/$VEGSH_DIR/vegsh-release.jks"
+          printf '%s' "$VEGSH_KEYSTORE_BASE64" | base64 --decode > "$ks_abs"
+          test -s "$ks_abs"
+          # build.gradle.kts 的 signingConfigs.release 读 rootProject.file("vegsh-release.jks")
+          #（即 apps/vegsh_android/vegsh-release.jks）与下述环境变量
+          {
+            echo "VEGSH_STORE_PASSWORD=$VEGSH_STORE_PASSWORD"
+            echo "VEGSH_KEY_ALIAS=${VEGSH_KEY_ALIAS:-vegsh}"
+            echo "VEGSH_KEY_PASSWORD=${VEGSH_KEY_PASSWORD:-$VEGSH_STORE_PASSWORD}"
+            echo "VEGSH_KEYSTORE_ABS=$ks_abs"
+          } >> "$GITHUB_ENV"
+          echo "signed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Assemble release APK
+        if: steps.ver.outputs.vegsh == 'true'
+        working-directory: apps/vegsh_android
+        run: |
+          set -euo pipefail
+          chmod +x gradlew
+          ./gradlew --no-daemon :app:assembleRelease
+          ls -l app/build/outputs/apk/release/
+          if [ "${{ steps.keystore.outputs.signed }}" = "true" ]; then
+            test -s app/build/outputs/apk/release/app-release.apk
+          else
+            test -s app/build/outputs/apk/release/app-release-unsigned.apk
+          fi
+
+      - name: Name and verify APK (vegsh-<version>-arm64.apk)
+        id: apk
+        if: steps.ver.outputs.vegsh == 'true'
+        env:
+          VERSION: ${{ steps.ver.outputs.version }}
+          SIGNED: ${{ steps.keystore.outputs.signed }}
+        run: |
+          set -euo pipefail
+          out_dir="$VEGSH_DIR/app/build/outputs/apk/release"
+          android_sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
+          apksigner="$android_sdk/build-tools/${VEGSH_BUILD_TOOLS}/apksigner"
+
+          dist="$RUNNER_TEMP/dist"
+          mkdir -p "$dist"
+          asset="$dist/vegsh-${VERSION}-arm64.apk"
+          if [ "$SIGNED" = "true" ]; then
+            cp "$out_dir/app-release.apk" "$asset"
+          else
+            cp "$out_dir/app-release-unsigned.apk" "$asset"
+          fi
+
+          # 至少包含 arm64-v8a 的 Go 内核与 Kotlin 代码
+          unzip -l "$asset" | grep -F "lib/arm64-v8a/libvegshcore.so"
+
+          if [ "$SIGNED" = "true" ]; then
+            "$apksigner" verify --verbose --print-certs "$asset"
+          else
+            echo "::warning::$asset 未签名，仅作为构建产物保留，不可安装。"
+          fi
+
+          sha256sum "$asset" | tee "$dist/SHA256SUMS"
+          echo "asset_path=$asset" >> "$GITHUB_OUTPUT"
+          echo "asset_name=$(basename "$asset")" >> "$GITHUB_OUTPUT"
+
+      - name: Write release notes
+        if: steps.ver.outputs.vegsh == 'true'
+        env:
+          VERSION: ${{ steps.ver.outputs.version }}
+          VERSION_CODE: ${{ steps.ver.outputs.version_code }}
+          TAG: ${{ steps.ver.outputs.tag }}
+          SIGNED: ${{ steps.keystore.outputs.signed }}
+          ASSET_NAME: ${{ steps.apk.outputs.asset_name }}
+        run: |
+          set -euo pipefail
+          sha=$(sha256sum "${{ steps.apk.outputs.asset_path }}" | awk '{print $1}')
+          size=$(stat -c %s "${{ steps.apk.outputs.asset_path }}")
+          notes="$RUNNER_TEMP/release-notes.md"
+          {
+            echo "## Vegsh Android ${VERSION}"
+            echo
+            echo "- 版本：${VERSION}（versionCode ${VERSION_CODE}）"
+            echo "- 包名：\`com.kuaiwang.vegsh\`"
+            echo "- 架构：arm64-v8a（含 armeabi-v7a）"
+            echo "- 文件：\`${ASSET_NAME}\`（${size} 字节）"
+            echo "- SHA-256：\`${sha}\`"
+            echo
+            if [ "$SIGNED" = "true" ]; then
+              echo "签名：已使用 Vegsh 发布密钥签名，可直接覆盖安装旧版本。"
+            else
+              echo "> ⚠️ **未签名**：本次构建未配置签名密钥（\`VEGSH_KEYSTORE_BASE64\`），APK 无法安装，也无法覆盖手机上已安装的 Vegsh。配置 Secrets 后需重新发布。"
+            fi
+            echo
+            echo "下载：见下方 Assets 中的 \`${ASSET_NAME}\`。"
+          } > "$notes"
+          cat "$notes"
+
+      - name: Publish GitHub Release
+        if: steps.ver.outputs.vegsh == 'true' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish == true))
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: Vegsh v${{ steps.ver.outputs.version }}
+          target_commitish: ${{ github.sha }}
+          body_path: ${{ runner.temp }}/release-notes.md
+          files: ${{ steps.apk.outputs.asset_path }}
+          # 只上传 APK 作为 asset（UpdateChecker 按 vegsh-*.apk 筛选）
+          fail_on_unmatched_files: true
+          draft: false
+          prerelease: false
+          # 不抢仓库的 latest（快网 Release 才是 latest）
+          make_latest: false
