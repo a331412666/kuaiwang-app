@@ -1,16 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Vegsh" parent="Theme.Material3.Dark.NoActionBar">
+    <style name="Theme.Vegsh" parent="Theme.Material3.Light.NoActionBar">
+        <!-- 主色：玫粉 -->
         <item name="colorPrimary">@color/accent_primary</item>
-        <item name="colorOnPrimary">@color/bg_primary</item>
+        <item name="colorOnPrimary">@color/on_accent_primary</item>
+        <item name="colorPrimaryContainer">@color/accent_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/on_accent_primary_container</item>
+        <item name="colorPrimaryInverse">@color/accent_secondary</item>
+
+        <!-- 次色：淡紫 -->
         <item name="colorSecondary">@color/accent_secondary</item>
-        <item name="colorOnSecondary">@color/bg_primary</item>
+        <item name="colorOnSecondary">@color/on_accent_primary</item>
+        <item name="colorSecondaryContainer">@color/accent_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/on_accent_secondary_container</item>
+
+        <!-- 第三色沿用浅粉 -->
+        <item name="colorTertiary">@color/accent_jp</item>
+        <item name="colorOnTertiary">@color/on_accent_primary</item>
+        <item name="colorTertiaryContainer">@color/chip_bg</item>
+        <item name="colorOnTertiaryContainer">@color/on_accent_primary_container</item>
+
+        <!-- 背景/表面 -->
         <item name="android:colorBackground">@color/bg_primary</item>
+        <item name="colorOnBackground">@color/text_primary</item>
         <item name="colorSurface">@color/bg_surface</item>
         <item name="colorOnSurface">@color/text_primary</item>
         <item name="colorSurfaceVariant">@color/bg_surface_elevated</item>
         <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorSurfaceContainerLowest">@color/bg_surface_elevated</item>
+        <item name="colorSurfaceContainerLow">@color/bg_primary</item>
+        <item name="colorSurfaceContainer">@color/bg_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/bg_surface</item>
+        <item name="colorSurfaceContainerHighest">@color/chip_bg</item>
+                <item name="colorSurfaceInverse">@color/text_primary</item>
+        <item name="colorOnSurfaceInverse">@color/bg_primary</item>
+
+        <!-- 描边 / 分割 / 错误 -->
+        <item name="colorOutline">@color/stroke_subtle</item>
+        <item name="colorOutlineVariant">@color/stroke_subtle</item>
+        <item name="colorError">@color/accent_danger</item>
+        <item name="colorOnError">@color/on_accent_primary</item>
+        <item name="colorErrorContainer">@color/badge_rose_bg</item>
+        <item name="colorOnErrorContainer">@color/on_accent_primary_container</item>
+        <item name="colorControlHighlight">@color/bg_surface_elevated</item>
+        <item name="colorControlActivated">@color/accent_primary</item>
+        <item name="colorControlNormal">@color/text_secondary</item>
+
+        <!-- 系统栏：浅色底 + 深色图标 -->
+        <item name="android:windowBackground">@color/bg_primary</item>
         <item name="android:statusBarColor">@color/bg_primary</item>
         <item name="android:navigationBarColor">@color/bg_surface</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
     </style>
 </resources>

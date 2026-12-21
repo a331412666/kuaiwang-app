@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_surface"
+    android:background="@color/bg_primary"
     android:orientation="vertical">
 
     <LinearLayout
@@ -109,7 +109,7 @@
                 android:layout_marginTop="14dp"
                 android:backgroundTint="@color/accent_primary"
                 android:text="重新加载验证页"
-                android:textColor="@color/bg_primary" />
+                android:textColor="@color/on_accent_primary" />
         </LinearLayout>
     </FrameLayout>
 

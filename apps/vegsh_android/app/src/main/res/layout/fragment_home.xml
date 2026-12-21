@@ -11,12 +11,53 @@
         android:orientation="vertical"
         android:padding="16dp">
 
+        <!-- Greeting Banner (decor) -->
+        <LinearLayout
+            android:id="@+id/decoBanner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_card_pink"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="12dp">
+
+            <ImageView
+                android:id="@+id/decoHeart"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_heart"
+                app:tint="@color/accent_primary" />
+
+            <TextView
+                android:id="@+id/decoGreeting"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:text="你好呀，今天也要元气满满"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:id="@+id/decoSparkle"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_sparkle"
+                app:tint="@color/accent_secondary" />
+        </LinearLayout>
+
         <!-- Hero Connect Card -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardBackgroundColor="@color/bg_surface"
-            app:cardCornerRadius="20dp"
+            app:cardBackgroundColor="@color/bg_surface_elevated"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="2dp"
             app:strokeColor="@color/stroke_subtle"
             app:strokeWidth="1dp">
 
@@ -31,7 +72,7 @@
                     android:id="@+id/tvProtocolBadge"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_badge_pill"
+                    android:background="@drawable/bg_pill_soft"
                     android:paddingHorizontal="14dp"
                     android:paddingVertical="5dp"
                     android:text="默认协议 · WireGuard"
@@ -44,7 +85,7 @@
                     android:layout_width="144dp"
                     android:layout_height="144dp"
                     android:layout_marginTop="18dp"
-                    android:background="@drawable/bg_connect_ring"
+                    android:background="@drawable/bg_connect_ring_pink"
                     android:clickable="true"
                     android:focusable="true"
                     android:foreground="?attr/selectableItemBackgroundBorderless">
@@ -68,8 +109,8 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
                             android:text="点击连接"
-                            android:textColor="@color/text_primary"
-                            android:textSize="15sp"
+                            android:textColor="@color/accent_primary"
+                            android:textSize="16sp"
                             android:textStyle="bold" />
                     </LinearLayout>
                 </FrameLayout>
@@ -82,14 +123,14 @@
                     android:gravity="center"
                     android:text="未连接"
                     android:textColor="@color/text_secondary"
-                    android:textSize="13sp" />
+                    android:textSize="14sp" />
 
                 <TextView
                     android:id="@+id/tvErrorBanner"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:background="@color/badge_rose_bg"
+                    android:background="@drawable/bg_badge_heart"
                     android:padding="10dp"
                     android:textColor="@color/accent_danger"
                     android:textSize="12sp"
@@ -106,9 +147,12 @@
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:layout_marginEnd="4dp"
                         android:layout_weight="1"
+                        android:background="@drawable/bg_pill_soft"
                         android:gravity="center"
-                        android:orientation="vertical">
+                        android:orientation="vertical"
+                        android:paddingVertical="8dp">
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -131,9 +175,13 @@
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:layout_marginEnd="4dp"
                         android:layout_weight="1"
+                        android:background="@drawable/bg_pill_soft"
                         android:gravity="center"
-                        android:orientation="vertical">
+                        android:orientation="vertical"
+                        android:paddingVertical="8dp">
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -156,9 +204,12 @@
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
                         android:layout_weight="1"
+                        android:background="@drawable/bg_pill_soft"
                         android:gravity="center"
-                        android:orientation="vertical">
+                        android:orientation="vertical"
+                        android:paddingVertical="8dp">
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -186,8 +237,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
-            app:cardBackgroundColor="@color/bg_surface"
-            app:cardCornerRadius="16dp"
+            app:cardBackgroundColor="@color/bg_surface_elevated"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="1dp"
             app:strokeColor="@color/stroke_subtle"
             app:strokeWidth="1dp">
 
@@ -229,6 +281,7 @@
                             android:minWidth="0dp"
                             android:paddingHorizontal="11dp"
                             android:text="WireGuard"
+                            android:textColor="@color/accent_primary"
                             android:textSize="12sp" />
 
                         <com.google.android.material.button.MaterialButton
@@ -241,6 +294,7 @@
                             android:minWidth="0dp"
                             android:paddingHorizontal="11dp"
                             android:text="AWG"
+                            android:textColor="@color/accent_primary"
                             android:textSize="12sp" />
 
                         <com.google.android.material.button.MaterialButton
@@ -253,6 +307,7 @@
                             android:minWidth="0dp"
                             android:paddingHorizontal="11dp"
                             android:text="MASQUE"
+                            android:textColor="@color/accent_primary"
                             android:textSize="12sp" />
                     </com.google.android.material.button.MaterialButtonToggleGroup>
                 </LinearLayout>
@@ -315,7 +370,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:background="@color/bg_surface_elevated"
+                    android:background="@drawable/bg_card_soft"
                     android:padding="10dp"
                     android:text="路由链路：本机 → WARP 最低延迟节点 (WireGuard)"
                     android:textColor="@color/accent_secondary"
@@ -328,8 +383,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
-            app:cardBackgroundColor="@color/bg_surface"
-            app:cardCornerRadius="16dp"
+            app:cardBackgroundColor="@color/bg_surface_elevated"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="1dp"
             app:strokeColor="@color/stroke_subtle"
             app:strokeWidth="1dp">
 
@@ -361,7 +417,10 @@
                         android:layout_width="wrap_content"
                         android:layout_height="38dp"
                         android:text="官方接口注册"
-                        android:textSize="12sp" />
+                        android:textSize="12sp"
+                        app:backgroundTint="@color/accent_primary_container"
+                        app:cornerRadius="19dp"
+                        android:textColor="@color/accent_primary" />
                 </LinearLayout>
 
                 <TextView
@@ -382,8 +441,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
-            app:cardBackgroundColor="@color/bg_surface"
-            app:cardCornerRadius="16dp"
+            app:cardBackgroundColor="@color/bg_surface_elevated"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="1dp"
             app:strokeColor="@color/stroke_subtle"
             app:strokeWidth="1dp">
 
@@ -411,6 +471,9 @@
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnRegisterProton"
                         style="@style/Widget.Material3.Button.TonalButton"
+                        app:backgroundTint="@color/accent_primary_container"
+                        app:cornerRadius="19dp"
+                        android:textColor="@color/accent_primary"
                         android:layout_width="wrap_content"
                         android:layout_height="38dp"
                         android:insetTop="0dp"
@@ -432,7 +495,9 @@
                         android:paddingHorizontal="12dp"
                         android:text="去连接"
                         android:textSize="12sp"
-                        app:backgroundTint="@color/accent_primary" />
+                        android:textColor="@color/on_accent_primary"
+                        app:backgroundTint="@color/accent_primary"
+                        app:cornerRadius="19dp" />
                 </LinearLayout>
 
                 <TextView
@@ -454,8 +519,9 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
             android:layout_marginBottom="16dp"
-            app:cardBackgroundColor="@color/bg_surface"
-            app:cardCornerRadius="16dp"
+            app:cardBackgroundColor="@color/bg_surface_elevated"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="1dp"
             app:strokeColor="@color/stroke_subtle"
             app:strokeWidth="1dp">
 
@@ -489,6 +555,9 @@
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnCheckUpdateHome"
                         style="@style/Widget.Material3.Button.TonalButton"
+                        app:backgroundTint="@color/accent_secondary_container"
+                        app:cornerRadius="19dp"
+                        android:textColor="@color/accent_secondary"
                         android:layout_width="wrap_content"
                         android:layout_height="38dp"
                         android:layout_marginStart="8dp"

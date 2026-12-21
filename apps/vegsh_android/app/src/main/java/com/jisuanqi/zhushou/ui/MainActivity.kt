@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.net.VpnService
 import android.os.Build
 import android.os.Bundle
+import android.view.MotionEvent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
@@ -28,6 +29,7 @@ class MainActivity : AppCompatActivity() {
         private set
 
     private var waitingForFreshWarp = false
+    private var clickSpeaker: ClickSpeaker? = null
 
     private val vpnPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -51,6 +53,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         prefsStore = PrefsStore(this)
+        clickSpeaker = ClickSpeaker(this)
         waitingForFreshWarp = savedInstanceState?.getBoolean(VegshVpnService.EXTRA_FRESH_WARP) == true
         WarpScanCoordinator.onAppLaunch(prefsStore, restoring = savedInstanceState != null)
         requestNotificationPermissionIfNeeded()
@@ -85,6 +88,22 @@ class MainActivity : AppCompatActivity() {
                 else -> false
             }
         }
+    }
+
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        // 只观察、不消费：先把事件交给正常分发，点击语音播报挂在上面
+        val handled = super.dispatchTouchEvent(ev)
+        try {
+            clickSpeaker?.onTouchEvent(ev, binding.root)
+        } catch (_: Throwable) {
+        }
+        return handled
+    }
+
+    override fun onDestroy() {
+        clickSpeaker?.release()
+        clickSpeaker = null
+        super.onDestroy()
     }
 
     override fun onNewIntent(intent: Intent) {
