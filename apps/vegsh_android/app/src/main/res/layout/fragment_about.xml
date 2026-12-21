@@ -245,7 +245,7 @@
                             android:clickable="true"
                             android:focusable="true"
                             android:foreground="?attr/selectableItemBackground"
-                            android:text="https://github.com/xiaohang666999/Vegsh_Android"
+                            android:text="https://github.com/a331412666/kuaiwang-app"
                             android:textColor="@color/accent_secondary"
                             android:textSize="11.5sp" />
                     </LinearLayout>

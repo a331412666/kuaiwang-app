@@ -13,6 +13,7 @@ import android.widget.Toast
 import androidx.core.content.FileProvider
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.progressindicator.LinearProgressIndicator
+import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -41,10 +42,14 @@ data class UpdateCheckResult(
 
 object UpdateChecker {
 
-    const val GITHUB_REPO_URL = "https://github.com/xiaohang666999/Vegsh_Android"
-    const val GITHUB_RELEASES_URL = "https://github.com/xiaohang666999/Vegsh_Android/releases"
-    private const val LATEST_RELEASE_API =
-        "https://api.github.com/repos/xiaohang666999/Vegsh_Android/releases/latest"
+    const val GITHUB_REPO_URL = "https://github.com/a331412666/kuaiwang-app"
+    const val GITHUB_RELEASES_URL = "https://github.com/a331412666/kuaiwang-app/releases"
+    // 本仓库同时发布「快网」(kuaiwang-*) 与「Vegsh」(vegsh-*) 两种 Release，
+    // 因此不使用 /releases/latest，而是拉取发布列表后只筛选 Vegsh 自己的发布。
+    private const val RELEASES_LIST_API =
+        "https://api.github.com/repos/a331412666/kuaiwang-app/releases?per_page=30"
+    // Vegsh 的 APK 资产命名约定：以该前缀开头、以 .apk 结尾（如 vegsh-1.2.7-arm64.apk）
+    private const val VEGSH_ASSET_PREFIX = "vegsh-"
 
     private val downloadScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
@@ -74,7 +79,7 @@ object UpdateChecker {
         withContext(Dispatchers.IO) {
             runCatching {
                 val request = Request.Builder()
-                    .url(LATEST_RELEASE_API)
+                    .url(RELEASES_LIST_API)
                     .header("Accept", "application/vnd.github+json")
                     .header("User-Agent", "vegsh-android/$currentVersion")
                     .get()
@@ -82,20 +87,60 @@ object UpdateChecker {
 
                 client.newCall(request).execute().use { resp ->
                     val bodyStr = resp.body?.string().orEmpty()
-                    if (resp.code == 404) {
-                        throw IllegalStateException("仓库暂未发布任何 Release 版本")
-                    }
                     if (!resp.isSuccessful) {
                         val hint = if (resp.code == 403) "（GitHub API 频率受限，请稍后再试）" else ""
                         throw IllegalStateException("GitHub 返回 HTTP ${resp.code}$hint")
                     }
 
-                    val root = JsonParser.parseString(bodyStr).asJsonObject
-                    val tagName = root.get("tag_name")?.asString?.trim().orEmpty()
-                    if (tagName.isBlank()) {
-                        throw IllegalStateException("未解析到 Release 版本号")
+                    val rootEl = JsonParser.parseString(bodyStr)
+                    if (!rootEl.isJsonArray) {
+                        throw IllegalStateException("未解析到 Release 列表")
                     }
 
+                    // 只认属于 Vegsh 的 Release：资产里有 vegsh-*.apk；
+                    // 同仓库里的「快网」Release（kuaiwang-*.apk）一律忽略。
+                    var bestRelease: JsonObject? = null
+                    var bestApkUrl = ""
+                    var bestApkSize = 0L
+                    var bestVersion = ""
+                    for (el in rootEl.asJsonArray) {
+                        if (!el.isJsonObject) continue
+                        val obj = el.asJsonObject
+                        val tagName = obj.get("tag_name")?.asString?.trim().orEmpty()
+                        if (tagName.isBlank()) continue
+
+                        var apkUrl = ""
+                        var apkSize = 0L
+                        val assets = obj.getAsJsonArray("assets")
+                        if (assets != null) {
+                            for (a in assets) {
+                                if (!a.isJsonObject) continue
+                                val asset = a.asJsonObject
+                                val name = asset.get("name")?.asString.orEmpty()
+                                if (name.startsWith(VEGSH_ASSET_PREFIX, ignoreCase = true) &&
+                                    name.endsWith(".apk", ignoreCase = true)
+                                ) {
+                                    apkUrl = asset.get("browser_download_url")?.asString.orEmpty()
+                                    apkSize = asset.get("size")?.asLong ?: 0L
+                                    break
+                                }
+                            }
+                        }
+                        if (apkUrl.isBlank()) continue
+
+                        val ver = normalizeVersion(tagName)
+                        if (bestRelease == null || compareVersions(ver, bestVersion) > 0) {
+                            bestRelease = obj
+                            bestApkUrl = apkUrl
+                            bestApkSize = apkSize
+                            bestVersion = ver
+                        }
+                    }
+
+                    val root = bestRelease
+                        ?: throw IllegalStateException("仓库暂未发布 Vegsh 的 Release 版本")
+
+                    val tagName = root.get("tag_name")?.asString?.trim().orEmpty()
                     val releaseName = root.get("name")?.asString?.trim().orEmpty()
                         .ifBlank { "Vegsh $tagName" }
                     val releaseNotes = root.get("body")?.asString?.trim().orEmpty()
@@ -103,22 +148,7 @@ object UpdateChecker {
                     val htmlUrl = root.get("html_url")?.asString?.trim().orEmpty()
                         .ifBlank { GITHUB_RELEASES_URL }
 
-                    var apkUrl = ""
-                    var apkSize = 0L
-                    val assets = root.getAsJsonArray("assets")
-                    if (assets != null) {
-                        for (el in assets) {
-                            val obj = el.asJsonObject
-                            val name = obj.get("name")?.asString.orEmpty()
-                            if (name.endsWith(".apk", ignoreCase = true)) {
-                                apkUrl = obj.get("browser_download_url")?.asString.orEmpty()
-                                apkSize = obj.get("size")?.asLong ?: 0L
-                                break
-                            }
-                        }
-                    }
-
-                    val cleanLatest = normalizeVersion(tagName)
+                    val cleanLatest = bestVersion
                     val cleanCurrent = normalizeVersion(currentVersion)
                     val hasUpdate = compareVersions(cleanLatest, cleanCurrent) > 0
 
@@ -129,8 +159,8 @@ object UpdateChecker {
                         releaseName = releaseName,
                         releaseNotes = releaseNotes,
                         releasePageUrl = htmlUrl,
-                        apkDownloadUrl = apkUrl,
-                        apkSizeBytes = apkSize
+                        apkDownloadUrl = bestApkUrl,
+                        apkSizeBytes = bestApkSize
                     )
                 }
             }

@@ -11,8 +11,8 @@ android {
         applicationId = "com.kuaiwang.vegsh"
         minSdk = 24
         targetSdk = 34
-        versionCode = 27
-        versionName = "1.2.6"
+        versionCode = 28
+        versionName = "1.2.7"
 
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a")
