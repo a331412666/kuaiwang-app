@@ -1,0 +1,481 @@
+package main
+
+import (
+	"context"
+	"crypto/tls"
+	"encoding/base64"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"net"
+	"net/http"
+	"sort"
+	"strconv"
+	"strings"
+	"sync"
+	"time"
+)
+
+type VpnGateFetchRequest struct {
+	MasqueConfig       *MasqueConfig   `json:"masqueConfig,omitempty"`
+	UseWarp            bool            `json:"useWarp"`
+	PreferActiveTunnel bool            `json:"preferActiveTunnel"`
+	WarpConfig         WireGuardConfig `json:"warpConfig"`
+	ProbeJpNodes       bool            `json:"probeJpNodes"`
+	TimeoutSec         int             `json:"timeoutSec"`
+}
+
+type VpnGateNodeJSON struct {
+	HostName           string `json:"hostName"`
+	IP                 string `json:"ip"`
+	Score              int64  `json:"score"`
+	Ping               int    `json:"ping"`
+	SpeedBps           int64  `json:"speedBps"`
+	CountryLong        string `json:"countryLong"`
+	CountryShort       string `json:"countryShort"`
+	Sessions           int    `json:"sessions"`
+	UptimeSec          int64  `json:"uptimeSec"`
+	Operator           string `json:"operator"`
+	OvpnBase64         string `json:"ovpnBase64"`
+	OvpnDecoded        string `json:"ovpnDecoded"`
+	RemoteHost         string `json:"remoteHost"`
+	RemotePort         int    `json:"remotePort"`
+	Protocol           string `json:"protocol"`
+	Rdns               string `json:"rdns"`
+	IspLabel           string `json:"ispLabel"`
+	IsJapanResidential bool   `json:"isJapanResidential"`
+	IsResidential      bool   `json:"isResidential"`
+	LiveRttMs          int64  `json:"liveRttMs"`
+}
+
+type VpnGateFetchResponse struct {
+	AuthRejected bool              `json:"authRejected,omitempty"`
+	Nodes        []VpnGateNodeJSON `json:"nodes"`
+	ViaWarp      bool              `json:"viaWarp"`
+	WarpEp       string            `json:"warpEndpoint,omitempty"`
+	RouteDesc    string            `json:"routeDesc,omitempty"`
+	Error        string            `json:"error,omitempty"`
+}
+
+var jpResPatterns = []struct {
+	pattern string
+	label   string
+}{
+	{"bbtec.net", "SoftBank BB 光宽带"},
+	{"ap.nuro.jp", "NURO光 家庭宽带"},
+	{"so-net.ne.jp", "So-net 光宽带"},
+	{"eonet.ne.jp", "eo光 (关西家宽)"},
+	{"dion.ne.jp", "KDDI au光 家宽"},
+	{"au-net.ne.jp", "KDDI au光 家宽"},
+	{"ocn.ne.jp", "NTT OCN 光宽带"},
+	{"plala.or.jp", "NTT Plala 光宽带"},
+	{"zaq.ne.jp", "J:COM 家庭宽带"},
+	{"home.ne.jp", "J:COM 家庭宽带"},
+	{"biglobe.ne.jp", "BIGLOBE 家宽"},
+	{"mesh.ad.jp", "BIGLOBE 家宽"},
+	{"nifty.com", "@nifty 家庭宽带"},
+	{"infoweb.ne.jp", "@nifty 家庭宽带"},
+	{"wakwak.ne.jp", "WAKWAK 家宽"},
+	{"wakwak.com", "WAKWAK 家宽"},
+	{"commufa.jp", "Commufa光 (中部家宽)"},
+	{"asahi-net.or.jp", "Asahi Net 家宽"},
+	{"vectant.ne.jp", "Vectant 光宽带"},
+	{"ucom.ne.jp", "UCOM 光宽带"},
+	{"enabler.ne.jp", "IPoE 光宽带 (v6+)"},
+	{"v6connect.net", "IPoE 光宽带 (v6)"},
+	{"transix.jp", "IPoE 光宽带 (transix)"},
+	{"xpass.jp", "IPoE 光宽带 (Xpass)"},
+	{"bbiq.jp", "BBIQ (九州家宽)"},
+	{"megaegg.ne.jp", "MEGA EGG (中国家宽)"},
+	{"pikara.ne.jp", "Pikara (四国家宽)"},
+	{"dti.ne.jp", "DTI 家庭宽带"},
+	{"hi-ho.ne.jp", "hi-ho 家庭宽带"},
+	{"t-com.ne.jp", "@T COM 家庭宽带"},
+	{"itscom.jp", "iTSCOM 家宽"},
+	{"kibi.ne.jp", "吉备有线家宽"},
+	{"katch.ne.jp", "KATCH 家宽"},
+	{"cty-net.ne.jp", "CTY 有线家宽"},
+	{"bai.ne.jp", "Baycom 家庭宽带"},
+	{"tokai.or.jp", "TOKAI 光宽带"},
+	{"tiki.ne.jp", "TikiTiki 家宽"},
+	{"c-able.ne.jp", "有线电视家宽"},
+	{"catv", "日本 CATV 家宽"},
+	{"flets", "NTT FLET'S 光宽带"},
+	{"dip0.", "日本住宅宽带"},
+	{"ppp", "日本住宅宽带"},
+	{"adsl", "日本住宅宽带"},
+	{"ftth", "日本 FTTH 光宽带"},
+}
+
+var jpDatacenterKeywords = []string{
+	"amazonaws", "googleusercontent", "compute", "azure", "cloud",
+	"linode", "vultr", "digitalocean", "sakura.ne.jp", "conoha",
+	"gmo", "idcf", "kagoya", "xserver", "hetzner", "ovh",
+	"oracle", "alibaba", "aliyun", "tencent", "tsukuba", "ac.jp",
+	"edu", "vps", "hosted", "datacenter", "server.", "colocation",
+	"softether", "vpngate",
+}
+
+var jpAcademicOperators = []string{
+	"daiyuu nobori", "academic", "university", "tsukuba", "research",
+}
+
+// FetchVpnGateNodes uses the same network for the server list and PTR lookups.
+func FetchVpnGateNodes(reqJSON string) string {
+	var req VpnGateFetchRequest
+	if err := json.Unmarshal([]byte(reqJSON), &req); err != nil {
+		return marshalVpnGateResp(VpnGateFetchResponse{Error: "invalid request: " + err.Error()})
+	}
+	if req.TimeoutSec <= 0 {
+		req.TimeoutSec = 45
+	}
+
+	ctx, cancel := context.WithTimeout(context.Background(), time.Duration(req.TimeoutSec)*time.Second)
+	defer cancel()
+
+	var dialFn func(ctx context.Context, network, addr string) (net.Conn, error)
+	var resolver *net.Resolver
+	usedWarp := req.UseWarp || req.PreferActiveTunnel || req.MasqueConfig != nil
+	usedEndpoint := ""
+	routeDesc := "直连网络"
+	if usedWarp {
+		route, err := globalEngine.warpForRequest(ctx, cancel, req.PreferActiveTunnel, &req.WarpConfig, req.MasqueConfig)
+		if err != nil {
+			return marshalVpnGateResp(VpnGateFetchResponse{Error: err.Error(), AuthRejected: errors.Is(err, errMasqueCredentials)})
+		}
+		defer route.close()
+		dialFn, resolver = route.net.DialContext, makeNetstackDNSResolver(route.net)
+		usedEndpoint, routeDesc = route.endpoint, route.label()
+	}
+
+	if dialFn == nil {
+		d := &net.Dialer{Timeout: 12 * time.Second}
+		dialFn = d.DialContext
+		resolver = net.DefaultResolver
+	}
+
+	httpClient := &http.Client{
+		Timeout: 15 * time.Second,
+		Transport: &http.Transport{
+			DisableKeepAlives: true,
+			DialContext: func(c context.Context, network, address string) (net.Conn, error) {
+				host, port, err := net.SplitHostPort(address)
+				if err != nil {
+					return dialFn(c, network, address)
+				}
+				if net.ParseIP(host) == nil && resolver != nil {
+					ips, rerr := resolver.LookupHost(c, host)
+					if rerr == nil && len(ips) > 0 {
+						chosen := ips[0]
+						// Prefer IPv4 inside WARP netstack for maximum compatibility
+						for _, ipStr := range ips {
+							if p := net.ParseIP(ipStr); p != nil && p.To4() != nil {
+								chosen = ipStr
+								break
+							}
+						}
+						address = net.JoinHostPort(chosen, port)
+					}
+				}
+				return dialFn(c, network, address)
+			},
+			TLSClientConfig: &tls.Config{
+				MinVersion: tls.VersionTLS12,
+			},
+		},
+	}
+
+	urls := []string{
+		"https://www.vpngate.net/api/iphone/",
+		"http://www.vpngate.net/api/iphone/",
+		"https://vpngate.net/api/iphone/",
+		"http://vpngate.net/api/iphone/",
+	}
+
+	var csvBody string
+	var lastErr error
+	for _, u := range urls {
+		hreq, err := http.NewRequestWithContext(ctx, "GET", u, nil)
+		if err != nil {
+			lastErr = err
+			continue
+		}
+		hreq.Header.Set("User-Agent", "vegsh/1.2.6 Android")
+		resp, err := httpClient.Do(hreq)
+		if err != nil {
+			lastErr = err
+			continue
+		}
+		data, rerr := io.ReadAll(io.LimitReader(resp.Body, 16*1024*1024))
+		resp.Body.Close()
+		if rerr != nil {
+			lastErr = rerr
+			continue
+		}
+		if resp.StatusCode == 200 && len(data) > 200 {
+			csvBody = string(data)
+			break
+		}
+		lastErr = fmt.Errorf("HTTP %d from %s", resp.StatusCode, u)
+	}
+
+	if csvBody == "" {
+		msg := "无法拉取 VPNGate 列表"
+		if lastErr != nil {
+			msg += ": " + lastErr.Error()
+		}
+		return marshalVpnGateResp(VpnGateFetchResponse{
+			ViaWarp:   usedWarp,
+			WarpEp:    usedEndpoint,
+			RouteDesc: routeDesc,
+			Error:     msg,
+		})
+	}
+
+	nodes := parseVpnGateCSV(csvBody)
+	if len(nodes) == 0 {
+		return marshalVpnGateResp(VpnGateFetchResponse{
+			ViaWarp:   usedWarp,
+			WarpEp:    usedEndpoint,
+			RouteDesc: routeDesc,
+			Error:     "VPNGate 返回节点列表为空",
+		})
+	}
+
+	if req.ProbeJpNodes {
+		enrichVpnGateNodes(ctx, nodes, resolver)
+	}
+
+	sort.Slice(nodes, func(i, j int) bool {
+		if nodes[i].IsResidential != nodes[j].IsResidential {
+			return nodes[i].IsResidential
+		}
+		ri := nodes[i].LiveRttMs
+		if ri <= 0 {
+			ri = 999999
+		}
+		rj := nodes[j].LiveRttMs
+		if rj <= 0 {
+			rj = 999999
+		}
+		if ri != rj {
+			return ri < rj
+		}
+		return nodes[i].Score > nodes[j].Score
+	})
+
+	return marshalVpnGateResp(VpnGateFetchResponse{
+		Nodes:     nodes,
+		ViaWarp:   usedWarp,
+		WarpEp:    usedEndpoint,
+		RouteDesc: routeDesc,
+	})
+}
+
+func marshalVpnGateResp(r VpnGateFetchResponse) string {
+	b, _ := json.Marshal(r)
+	return string(b)
+}
+
+func parseVpnGateCSV(csv string) []VpnGateNodeJSON {
+	var out []VpnGateNodeJSON
+	for _, rawLine := range strings.Split(csv, "\n") {
+		line := strings.TrimSpace(rawLine)
+		if line == "" || strings.HasPrefix(line, "*") || strings.HasPrefix(line, "#") {
+			continue
+		}
+		cols := splitCSVQuoteAware(line)
+		if len(cols) < 15 {
+			continue
+		}
+		hostName := strings.TrimSpace(cols[0])
+		ip := strings.TrimSpace(cols[1])
+		score, _ := strconv.ParseInt(strings.TrimSpace(cols[2]), 10, 64)
+		ping, err := strconv.Atoi(strings.TrimSpace(cols[3]))
+		if err != nil {
+			ping = -1
+		}
+		speed, _ := strconv.ParseInt(strings.TrimSpace(cols[4]), 10, 64)
+		countryLong := strings.TrimSpace(cols[5])
+		countryShort := strings.ToUpper(strings.TrimSpace(cols[6]))
+		sessions, _ := strconv.Atoi(strings.TrimSpace(cols[7]))
+		uptime, _ := strconv.ParseInt(strings.TrimSpace(cols[8]), 10, 64)
+		operator := strings.TrimSpace(cols[12])
+		ovpnB64 := strings.TrimSpace(cols[len(cols)-1])
+		if ip == "" || ovpnB64 == "" {
+			continue
+		}
+		decodedBytes, err := base64.StdEncoding.DecodeString(ovpnB64)
+		if err != nil || len(decodedBytes) < 50 {
+			continue
+		}
+		ovpnDecoded := string(decodedBytes)
+		remoteHost, remotePort, proto := parseOvpnRemoteInfo(ovpnDecoded, ip)
+		if remotePort <= 0 {
+			continue
+		}
+		out = append(out, VpnGateNodeJSON{
+			HostName:     hostName,
+			IP:           ip,
+			Score:        score,
+			Ping:         ping,
+			SpeedBps:     speed,
+			CountryLong:  countryLong,
+			CountryShort: countryShort,
+			Sessions:     sessions,
+			UptimeSec:    uptime,
+			Operator:     operator,
+			OvpnBase64:   ovpnB64,
+			OvpnDecoded:  ovpnDecoded,
+			RemoteHost:   remoteHost,
+			RemotePort:   remotePort,
+			Protocol:     proto,
+			LiveRttMs:    -1,
+		})
+	}
+	return out
+}
+
+var globalResKeywords = []string{
+	"comcast.net", "charter.com", "spectrum.com", "verizon.net", "fios",
+	"sbcglobal.net", "att.net", "cox.net", "frontiernet.net", "rr.com",
+	"shawcable.net", "rogers.com", "bell.ca", "telus.net",
+	"hinet.net", "seed.net.tw", "so-net.net.tw", "tfn.net.tw",
+	"kornet", "hanaro", "powercomm", "broadband", "residential",
+	".res.", ".home.", ".dsl.", ".adsl.", ".vdsl.", ".fiber.", ".ftth.",
+	".cable.", ".dynamic.", ".dyn.", ".dhcp.", ".pool.", ".dial.", ".ppp.",
+	"t-ipconnect.de", "vodafone", "virginmedia", "btcentralplus", "skybroadband",
+	"orange.fr", "proxad.net", "sfr.net", "telecomitalia", "fastwebnet",
+	"singnet.com.sg", "starhub.com", "myrepublic", "tm.net.my", "3bb.co.th",
+	"trueinternet", "totbb", "vnpt.vn", "fpt.vn", "viettel",
+}
+
+// Classification is best effort. A generic vpnNNN host name alone is not
+// evidence of a residential connection. Academic and cloud records take priority.
+func classifyVpnGateNode(n *VpnGateNodeJSON) {
+	isJP := n.CountryShort == "JP"
+	op := strings.ToLower(n.Operator)
+	rdns := strings.TrimSuffix(strings.ToLower(n.Rdns), ".")
+	n.IsResidential, n.IsJapanResidential = false, false
+	n.IspLabel = ""
+	academic := strings.HasPrefix(strings.ToLower(n.HostName), "public-vpn-") || strings.HasPrefix(n.IP, "219.100.37.")
+	for _, kw := range jpAcademicOperators {
+		if strings.Contains(op, kw) {
+			academic = true
+			break
+		}
+	}
+	if academic {
+		n.IspLabel = "学术中继"
+		return
+	}
+	for _, kw := range jpDatacenterKeywords {
+		if strings.Contains(rdns, kw) {
+			n.IspLabel = "机房/云节点"
+			return
+		}
+	}
+	if isJP {
+		for _, pat := range jpResPatterns {
+			if strings.Contains(rdns, pat.pattern) {
+				n.IspLabel = pat.label
+				n.IsResidential = true
+				break
+			}
+		}
+	}
+	for _, kw := range globalResKeywords {
+		if strings.Contains(rdns, kw) {
+			n.IsResidential = true
+			break
+		}
+	}
+	if strings.Contains(op, "'s owner") || strings.Contains(op, "desktop-") ||
+		strings.Contains(op, "laptop-") || strings.Contains(op, "home") ||
+		strings.Contains(op, "residential") || strings.Contains(op, "家宽") || strings.Contains(op, "家庭宽带") {
+		n.IsResidential = true
+	}
+	n.IsJapanResidential = isJP && n.IsResidential
+}
+
+// Bound the total time spent on reverse DNS. Offline/slow DNS still allows
+// classification from the server list. Latency tests are user-initiated.
+func enrichVpnGateNodes(parent context.Context, nodes []VpnGateNodeJSON, resolver *net.Resolver) {
+	ctx, cancel := context.WithTimeout(parent, 4*time.Second)
+	defer cancel()
+	sem := make(chan struct{}, 16)
+	var wg sync.WaitGroup
+	for i := range nodes {
+		if ctx.Err() != nil {
+			classifyVpnGateNode(&nodes[i])
+			continue
+		}
+		sem <- struct{}{}
+		wg.Add(1)
+		go func(n *VpnGateNodeJSON) {
+			defer wg.Done()
+			defer func() { <-sem }()
+			lookupCtx, stop := context.WithTimeout(ctx, 1500*time.Millisecond)
+			if names, err := resolver.LookupAddr(lookupCtx, n.IP); err == nil && len(names) > 0 {
+				n.Rdns = strings.TrimSuffix(strings.ToLower(names[0]), ".")
+			}
+			stop()
+			classifyVpnGateNode(n)
+		}(&nodes[i])
+	}
+	wg.Wait()
+}
+
+func parseOvpnRemoteInfo(ovpn, fallbackIP string) (string, int, string) {
+	host := fallbackIP
+	port := 0
+	proto := "TCP"
+	for _, rawLine := range strings.Split(ovpn, "\n") {
+		line := strings.TrimSpace(rawLine)
+		if line == "" || strings.HasPrefix(line, "#") || strings.HasPrefix(line, ";") {
+			continue
+		}
+		fields := strings.Fields(line)
+		if len(fields) == 0 {
+			continue
+		}
+		switch strings.ToLower(fields[0]) {
+		case "proto":
+			if len(fields) >= 2 && strings.HasPrefix(strings.ToLower(fields[1]), "udp") {
+				proto = "UDP"
+			}
+		case "remote":
+			if len(fields) >= 3 && port == 0 {
+				host = fields[1]
+				if p, err := strconv.Atoi(fields[2]); err == nil {
+					port = p
+				}
+				if len(fields) >= 4 && strings.HasPrefix(strings.ToLower(fields[3]), "udp") {
+					proto = "UDP"
+				}
+			}
+		}
+	}
+	return host, port, proto
+}
+
+func splitCSVQuoteAware(line string) []string {
+	var res []string
+	var sb strings.Builder
+	inQuotes := false
+	for i := 0; i < len(line); i++ {
+		ch := line[i]
+		switch {
+		case ch == '"':
+			inQuotes = !inQuotes
+		case ch == ',' && !inQuotes:
+			res = append(res, sb.String())
+			sb.Reset()
+		default:
+			sb.WriteByte(ch)
+		}
+	}
+	res = append(res, sb.String())
+	return res
+}
