@@ -11,8 +11,8 @@ android {
         applicationId = "com.jisuanqi.zhushou"
         minSdk = 24
         targetSdk = 34
-        versionCode = 29
-        versionName = "1.2.8"
+        versionCode = 30
+        versionName = "1.2.9"
 
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a")
