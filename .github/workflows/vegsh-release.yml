@@ -19,8 +19,9 @@ name: Vegsh Android Release
 #   VEGSH_STORE_PASSWORD   - keystore 密码
 #   VEGSH_KEY_ALIAS        - key 别名（如 vegsh）
 #   VEGSH_KEY_PASSWORD     - key 密码（若与 store 密码相同可留空，将由 store 密码回填）
-# 若未配置 VEGSH_KEYSTORE_BASE64，APK 将以未签名形式产出并发出 ::warning::（不能安装、
-# 也不能覆盖手机上已安装的 Vegsh）；签名配置好后同一版本需重新打 tag / 手动触发。
+# 未配置 VEGSH_KEYSTORE_BASE64 / VEGSH_STORE_PASSWORD 时，job 会直接 ::error:: 失败，
+# 不构建、不创建 Release、不上传任何产物（未签名 APK 无法安装，也会污染 Release）。
+# 若目标 tag 已存在 GitHub Release（例如手动发布过），job 会跳过构建与发布，不重复上传。
 
 on:
   push:
@@ -115,22 +116,41 @@ jobs:
           echo "version_code=$gradle_code" >> "$GITHUB_OUTPUT"
           echo "Vegsh 版本: $version (versionCode $gradle_code), tag=$tag"
 
-      - name: Install JDK 17
+      - name: Check whether a GitHub Release already exists for this tag
+        id: check
         if: steps.ver.outputs.vegsh == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.ver.outputs.tag }}
+        run: |
+          set -euo pipefail
+          status=$(curl -sS -o /dev/null -w '%{http_code}' \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/releases/tags/${TAG}")
+          if [ "$status" = "200" ]; then
+            echo "::notice::tag ${TAG} 已存在 GitHub Release，跳过构建与发布（不重复上传；如需更新 asset 请手动处理）。"
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "exists=false" >> "$GITHUB_OUTPUT"
+
+      - name: Install JDK 17
+        if: steps.ver.outputs.vegsh == 'true' && steps.check.outputs.exists != 'true'
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: '17'
 
       - name: Install Go ${{ env.VEGSH_GO_VERSION }}
-        if: steps.ver.outputs.vegsh == 'true'
+        if: steps.ver.outputs.vegsh == 'true' && steps.check.outputs.exists != 'true'
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: ${{ env.VEGSH_GO_VERSION }}
           cache-dependency-path: apps/vegsh_android/core/go.sum
 
       - name: Install Android SDK packages (platform, build-tools, NDK)
-        if: steps.ver.outputs.vegsh == 'true'
+        if: steps.ver.outputs.vegsh == 'true' && steps.check.outputs.exists != 'true'
         run: |
           set -euo pipefail
           android_sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
@@ -146,7 +166,7 @@ jobs:
           "$sdkmanager" --list_installed | grep -E "platforms;android-${VEGSH_COMPILE_SDK}|build-tools;${VEGSH_BUILD_TOOLS}|ndk;${VEGSH_NDK_VERSION}"
 
       - name: Build Go core (libvegshcore.so for arm64-v8a + armeabi-v7a)
-        if: steps.ver.outputs.vegsh == 'true'
+        if: steps.ver.outputs.vegsh == 'true' && steps.check.outputs.exists != 'true'
         working-directory: apps/vegsh_android/core
         run: |
           set -euo pipefail
@@ -158,7 +178,7 @@ jobs:
 
       - name: Prepare Vegsh release keystore from secrets
         id: keystore
-        if: steps.ver.outputs.vegsh == 'true'
+        if: steps.ver.outputs.vegsh == 'true' && steps.check.outputs.exists != 'true'
         env:
           VEGSH_KEYSTORE_BASE64: ${{ secrets.VEGSH_KEYSTORE_BASE64 }}
           VEGSH_STORE_PASSWORD: ${{ secrets.VEGSH_STORE_PASSWORD }}
@@ -167,9 +187,8 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "${VEGSH_KEYSTORE_BASE64:-}" ] || [ -z "${VEGSH_STORE_PASSWORD:-}" ]; then
-            echo "::warning::未配置 VEGSH_KEYSTORE_BASE64 / VEGSH_STORE_PASSWORD，本次产出为未签名 APK（无法安装，也不能覆盖手机上已装的 Vegsh）。请在仓库 Settings → Secrets and variables → Actions 配置 VEGSH_KEYSTORE_BASE64、VEGSH_STORE_PASSWORD、VEGSH_KEY_ALIAS、VEGSH_KEY_PASSWORD。"
-            echo "signed=false" >> "$GITHUB_OUTPUT"
-            exit 0
+            echo "::error::未配置 VEGSH_KEYSTORE_BASE64 / VEGSH_STORE_PASSWORD，拒绝产出未签名 APK、不发布 Release。请在仓库 Settings → Secrets and variables → Actions 配置 VEGSH_KEYSTORE_BASE64、VEGSH_STORE_PASSWORD、VEGSH_KEY_ALIAS、VEGSH_KEY_PASSWORD 后重试。"
+            exit 1
           fi
           ks_abs="$GITHUB_WORKSPACE/$VEGSH_DIR/vegsh-release.jks"
           printf '%s' "$VEGSH_KEYSTORE_BASE64" | base64 --decode > "$ks_abs"
@@ -185,22 +204,19 @@ jobs:
           echo "signed=true" >> "$GITHUB_OUTPUT"
 
       - name: Assemble release APK
-        if: steps.ver.outputs.vegsh == 'true'
+        if: steps.ver.outputs.vegsh == 'true' && steps.check.outputs.exists != 'true'
         working-directory: apps/vegsh_android
         run: |
           set -euo pipefail
           chmod +x gradlew
           ./gradlew --no-daemon :app:assembleRelease
           ls -l app/build/outputs/apk/release/
-          if [ "${{ steps.keystore.outputs.signed }}" = "true" ]; then
-            test -s app/build/outputs/apk/release/app-release.apk
-          else
-            test -s app/build/outputs/apk/release/app-release-unsigned.apk
-          fi
+          # 只接受已签名产物；未签名 APK 绝不进入发布流程
+          test -s app/build/outputs/apk/release/app-release.apk
 
       - name: Name and verify APK (vegsh-<version>-arm64.apk)
         id: apk
-        if: steps.ver.outputs.vegsh == 'true'
+        if: steps.ver.outputs.vegsh == 'true' && steps.check.outputs.exists != 'true'
         env:
           VERSION: ${{ steps.ver.outputs.version }}
           SIGNED: ${{ steps.keystore.outputs.signed }}
@@ -213,27 +229,21 @@ jobs:
           dist="$RUNNER_TEMP/dist"
           mkdir -p "$dist"
           asset="$dist/vegsh-${VERSION}-arm64.apk"
-          if [ "$SIGNED" = "true" ]; then
-            cp "$out_dir/app-release.apk" "$asset"
-          else
-            cp "$out_dir/app-release-unsigned.apk" "$asset"
-          fi
+          test "$SIGNED" = "true" || { echo "::error::keystore 步骤未签名，终止（不发布未签名 APK）。"; exit 1; }
+          cp "$out_dir/app-release.apk" "$asset"
 
           # 至少包含 arm64-v8a 的 Go 内核与 Kotlin 代码
           unzip -l "$asset" | grep -F "lib/arm64-v8a/libvegshcore.so"
 
-          if [ "$SIGNED" = "true" ]; then
-            "$apksigner" verify --verbose --print-certs "$asset"
-          else
-            echo "::warning::$asset 未签名，仅作为构建产物保留，不可安装。"
-          fi
+          # 必须通过 apksigner 校验（签名不合法直接失败）
+          "$apksigner" verify --verbose --print-certs "$asset"
 
           sha256sum "$asset" | tee "$dist/SHA256SUMS"
           echo "asset_path=$asset" >> "$GITHUB_OUTPUT"
           echo "asset_name=$(basename "$asset")" >> "$GITHUB_OUTPUT"
 
       - name: Write release notes
-        if: steps.ver.outputs.vegsh == 'true'
+        if: steps.ver.outputs.vegsh == 'true' && steps.check.outputs.exists != 'true'
         env:
           VERSION: ${{ steps.ver.outputs.version }}
           VERSION_CODE: ${{ steps.ver.outputs.version_code }}
@@ -249,23 +259,19 @@ jobs:
             echo "## Vegsh Android ${VERSION}"
             echo
             echo "- 版本：${VERSION}（versionCode ${VERSION_CODE}）"
-            echo "- 包名：\`com.kuaiwang.vegsh\`"
-            echo "- 架构：arm64-v8a（含 armeabi-v7a）"
+            echo "- 包名：\`com.jisuanqi.zhushou\`（计算器助手）"
+            echo "- 架构：arm64-v8a"
             echo "- 文件：\`${ASSET_NAME}\`（${size} 字节）"
             echo "- SHA-256：\`${sha}\`"
             echo
-            if [ "$SIGNED" = "true" ]; then
-              echo "签名：已使用 Vegsh 发布密钥签名，可直接覆盖安装旧版本。"
-            else
-              echo "> ⚠️ **未签名**：本次构建未配置签名密钥（\`VEGSH_KEYSTORE_BASE64\`），APK 无法安装，也无法覆盖手机上已安装的 Vegsh。配置 Secrets 后需重新发布。"
-            fi
+            echo "签名：已使用发布密钥签名（apksigner 已校验），可直接覆盖安装旧版本。"
             echo
             echo "下载：见下方 Assets 中的 \`${ASSET_NAME}\`。"
           } > "$notes"
           cat "$notes"
 
       - name: Publish GitHub Release
-        if: steps.ver.outputs.vegsh == 'true' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish == true))
+        if: steps.ver.outputs.vegsh == 'true' && steps.check.outputs.exists != 'true' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish == true))
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           tag_name: ${{ steps.ver.outputs.tag }}
