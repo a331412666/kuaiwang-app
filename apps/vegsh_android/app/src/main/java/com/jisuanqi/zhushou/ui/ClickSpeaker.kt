@@ -9,6 +9,7 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
 import android.view.ViewGroup
+import android.widget.Checkable
 import android.widget.CompoundButton
 import android.widget.TextView
 import java.util.Locale
@@ -16,9 +17,9 @@ import java.util.Locale
 /**
  * 全局点击语音播报器（挂在 Activity.dispatchTouchEvent 上）。
  *
- * - ACTION_DOWN：记录触点命中的最具体 View；
+ * - ACTION_DOWN：记录触点命中的最具体 View，并沿父链确定真正被点的控件；
  * - ACTION_MOVE 超出 touchSlop（或出现第二根手指）：取消，滑列表不乱播；
- * - ACTION_UP：未取消且仍落在同一个 View 内 → 用系统 TextToSpeech 念出该 View 的文案。
+ * - ACTION_UP：未取消且仍落在同一个控件内 → 用系统 TextToSpeech 念出该控件自身的文案。
  * 不消费触摸事件，不依赖无障碍服务，不申请权限；TTS 引擎不可用时静默跳过。
  */
 class ClickSpeaker(private val context: Context) {
@@ -54,6 +55,7 @@ class ClickSpeaker(private val context: Context) {
         }
 
     private var downView: View? = null
+    private var downText: String? = null
     private var downX = 0f
     private var downY = 0f
     private var downMultiTouch = false
@@ -101,7 +103,10 @@ class ClickSpeaker(private val context: Context) {
                 downY = ev.rawY
                 downMultiTouch = false
                 canceledByMove = false
-                downView = if (root != null) findTouchTarget(root, root, downX, downY) else null
+                val target = if (root != null) resolveTouchTarget(root, downX, downY) else null
+                downView = target
+                // 文字在按下时就按「被点的控件」取好，避免 UP 时界面已变化导致取到别的文字
+                downText = target?.let { labelOf(it) }
             }
             MotionEvent.ACTION_POINTER_DOWN -> {
                 downMultiTouch = true
@@ -118,14 +123,16 @@ class ClickSpeaker(private val context: Context) {
             }
             MotionEvent.ACTION_UP -> {
                 val target = downView
+                val text = downText
                 downView = null
+                downText = null
                 if (target == null || canceledByMove || downMultiTouch) return
                 if (!isPointInside(target, ev.rawX, ev.rawY)) return
-                val text = extractText(target, null)
                 if (!text.isNullOrBlank()) speak(text)
             }
             MotionEvent.ACTION_CANCEL -> {
                 downView = null
+                downText = null
                 canceledByMove = true
             }
         }
@@ -178,53 +185,53 @@ class ClickSpeaker(private val context: Context) {
         ready = false
         pendingText = null
         downView = null
+        downText = null
     }
 
     // ------------------------------------------------------------ 命中测试
 
     /**
-     * 从 root 递归找触点下「最深、最具体」的 View。
-     * 子 View 整棵子树都读不出文字（如纯图标）时，回退到最近的带文字祖先。
+     * 触点 → 被点的控件：
+     * 1. 找触点下最深、可见且命中的叶子 View；
+     * 2. 从叶子沿父链向上找第一个「可交互」的 View（按钮 / 开关 / 可点容器 / 列表项等），
+     *    找不到就用叶子本身。
      */
-    private fun findTouchTarget(root: View, scope: View, rawX: Float, rawY: Float): View? {
-        if (!isVisibleChain(root, scope)) return null
-        if (root is ViewGroup) {
-            // 倒序遍历：后添加的子 View 在 z 序上面，优先命中
-            for (i in root.childCount - 1 downTo 0) {
-                val child = root.getChildAt(i)
-                if (child.visibility != View.VISIBLE) continue
-                if (!isPointInside(child, rawX, rawY)) continue
-                val deeper = findTouchTarget(child, scope, rawX, rawY)
-                if (deeper != null) {
-                    // 子树的文字提取内部已做祖先回退，这里只在命中节点完全不可读时才向上找
-                    nearestTextAncestor(child, scope)?.let { return it }
-                    return deeper
-                }
-            }
-            return if (isSelectableOrTextual(root) && extractText(root, scope) != null) root else null
+    private fun resolveTouchTarget(scope: View, rawX: Float, rawY: Float): View? {
+        val leaf = deepestHit(scope, rawX, rawY) ?: return null
+        var current: View? = leaf
+        while (current != null) {
+            if (isInteractive(current)) return current
+            if (current === scope) break
+            current = current.parent as? View
         }
-        return if (extractText(root, scope) != null) root else null
+        return leaf
     }
 
-    /** 向上找带文字/描述的祖先，最多走到 scope（含）。 */
-    private fun nearestTextAncestor(start: View, scope: View): View? {
-        var current: View = start
-        while (true) {
-            if (extractText(current, scope) != null) return current
-            if (current === scope) return null
-            current = (current.parent as? View) ?: return null
+    /** 从 scope 递归找触点下最深、可见、命中的 View；子 View 倒序 = z 序在上优先。 */
+    private fun deepestHit(scope: View, rawX: Float, rawY: Float): View? {
+        if (!isVisible(scope)) return null
+        if (!isPointInside(scope, rawX, rawY)) return null
+        if (scope !is ViewGroup) return scope
+        for (i in scope.childCount - 1 downTo 0) {
+            val child = scope.getChildAt(i)
+            val hit = deepestHit(child, rawX, rawY)
+            if (hit != null) return hit
         }
+        return scope
     }
 
-    private fun isVisibleChain(view: View, stopAt: View): Boolean {
-        var v: View? = view
-        while (true) {
-            val node = v ?: return true
-            if (node.visibility != View.VISIBLE) return false
-            if (node.alpha <= 0.01f) return false
-            if (node === stopAt) return true
-            v = node.parent as? View
-        }
+    /** 可交互控件：可点 / 可长按 / 可勾选 / 开关 / 选择项。 */
+    private fun isInteractive(view: View): Boolean {
+        if (!isVisible(view)) return false
+        if (view is CompoundButton || view is Checkable) return true
+        return view.isClickable || view.isLongClickable
+    }
+
+    private fun isVisible(view: View): Boolean {
+        if (view.visibility != View.VISIBLE) return false
+        if (view.alpha <= 0.01f) return false
+        if (view.width <= 0 || view.height <= 0) return false
+        return true
     }
 
     private fun isPointInside(view: View, rawX: Float, rawY: Float): Boolean {
@@ -235,35 +242,50 @@ class ClickSpeaker(private val context: Context) {
             rawY >= loc[1] && rawY < loc[1] + view.height
     }
 
-    /** 本身像可点控件：可点/长按/可勾选，或自带文字/描述。 */
-    private fun isSelectableOrTextual(view: View): Boolean {
-        if (view is CompoundButton) return true
-        if (view.isClickable || view.isLongClickable) return true
-        if (!view.contentDescription.isNullOrBlank()) return true
-        if (view is TextView && !view.text.isNullOrBlank()) return true
-        return false
-    }
-
     // ------------------------------------------------------------ 文本提取
 
     /**
-     * 依次尝试：自身 TextView 文本 → 自身 contentDescription → 子树第一个有文字的 TextView
-     * → 子树第一个 contentDescription → 向上的带文字祖先（不越过 scope）。
+     * 取「被点控件自身」的文字，按优先级：
+     * a. 控件自身 TextView 文字（含 Button / MaterialButton / Switch 等）；
+     * b. 控件自身 contentDescription（如底栏 item）；
+     * c. 控件子树里第一个非空 TextView 文字（如 btnConnectContainer → tvConnectLabel「点击连接」）；
+     * d. 仅在 a/b/c 都为空时，才在最近的上层容器（最多 3 层）里找与控件同行的标题文字。
      */
-    private fun extractText(view: View, scope: View?): String? {
-        textOf(view)?.let { return it }
-        descOf(view)?.let { return it }
-        findInSubtree(view) { textOf(it) }?.let { return it }
-        findInSubtree(view) { descOf(it) }?.let { return it }
-        // 点到无文字的装饰/图标：向上找最近的文字/描述祖先（不越过 scope）
-        var parent: View? = view.parent as? View
-        while (parent != null) {
-            textOf(parent)?.let { return it }
-            if (isSelectableOrTextual(parent)) descOf(parent)?.let { return it }
-            if (parent === scope) break
+    private fun labelOf(target: View): String? {
+        textOf(target)?.let { return it }
+        descOf(target)?.let { return it }
+        findInSubtree(target) { textOf(it) }?.let { return it }
+        // 4: 向上最多 3 层的容器里，找排在目标之前/附近的第一个文字（同行的标题）
+        var parent = target.parent as? View
+        var depth = 0
+        while (parent != null && depth < 3 && parent !is android.widget.ScrollView && parent !is android.widget.AdapterView<*>) {
+            // 跳过滚动容器/根容器：那会捡到整页的第一个文字
+            val rowText = firstTextNear(parent, target)
+            if (rowText != null) return rowText
             parent = parent.parent as? View
+            depth++
         }
         return null
+    }
+
+    /** 在一层容器里找与 target 同级的第一个非空 TextView（优先排在 target 之前的）。 */
+    private fun firstTextNear(container: View, target: View): String? {
+        if (container !is ViewGroup) return null
+        var after: String? = null
+        for (i in 0 until container.childCount) {
+            val child = container.getChildAt(i)
+            if (child === target) continue
+            if (child.visibility != View.VISIBLE) continue
+            if (child is TextView) {
+                textOf(child)?.let { return it }
+            } else if (child is ViewGroup && child !== target && child !is android.widget.ScrollView) {
+                // 兄弟容器（如标题 LinearLayout）里的文字；滚动容器（页面根）不参与，免得捡到整页标题
+                findInSubtree(child) { textOf(it) }?.let {
+                    if (after == null) after = it
+                }
+            }
+        }
+        return after
     }
 
     private fun textOf(view: View): String? {
